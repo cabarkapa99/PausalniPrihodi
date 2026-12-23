@@ -9,7 +9,11 @@ import {
   QrCode,
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import type { FeaturesData } from "@/lib/landing-data"
+// Props of this section. Kept here while the redesign replaces the component.
+export type FeaturesData = {
+  heading: string
+  items: Array<{ iconName?: string | null; title: string; description: string }>
+}
 
 const iconMap = {
   FileText,

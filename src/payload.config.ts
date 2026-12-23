@@ -7,20 +7,15 @@ import { buildConfig } from "payload";
 import sharp from "sharp";
 
 import { ContactSubmissions } from "./collections/ContactSubmissions.ts";
+import { Guides } from "./collections/Guides.ts";
 import { LegalPages } from "./collections/LegalPages.ts";
 import { Media } from "./collections/Media.ts";
 import { Users } from "./collections/Users.ts";
-import { AppPreview } from "./globals/AppPreview.ts";
-import { ContactInfo } from "./globals/ContactInfo.ts";
-import { FAQ } from "./globals/FAQ.ts";
-import { Features } from "./globals/Features.ts";
-import { FinalCTA } from "./globals/FinalCTA.ts";
-import { Hero } from "./globals/Hero.ts";
-import { MigrationNotice } from "./globals/MigrationNotice.ts";
+import { Calculator } from "./globals/Calculator.ts";
+import { Faq } from "./globals/Faq.ts";
+import { Landing } from "./globals/Landing.ts";
 import { Pricing } from "./globals/Pricing.ts";
 import { SiteSettings } from "./globals/SiteSettings.ts";
-import { SocialProof } from "./globals/SocialProof.ts";
-import { TrustSection } from "./globals/TrustSection.ts";
 import { assertSafeDatabaseUrl } from "./lib/db-guard.ts";
 import { migrations } from "./migrations/index.ts";
 
@@ -55,20 +50,8 @@ export default buildConfig({
       titleSuffix: " | Paušalni Prihodi Admin",
     },
   },
-  collections: [Users, Media, ContactSubmissions, LegalPages],
-  globals: [
-    SiteSettings,
-    Hero,
-    Features,
-    TrustSection,
-    AppPreview,
-    SocialProof,
-    Pricing,
-    FAQ,
-    FinalCTA,
-    MigrationNotice,
-    ContactInfo,
-  ],
+  collections: [Users, Media, ContactSubmissions, LegalPages, Guides],
+  globals: [SiteSettings, Landing, Pricing, Faq, Calculator],
   // Store uploaded media in S3 when configured (same bucket/credentials as the app, under a
   // `website-media` prefix). Falls back to local disk when S3_BUCKET is unset, so local dev needs no S3.
   plugins: process.env.S3_BUCKET
@@ -99,6 +82,9 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL || "",
+      // Fail a read within seconds when the database is unreachable, so pages fall back to the
+      // content files in src/content instead of hanging.
+      connectionTimeoutMillis: 10_000,
     },
     migrationDir: path.resolve(dirname, "migrations"),
     prodMigrations: migrations,

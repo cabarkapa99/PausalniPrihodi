@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { getSiteSettings } from "@/lib/landing-data";
+import { getSite } from "@/lib/content";
 import { getPayloadClient } from "@/lib/payload";
 
 export async function POST(request: NextRequest) {
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    const siteSettings = await getSiteSettings();
+    const siteSettings = await getSite();
     const contactEmail = process.env.CONTACT_EMAIL || siteSettings.contactEmail;
 
     // Email content for the business owner

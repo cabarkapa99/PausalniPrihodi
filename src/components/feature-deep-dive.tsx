@@ -91,7 +91,7 @@ function InvoiceLinkedCard() {
       </div>
       <div className="mt-5 rounded-lg bg-primary/5 border border-primary/10 p-3">
         <p className="text-xs text-primary">
-          {"Automatski ažuriran limit. Podsetnici poslati. Plaćanje zabeleženo."}
+          {"Limit ažuriran čim izdate fakturu. Plaćanje zabeleženo."}
         </p>
       </div>
     </div>
@@ -197,7 +197,7 @@ function ForeignInvoice() {
             <div className="flex items-center gap-1 text-xs text-muted-foreground">
               <DollarSign className="size-3" />
               <span className="font-mono">{"~146,875 RSD"}</span>
-              <span>{"(NBS kurs)"}</span>
+              <span>{"(primer)"}</span>
             </div>
           </div>
         </div>
@@ -228,7 +228,7 @@ export function FeatureDeepDive() {
             {"Vidite koliko vremena gubite ručnim radom"}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            {"Prestanite da unosite podatke dva puta. Jedna faktura = automatski ažuriran limit, podsetnik i izveštaj."}
+            {"Prestanite da unosite podatke dva puta. Jedna faktura = ažurirana oba limita i KPO knjiga."}
           </p>
         </div>
 

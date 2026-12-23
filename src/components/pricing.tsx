@@ -2,7 +2,19 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Check, ArrowRight } from "lucide-react"
 import Link from "next/link"
-import type { PricingData } from "@/lib/landing-data"
+// Props of this section. Kept here while the redesign replaces the component.
+export type PricingData = {
+  heading: string
+  subheading?: string | null
+  plans?: Array<{
+    name: string
+    price: string
+    period?: string | null
+    features?: Array<{ value: string }> | null
+    ctaText: string
+    ctaUrl: string
+  }> | null
+}
 
 export function Pricing({ heading, subheading, plans }: PricingData) {
   const pricingPlans = plans ?? []
@@ -53,7 +65,7 @@ export function Pricing({ heading, subheading, plans }: PricingData) {
             >
               {!isSinglePlan && isPaid(plan.price) ? (
                 <Badge className="absolute -top-3 right-6 rounded-full px-3 py-1">
-                  {"Najpopularnije"}
+                  {"Više mogućnosti"}
                 </Badge>
               ) : null}
               <div>

@@ -3,7 +3,15 @@
 import { useState } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import type { AppPreviewData } from "@/lib/landing-data"
+// Props of this section. Kept here while the redesign replaces the component.
+export type AppPreviewData = {
+  eyebrow: string
+  heading: string
+  description: string
+  appUrl: string
+  ctaText: string
+  ctaUrl: string
+}
 import {
   FileText,
   Users,

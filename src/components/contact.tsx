@@ -6,14 +6,19 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Mail, Send } from "lucide-react"
-import type { ContactInfoData } from "@/lib/landing-data"
+// Props of this section. Kept here while the redesign replaces the component.
+export type ContactInfoData = {
+  heading: string
+  subheading: string
+  email: string
+}
 
 type ContactStatus = {
   type: "idle" | "success" | "error"
   message?: string
 }
 
-export function Contact({ heading, subheading, email, liveChatHours }: ContactInfoData) {
+export function Contact({ heading, subheading, email }: ContactInfoData) {
   const [status, setStatus] = useState<ContactStatus>({ type: "idle" })
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -92,12 +97,6 @@ export function Contact({ heading, subheading, email, liveChatHours }: ContactIn
                   <p className="text-sm text-muted-foreground">{email}</p>
                 </div>
               </div>
-              {liveChatHours ? (
-                <div className="rounded-xl border border-border bg-background p-5">
-                  <p className="font-semibold text-foreground">{"Live chat"}</p>
-                  <p className="text-sm text-muted-foreground">{liveChatHours}</p>
-                </div>
-              ) : null}
             </div>
           </div>
 

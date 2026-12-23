@@ -5,11 +5,14 @@ import type { ReactNode } from "react";
 
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
-import { getSiteSettings } from "@/lib/landing-data";
+import type { CalendarDate } from "@/content/types";
+import { getSite } from "@/lib/content";
+import { formatCalendarDate } from "@/lib/dates";
 
 type LegalPageProps = {
   title: string;
-  lastModified?: string | Date | null;
+  /** When the text last changed in substance; from the content, never from today's date. */
+  lastModified: CalendarDate;
   content: SerializedEditorState<SerializedLexicalNode>;
 };
 
@@ -62,7 +65,7 @@ const hasNonParagraphContent = (
 };
 
 export async function LegalPage({ title, lastModified, content }: LegalPageProps) {
-  const siteSettings = await getSiteSettings();
+  const siteSettings = await getSite();
   const paragraphs = extractParagraphs(content);
   const useSmartFormatting =
     paragraphs.length > 0 && !hasNonParagraphContent(content);
@@ -131,7 +134,7 @@ export async function LegalPage({ title, lastModified, content }: LegalPageProps
   return (
     <div className="min-h-screen bg-background">
       <Navbar siteName={siteSettings.siteName} appUrl={siteSettings.appUrl} />
-      <section className="container py-12">
+      <main className="container py-12">
         <div className="mx-auto max-w-4xl rounded-2xl border bg-card p-8 shadow-sm">
           <Link href="/" className="mb-4 inline-block text-sm text-primary transition-colors hover:text-primary/80">
             ← Nazad na početnu
@@ -139,21 +142,21 @@ export async function LegalPage({ title, lastModified, content }: LegalPageProps
           <h1 className="text-3xl font-bold text-foreground">{title}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Poslednja izmena:{" "}
-            {lastModified
-              ? new Date(lastModified).toLocaleDateString("sr-RS")
-              : new Date().toLocaleDateString("sr-RS")}
+            <time dateTime={lastModified}>{formatCalendarDate(lastModified)}</time>
           </p>
           <div className="mt-8">
             {useSmartFormatting ? (
               <div>{formattedParagraphs}</div>
             ) : (
-              <div className="prose max-w-none">
+              // Same look as the paragraph formatting above, for text with real headings and lists
+              // (the Markdown in src/content). The redesign replaces this component.
+              <div className="max-w-none [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:leading-tight [&_h2]:text-foreground [&_h2:first-child]:mt-0 [&_h3]:mt-5 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:leading-tight [&_h3]:text-foreground/90 [&_p]:mt-4 [&_p]:leading-7 [&_p]:text-muted-foreground [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6 [&_li]:leading-7 [&_li]:text-muted-foreground [&_hr]:my-8 [&_a]:underline">
                 <RichText data={content} />
               </div>
             )}
           </div>
         </div>
-      </section>
+      </main>
       <Footer siteName={siteSettings.siteName} />
     </div>
   );

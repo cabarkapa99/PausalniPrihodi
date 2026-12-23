@@ -1,178 +1,163 @@
 import type { Metadata } from "next"
-import Script from "next/script"
-import { Navbar } from "@/components/navbar"
-import { Hero } from "@/components/hero"
-import { BentoGrid } from "@/components/bento-grid"
-import { TrustSection } from "@/components/trust-section"
+
+import logo from "@/assets/logos/logo.png"
 import { AppPreview } from "@/components/app-preview"
-import { FeatureDeepDive } from "@/components/feature-deep-dive"
-import { SocialProof } from "@/components/social-proof"
-import { Pricing } from "@/components/pricing"
-import { FAQ } from "@/components/faq"
-import { FinalCTA } from "@/components/final-cta"
-import { MigrationNotice } from "@/components/migration-notice"
+import { BentoGrid } from "@/components/bento-grid"
 import { Contact } from "@/components/contact"
+import { FAQ } from "@/components/faq"
+import { FeatureDeepDive } from "@/components/feature-deep-dive"
+import { FinalCTA } from "@/components/final-cta"
 import { Footer } from "@/components/footer"
+import { Hero } from "@/components/hero"
 import { SectionReveal } from "@/components/landing/section-reveal"
-import { getHomeData, getSiteSettings, revalidate } from "@/lib/landing-data"
-import { SITE_URL } from "@/lib/site"
+import { Navbar } from "@/components/navbar"
+import { Pricing } from "@/components/pricing"
+import { JsonLd } from "@/components/seo/JsonLd"
+import {
+  appLinks,
+  formatPeriod,
+  formatPrice,
+  getFaq,
+  getLanding,
+  getPricing,
+  getSite,
+  paragraphs,
+  sectionByKey,
+} from "@/lib/content"
+import {
+  faqPageJsonLd,
+  organizationJsonLd,
+  softwareApplicationJsonLd,
+  websiteJsonLd,
+} from "@/lib/jsonld"
+import { absoluteUrl } from "@/lib/site"
 
-export { revalidate }
+export const revalidate = 43200
 
-const homeCanonical = new URL("/", SITE_URL).toString()
+const homeCanonical = absoluteUrl("/")
 
 export async function generateMetadata(): Promise<Metadata> {
-  const siteSettings = await getSiteSettings()
-  const ogImageUrl =
-    typeof siteSettings.ogImage === "object" && siteSettings.ogImage?.url
-      ? new URL(siteSettings.ogImage.url, SITE_URL).toString()
-      : null
+  const site = await getSite()
+  const ogImageUrl = site.ogImageUrl ? absoluteUrl(site.ogImageUrl) : null
 
   return {
-    title: siteSettings.metaTitle,
-    description: siteSettings.metaDescription,
-    alternates: {
-      canonical: homeCanonical,
-    },
+    title: { absolute: site.metaTitle },
+    description: site.metaDescription,
+    alternates: { canonical: homeCanonical },
     openGraph: {
-      title: siteSettings.metaTitle,
-      description: siteSettings.metaDescription,
+      title: site.metaTitle,
+      description: site.metaDescription,
       url: homeCanonical,
-      siteName: siteSettings.siteName,
+      siteName: site.siteName,
+      locale: "sr_RS",
       type: "website",
       images: ogImageUrl ? [{ url: ogImageUrl }] : [],
     },
     twitter: {
       card: ogImageUrl ? "summary_large_image" : "summary",
-      title: siteSettings.metaTitle,
-      description: siteSettings.metaDescription,
+      title: site.metaTitle,
+      description: site.metaDescription,
       images: ogImageUrl ? [ogImageUrl] : [],
     },
   }
 }
 
+// Icons for the current feature grid, by position. The redesign replaces this component.
+const FEATURE_ICONS = ["FileText", "Gauge", "Repeat", "QrCode", "Globe", "Users"]
+
 export default async function Home() {
-  const {
-    hero,
-    features,
-    trustSection,
-    appPreview,
-    socialProof,
-    pricing,
-    faq,
-    finalCta,
-    migrationNotice,
-    contactInfo,
-  } = await getHomeData()
-  const siteSettings = await getSiteSettings()
-  const faqItems = faq.items ?? []
-  const organizationJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteSettings.siteName,
-    url: SITE_URL,
-    email: siteSettings.contactEmail,
-  }
-  const websiteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: siteSettings.siteName,
-    url: SITE_URL,
-  }
-  const softwareAppJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: siteSettings.siteName,
-    operatingSystem: "Web",
-    applicationCategory: "BusinessApplication",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "RSD",
-    },
-  }
-  const faqJsonLd =
-    faqItems.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqItems.map((item) => ({
-            "@type": "Question",
-            name: item.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: item.answer,
-            },
-          })),
-        }
-      : null
+  const [site, landing, pricing, faq] = await Promise.all([
+    getSite(),
+    getLanding(),
+    getPricing(),
+    getFaq(),
+  ])
+  const links = appLinks(site)
+  const features = sectionByKey(landing, "funkcije")
+  const contact = sectionByKey(landing, "kontakt")
+  const closing = sectionByKey(landing, "zavrsni-poziv")
+  const appPreview = sectionByKey(landing, "faktura")
 
   return (
     <div className="min-h-screen bg-background">
-      <Script
-        id="home-jsonld-organization"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-      />
-      <Script
-        id="home-jsonld-website"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-      />
-      <Script
-        id="home-jsonld-software-app"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppJsonLd) }}
-      />
-      {faqJsonLd ? (
-        <Script
-          id="home-jsonld-faq"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-        />
-      ) : null}
-      <Navbar siteName={siteSettings.siteName} appUrl={siteSettings.appUrl} />
+      <JsonLd data={organizationJsonLd(site, absoluteUrl(logo.src))} />
+      <JsonLd data={websiteJsonLd(site)} />
+      <JsonLd data={softwareApplicationJsonLd(site, pricing)} />
+      <JsonLd data={faqPageJsonLd(faq)} />
+      <Navbar siteName={site.siteName} appUrl={site.appUrl} />
       <main>
-        <Hero {...hero} />
+        <Hero
+          heading={landing.hook}
+          subheading={landing.supportingLine}
+          primaryCtaText={landing.primaryActionLabel}
+          primaryCtaUrl={links.signUp}
+          secondaryCtaText={landing.secondaryActionLabel}
+          secondaryCtaUrl="/kalkulator"
+        />
         <SectionReveal delayMs={50}>
-          <BentoGrid {...features} />
-        </SectionReveal>
-        <SectionReveal delayMs={70}>
-          <TrustSection {...trustSection} />
+          <BentoGrid
+            heading={features.title}
+            items={features.items.map((item, index) => ({
+              iconName: FEATURE_ICONS[index % FEATURE_ICONS.length],
+              title: item.title,
+              description: item.text,
+            }))}
+          />
         </SectionReveal>
         <SectionReveal delayMs={90}>
-          <AppPreview {...appPreview} />
+          <AppPreview
+            eyebrow="Primer"
+            heading={appPreview.title}
+            description={paragraphs(appPreview.body).join(" ")}
+            appUrl={site.appUrl}
+            ctaText={landing.primaryActionLabel}
+            ctaUrl={links.signUp}
+          />
         </SectionReveal>
         <SectionReveal delayMs={110}>
           <FeatureDeepDive />
         </SectionReveal>
-        <SectionReveal delayMs={130}>
-          <SocialProof {...socialProof} />
-        </SectionReveal>
         <SectionReveal delayMs={150}>
-          <Pricing {...pricing} />
+          <Pricing
+            heading={pricing.heading}
+            subheading={pricing.intro}
+            plans={pricing.plans.map((plan) => {
+              const [first, ...rest] = plan.prices
+              return {
+                name: plan.name,
+                price: first ? formatPrice(first) : "",
+                period: first
+                  ? [`/${formatPeriod(first)}`, ...rest.map((line) => `ili ${formatPrice(line)} ${formatPeriod(line)}`)].join(" ")
+                  : "",
+                features: plan.features.map((value) => ({ value })),
+                ctaText: plan.actionLabel,
+                ctaUrl: links.signUp,
+              }
+            })}
+          />
         </SectionReveal>
         <SectionReveal delayMs={170}>
-          <FAQ {...faq} />
+          <FAQ heading={faq.heading} items={faq.items} />
         </SectionReveal>
         <SectionReveal delayMs={190}>
-          <FinalCTA {...finalCta} />
+          <FinalCTA
+            heading={closing.title}
+            subheading={paragraphs(closing.body).join(" ")}
+            primaryCtaText={landing.primaryActionLabel}
+            primaryCtaUrl={links.signUp}
+            secondaryCtaText={landing.signInLabel}
+            secondaryCtaUrl={links.signIn}
+          />
         </SectionReveal>
-        {migrationNotice.enabled ? (
-          <SectionReveal delayMs={210}>
-            <MigrationNotice
-              heading={migrationNotice.heading}
-              description={migrationNotice.description}
-              ctaText={migrationNotice.ctaText}
-              ctaUrl={migrationNotice.ctaUrl}
-            />
-          </SectionReveal>
-        ) : null}
         <SectionReveal delayMs={230}>
-          <Contact {...contactInfo} />
+          <Contact
+            heading={contact.title}
+            subheading={paragraphs(contact.body).join(" ")}
+            email={site.contactEmail}
+          />
         </SectionReveal>
       </main>
-      <Footer siteName={siteSettings.siteName} />
+      <Footer siteName={site.siteName} />
     </div>
   )
 }

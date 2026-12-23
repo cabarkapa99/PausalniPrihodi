@@ -3,7 +3,8 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 
 import "../globals.css";
-import { defaultSiteSettings, SITE_URL } from "@/lib/site";
+import { site } from "@/content/site";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -15,25 +16,27 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
+// Defaults in Serbian, from the repository copy (src/content/site.ts). Pages set their own title,
+// description and canonical URL.
 export const metadata: Metadata = {
   title: {
-    default: defaultSiteSettings.metaTitle,
-    template: `%s | ${defaultSiteSettings.siteName}`,
+    default: site.metaTitle,
+    template: `%s | ${site.siteName}`,
   },
-  description: defaultSiteSettings.metaDescription,
+  description: site.metaDescription,
   metadataBase: new URL(SITE_URL),
   openGraph: {
-    title: defaultSiteSettings.metaTitle,
-    description: defaultSiteSettings.metaDescription,
-    siteName: defaultSiteSettings.siteName,
+    title: site.metaTitle,
+    description: site.metaDescription,
+    siteName: site.siteName,
     url: SITE_URL,
     type: "website",
     images: [],
   },
   twitter: {
     card: "summary_large_image",
-    title: defaultSiteSettings.metaTitle,
-    description: defaultSiteSettings.metaDescription,
+    title: site.metaTitle,
+    description: site.metaDescription,
   },
   robots: "index, follow",
 };

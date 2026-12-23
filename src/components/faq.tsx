@@ -5,7 +5,11 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion"
-import type { FAQData } from "@/lib/landing-data"
+// Props of this section. Kept here while the redesign replaces the component.
+export type FAQData = {
+  heading: string
+  items?: Array<{ question: string; answer: string }> | null
+}
 
 export function FAQ({ heading, items }: FAQData) {
   const faqItems = items ?? []

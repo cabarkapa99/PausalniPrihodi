@@ -13,7 +13,7 @@
     "payload": "payload",
     "payload:importmap": "payload generate:importmap",
     "payload:types": "payload generate:types",
-    "seed": "tsx scripts/seed-payload.mjs"
+    "seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "^3.0.0",
@@ -21,12 +21,10 @@
     "@payloadcms/richtext-lexical": "^3.0.0",
     "@payloadcms/storage-s3": "^3.80.0",
     "@radix-ui/react-accordion": "^1.2.12",
-    "@radix-ui/react-avatar": "^1.1.11",
     "@radix-ui/react-slot": "^1.1.2",
     "@radix-ui/react-tabs": "^1.1.13",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "dotenv": "^17.3.1",
     "lexical": "0.41.0",
     "lucide-react": "^0.469.0",
     "next": "15.4.11",

@@ -1,24 +1,35 @@
 import type { GlobalConfig } from "payload";
 
-import { revalidateLayoutAfterSiteSettingsChange } from "../lib/revalidate.ts";
+import { revalidateAfterGlobalChange } from "../lib/revalidate.ts";
 
+// Every text field may be left empty: the page then uses the value from src/content/site.ts.
 export const SiteSettings: GlobalConfig = {
   slug: "site-settings",
-  label: "Site Settings",
+  label: "Podešavanja sajta",
   hooks: {
-    afterChange: [revalidateLayoutAfterSiteSettingsChange],
+    afterChange: [revalidateAfterGlobalChange],
   },
   fields: [
-    { name: "siteName", type: "text", required: true },
-    { name: "appUrl", type: "text", required: true },
-    { name: "contactEmail", type: "email", required: true },
-    { name: "contactPhone", type: "text" },
-    { name: "metaTitle", type: "text", required: true },
-    { name: "metaDescription", type: "textarea", required: true },
+    { name: "siteName", type: "text", label: "Naziv sajta" },
+    { name: "appUrl", type: "text", label: "Adresa aplikacije" },
+    { name: "contactEmail", type: "email", label: "Kontakt email" },
+    { name: "contactPhone", type: "text", label: "Kontakt telefon" },
+    { name: "metaTitle", type: "text", label: "Naslov za pretraživače (početna)" },
+    { name: "metaDescription", type: "textarea", label: "Opis za pretraživače (početna)" },
+    { name: "ogImage", type: "upload", relationTo: "media", label: "Slika za deljenje" },
     {
-      name: "ogImage",
-      type: "upload",
-      relationTo: "media",
+      name: "operator",
+      type: "group",
+      label: "Pravno lice koje pruža uslugu",
+      admin: {
+        description: "Podaci operatera za pravne strane i strukturisane podatke. Popunjava vlasnik.",
+      },
+      fields: [
+        { name: "legalName", type: "text", label: "Puno poslovno ime" },
+        { name: "pib", type: "text", label: "PIB" },
+        { name: "registrationNumber", type: "text", label: "Matični broj" },
+        { name: "address", type: "text", label: "Adresa sedišta" },
+      ],
     },
   ],
 };

@@ -2,7 +2,18 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ArrowRight, Sparkles } from "lucide-react"
 import Link from "next/link"
-import type { HeroData } from "@/lib/landing-data"
+// Props of this section. Kept here while the redesign replaces the component.
+export type HeroData = {
+  badgeText?: string | null
+  heading: string
+  subheading: string
+  primaryCtaText: string
+  primaryCtaUrl: string
+  secondaryCtaText: string
+  secondaryCtaUrl: string
+  ctaSubtext?: string | null
+  stats?: Array<{ value: string; label: string }> | null
+}
 
 export function Hero({
   badgeText,
