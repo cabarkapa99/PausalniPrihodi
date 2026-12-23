@@ -574,8 +574,9 @@
 }
 
 .prose blockquote {
-  padding-left: 18px;
-  border-left: 3px solid var(--line-strong);
+  padding: 14px 18px;
+  border-radius: var(--r-control);
+  background: var(--tint);
   color: var(--ink-2);
 }
 
