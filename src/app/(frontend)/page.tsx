@@ -2,21 +2,17 @@ import type { Metadata } from "next";
 
 import logo from "@/assets/logos/logo.png";
 import {
-  ActionField,
-  QuickAction,
+  BooksSection,
   ClosingSection,
   ContactSection,
   FaqSection,
-  ForeignSection,
-  HookWindow,
+  Hero,
   InvoiceSection,
-  KpoSection,
   LimitsSection,
-  PlannedSection,
   PlansSection,
   SefSection,
 } from "@/components/landing/Sections";
-import { ExampleRail } from "@/components/rail/ExampleRail";
+import { LimitDemo } from "@/components/limits/LimitDemo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Footer } from "@/components/site/Footer";
 import { Head } from "@/components/site/Head";
@@ -77,22 +73,14 @@ export default async function Home() {
       <JsonLd data={faqPageJsonLd(faq)} />
       <Head place="home" appUrl={site.appUrl} />
       <main id="sadrzaj">
-        <section className="stage bench" aria-labelledby="udarna">
-          <ExampleRail
-            referenceDate={referenceDate}
-            overHref={overHref}
-            hook={<HookWindow landing={landing} />}
-            action={<ActionField landing={landing} signUp={links.signUp} />}
-            quick={<QuickAction landing={landing} signUp={links.signUp} />}
-          />
-        </section>
+        <Hero landing={landing} signUp={links.signUp}>
+          <LimitDemo referenceDate={referenceDate} overHref={overHref} />
+        </Hero>
         <InvoiceSection section={section("faktura")} />
         <LimitsSection section={section("limiti")} link={limitsLink} />
-        <KpoSection section={section("kpo")} link={kpoLink} />
-        <ForeignSection section={section("inostrani")} />
-        <PlansSection section={section("planovi")} link={plansLink} pricing={pricing} />
-        <SefSection section={section("sef")} link={sefLink} />
-        <PlannedSection section={section("u-pripremi")} />
+        <BooksSection kpo={section("kpo")} kpoLink={kpoLink} foreign={section("inostrani")} />
+        <PlansSection section={section("planovi")} link={plansLink} pricing={pricing} signUp={links.signUp} />
+        <SefSection section={section("sef")} link={sefLink} planned={section("u-pripremi")} />
         <FaqSection faq={faq} />
         <ContactSection section={section("kontakt")} email={site.contactEmail} />
         <ClosingSection section={section("zavrsni-poziv")} landing={landing} signUp={links.signUp} />

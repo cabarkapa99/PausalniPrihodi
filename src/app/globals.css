@@ -1,7 +1,5 @@
-/* The site's styles. The world (Traka) is set in plain CSS: tokens and base in world.css, the strip
-   in rail.css, the landing in site.css, the pages in pages.css and calculator.css. */
-@import "../styles/world.css";
-@import "../styles/rail.css";
-@import "../styles/site.css";
-@import "../styles/pages.css";
-@import "../styles/calculator.css";
+/* The site's styles, plain CSS: tokens, type and the page chrome in base.css, the limits example
+   in chart.css, the home page in home.css, the other pages in pages.css. */
+@import "../styles/base.css";
+@import "../styles/chart.css";
+@import "../styles/home.css";

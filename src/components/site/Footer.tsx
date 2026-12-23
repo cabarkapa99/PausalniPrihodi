@@ -4,6 +4,12 @@ import Link from "next/link";
 import logo from "@/assets/logos/logo.png";
 import type { Site } from "@/lib/content";
 
+const PAGES = [
+  { href: "/cene", label: "Cene" },
+  { href: "/kalkulator", label: "Kalkulator" },
+  { href: "/vodici", label: "Vodiči" },
+];
+
 const LEGAL = [
   { href: "/terms", label: "Uslovi korišćenja" },
   { href: "/privacy", label: "Politika privatnosti" },
@@ -26,20 +32,31 @@ export function Footer({ site }: { site: Site }) {
   const year = new Date().getFullYear();
   return (
     <footer className="foot">
-      <div className="leader" aria-hidden="true" />
-      <div className="foot__bench bench">
+      <div className="foot__grid wrap">
         <div className="foot__brand">
-          <span className="head__mark">
-            <Image src={logo} alt="" width={28} height={30} />
-          </span>
-          <span className="foot__name">{site.siteName}</span>
+          <Link href="/" className="brand">
+            <span className="brand__mark">
+              <Image src={logo} alt="" width={20} height={21} />
+            </span>
+            <span>{site.siteName}</span>
+          </Link>
         </div>
-        <p className="foot__support">
-          <span className="label">Podrška</span>
-          <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
-        </p>
-        <nav className="foot__legal" aria-label="Pravne strane">
-          <ul>
+        <nav aria-label="Strane">
+          <p className="foot__head">Sajt</p>
+          <ul className="foot__list">
+            {PAGES.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>
+              </li>
+            ))}
+            <li>
+              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+            </li>
+          </ul>
+        </nav>
+        <nav aria-label="Pravne strane">
+          <p className="foot__head">Pravno</p>
+          <ul className="foot__list">
             {LEGAL.map((link) => (
               <li key={link.href}>
                 <Link href={link.href}>{link.label}</Link>

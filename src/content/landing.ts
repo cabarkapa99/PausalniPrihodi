@@ -21,7 +21,7 @@ export const landing: LandingContent = {
       key: "faktura",
       title: "Faktura koju šaljete klijentu",
       body:
-        "Domaća faktura je na srpskom, a međunarodna na engleskom, sa IBAN-om i SWIFT kodom vaše banke. Iznos može biti u dinarima, evrima ili dolarima. Na fakturi su vaši i klijentovi podaci (naziv, adresa, PIB, matični broj), stavke, rok plaćanja, period usluge i napomena o PDV-u koju sami upišete. Fakturu iz aplikacije šaljete klijentu emailom, sa PDF-om u prilogu, odmah ili u vreme koje zakažete.",
+        "Domaća faktura je na srpskom, a međunarodna na engleskom, sa IBAN-om i SWIFT kodom vaše banke. Iznos može biti u dinarima, evrima ili dolarima.\n\nNa fakturi su vaši i klijentovi podaci (naziv, adresa, PIB, matični broj), stavke, rok plaćanja, period usluge i napomena o PDV-u koju sami upišete. Fakturu iz aplikacije šaljete klijentu emailom, sa PDF-om u prilogu, odmah ili u vreme koje zakažete.",
       items: [
         {
           title: "Tri izgleda",
@@ -47,8 +47,17 @@ export const landing: LandingContent = {
       key: "limiti",
       title: "Dva limita, dva perioda",
       body:
-        "Paušalac prati dva limita. Prvi je 6.000.000 RSD prometa u kalendarskoj godini: ako ga pređete, Poreska uprava rešenjem određuje od kada vodite poslovne knjige. Drugi je 8.000.000 RSD u bilo kojih 12 meseci zaredom, prag za ulazak u sistem PDV-a, i on se pomera sa svakim danom, pa se može preći i kada je godišnji zbir ispod 6.000.000. U prvi limit ulaze i domaće i inostrane fakture, a usluge inostranim firmama u drugi po pravilu ne ulaze. Aplikacija oba zbira računa po datumu izdavanja fakture, a u limit od 8.000.000 RSD ulaze fakture domaćim klijentima, ne i inostranim firmama.",
-      items: [],
+        "Paušalac prati dva limita. Aplikacija oba zbira računa po datumu izdavanja fakture.",
+      items: [
+        {
+          title: "6.000.000 RSD u kalendarskoj godini",
+          text: "Ulaze i domaće i inostrane fakture. Ako limit pređete, Poreska uprava rešenjem određuje od kada vodite poslovne knjige.",
+        },
+        {
+          title: "8.000.000 RSD u bilo kojih 12 meseci zaredom",
+          text: "Prag za ulazak u sistem PDV-a. Pomera se sa svakim danom, pa se može preći i kada je godišnji zbir ispod 6.000.000. Ulaze fakture domaćim klijentima; usluge inostranim firmama po pravilu ne ulaze.",
+        },
+      ],
       linkLabel: "Kako se limiti računaju",
       linkHref: "/vodici/limiti-za-pausalce",
     },
