@@ -324,16 +324,10 @@
   row-gap: var(--space-3);
 }
 
-.method > * {
-  grid-column: 1 / -1;
-}
-
 .method__title {
   font-size: clamp(2rem, 2.6vw + 1rem, 3.75rem);
   line-height: 0.95;
 }
-
-
 
 .method__disclaimer {
   max-width: 64ch;

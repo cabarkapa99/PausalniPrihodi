@@ -147,7 +147,7 @@
 .frame__edge {
   position: absolute;
   left: calc(var(--line) + 2px);
-  top: 11px;
+  top: calc(var(--edge-top) - 11px);
   font-family: var(--font-label);
   font-weight: 750;
   font-size: 0.6875rem;
@@ -156,15 +156,16 @@
   color: var(--black);
 }
 
+/* Edge print, as on film: the year stands in the upper edge of each January, after the month. */
 .frame__year {
   position: absolute;
-  left: calc(var(--line) + 2px);
-  bottom: 10px;
+  right: calc(var(--line) + 2px);
+  top: calc(var(--edge-top) - 10px);
   font-family: var(--font-label);
   font-weight: 750;
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   line-height: 1;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
   color: var(--black);
 }
 
@@ -1145,5 +1146,31 @@
 
   .draft__amount {
     font-size: 1rem;
+  }
+}
+
+/* The narrowest phones: the bracket's name and period fit beside its step buttons. */
+@media (max-width: 379px) {
+  .bracket__bar {
+    gap: 4px;
+    padding-inline: 8px 6px;
+  }
+
+  .bracket__label {
+    left: 8px;
+    gap: 7px;
+  }
+
+  .bracket__name {
+    font-size: 0.875rem;
+  }
+
+  .bracket__period {
+    font-size: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .bracket__grip {
+    width: 12px;
   }
 }
