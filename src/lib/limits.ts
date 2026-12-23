@@ -1,7 +1,10 @@
 // The two income limits of a Serbian lump-sum ("paušalni") entrepreneur, as pure functions.
 //
-//   - 6,000,000 RSD in a calendar year (1 January to 31 December);
-//   - 8,000,000 RSD in any 365 consecutive days.
+//   - 6,000,000 RSD of total income in a calendar year (1 January to 31 December): every entry,
+//     foreign invoices converted to dinars;
+//   - 8,000,000 RSD of domestic turnover in any 365 consecutive days (the VAT threshold): only the
+//     entries that count toward it. Each entry carries that flag (`countsTowardRolling`): invoices
+//     to domestic clients count, services to foreign companies do not.
 //
 // No React, no I/O, no clock: every function takes the dates it needs.
 //
@@ -22,6 +25,8 @@
 //         a credit note) and lowers the total. Amounts must be finite numbers.
 // Remain  "Remaining" is never negative; `over` says by how much a total exceeds its limit.
 //         A total exactly equal to the limit is not over it.
+// Issued  Entries are issued invoices (sent or paid) and manual income, dated by issue date.
+//         Drafts are not entries; a caller that shows them adds them as a projection.
 
 export const LIMIT_CALENDAR_YEAR_RSD = 6_000_000;
 export const LIMIT_ROLLING_365_RSD = 8_000_000;
@@ -36,6 +41,12 @@ export type CalendarMonth = string;
 export type IncomeEntry = {
   date: CalendarDate;
   amountRsd: number;
+  /**
+   * Whether the entry counts toward the 8,000,000 RSD threshold of the 365-day window (domestic
+   * turnover). True for invoices to domestic clients, false for services to foreign companies.
+   * Missing means true. Every entry counts toward the calendar-year limit, whatever this says.
+   */
+  countsTowardRolling?: boolean;
 };
 
 const DAY_MS = 86_400_000;
@@ -90,10 +101,16 @@ const toParas = (amount: number): number => {
 
 const fromParas = (paras: number): number => paras / 100;
 
-type DayEntry = { day: number; paras: number };
+type DayEntry = { day: number; paras: number; rolling: boolean };
 
 const normalize = (entries: readonly IncomeEntry[]): DayEntry[] =>
-  entries.map((entry) => ({ day: dayNumber(entry.date), paras: toParas(entry.amountRsd) }));
+  entries.map((entry) => ({
+    day: dayNumber(entry.date),
+    paras: toParas(entry.amountRsd),
+    rolling: entry.countsTowardRolling !== false,
+  }));
+
+const forRolling = (entries: readonly DayEntry[]): DayEntry[] => entries.filter((entry) => entry.rolling);
 
 const sumBetween = (entries: readonly DayEntry[], firstDay: number, lastDay: number): number =>
   entries.reduce((sum, entry) => (entry.day >= firstDay && entry.day <= lastDay ? sum + entry.paras : sum), 0);
@@ -108,7 +125,10 @@ export function calendarYearTotal(entries: readonly IncomeEntry[], year: number)
   return fromParas(sumBetween(normalize(entries), dayNumber(`${pad}-01-01`), dayNumber(`${pad}-12-31`)));
 }
 
-/** Total of the entries in the `days`-day window ending on `end`, both ends inclusive. */
+/**
+ * Total of the entries that count toward the 8,000,000 RSD threshold in the `days`-day window
+ * ending on `end`, both ends inclusive.
+ */
 export function rollingTotal(
   entries: readonly IncomeEntry[],
   end: CalendarDate,
@@ -116,7 +136,7 @@ export function rollingTotal(
 ): number {
   if (!Number.isInteger(days) || days < 1) throw new RangeError(`Not a window length: ${days}`);
   const last = dayNumber(end);
-  return fromParas(sumBetween(normalize(entries), last - (days - 1), last));
+  return fromParas(sumBetween(forRolling(normalize(entries)), last - (days - 1), last));
 }
 
 export type LimitReading = {
@@ -137,7 +157,7 @@ export function reading(limit: number, total: number): LimitReading {
 export type LimitStatus = {
   /** Every entry dated in the calendar year of `date`. */
   calendarYear: LimitReading & { year: number };
-  /** The 365 days ending on `date`. */
+  /** The entries that count toward the 8,000,000 RSD threshold in the 365 days ending on `date`. */
   rolling: LimitReading & { start: CalendarDate; end: CalendarDate };
 };
 
@@ -163,8 +183,9 @@ export type WindowTotal = { start: CalendarDate; end: CalendarDate; total: numbe
 
 /**
  * The largest total of any `days`-day window whose last day lies between `from` and `to`
- * (inclusive). Windows may start before `from`: the question it answers is "was the limit crossed
- * at any point between these dates". On a tie the earliest window wins.
+ * (inclusive), counting only the entries that count toward the 8,000,000 RSD threshold. Windows
+ * may start before `from`: the question it answers is "was the limit crossed at any point between
+ * these dates". On a tie the earliest window wins.
  */
 export function largestWindowTotal(
   entries: readonly IncomeEntry[],
@@ -177,7 +198,7 @@ export function largestWindowTotal(
   const last = dayNumber(to);
   if (last < first) throw new RangeError(`Range ends before it starts: ${from} to ${to}`);
 
-  const sorted = normalize(entries)
+  const sorted = forRolling(normalize(entries))
     .filter((entry) => entry.day <= last && entry.day > first - days)
     .sort((a, b) => a.day - b.day);
 
@@ -207,7 +228,10 @@ export type MonthFrame = {
   /** First and last day of the month, inclusive. */
   start: CalendarDate;
   end: CalendarDate;
+  /** Every entry of the month (the calendar-year limit). */
   total: number;
+  /** The entries of the month that count toward the 8,000,000 RSD threshold. */
+  totalForRolling: number;
 };
 
 const monthIndex = (month: CalendarMonth): number => {
@@ -220,7 +244,10 @@ const monthIndex = (month: CalendarMonth): number => {
 const monthOf = (index: number): CalendarMonth =>
   `${String(Math.floor(index / 12)).padStart(4, "0")}-${String((index % 12) + 1).padStart(2, "0")}`;
 
-/** `count` consecutive month frames starting with `firstMonth`, each with the total of its entries. */
+/**
+ * `count` consecutive month frames starting with `firstMonth`, each with the total of its entries
+ * and the part of it that counts toward the 8,000,000 RSD threshold.
+ */
 export function monthFrames(
   entries: readonly IncomeEntry[],
   firstMonth: CalendarMonth,
@@ -229,31 +256,59 @@ export function monthFrames(
   if (!Number.isInteger(count) || count < 0) throw new RangeError(`Not a frame count: ${count}`);
   const firstIndex = monthIndex(firstMonth);
   const totals = new Array<number>(count).fill(0);
+  const rollingTotals = new Array<number>(count).fill(0);
   for (const entry of normalize(entries)) {
     const index = monthIndex(fromDayNumber(entry.day).slice(0, 7)) - firstIndex;
-    if (index >= 0 && index < count) totals[index] += entry.paras;
+    if (index >= 0 && index < count) {
+      totals[index] += entry.paras;
+      if (entry.rolling) rollingTotals[index] += entry.paras;
+    }
   }
   return totals.map((paras, offset) => {
     const month = monthOf(firstIndex + offset);
     const nextMonthStart = dayNumber(`${monthOf(firstIndex + offset + 1)}-01`);
-    return { month, start: `${month}-01`, end: fromDayNumber(nextMonthStart - 1), total: fromParas(paras) };
+    return {
+      month,
+      start: `${month}-01`,
+      end: fromDayNumber(nextMonthStart - 1),
+      total: fromParas(paras),
+      totalForRolling: fromParas(rollingTotals[offset]),
+    };
   });
 }
 
-/** Total of the `width` frames starting at `start`. The bracket must fit on the row of frames. */
+/** The month ("YYYY-MM") `offset` months after `month` (negative: before). */
+export const addMonths = (month: CalendarMonth, offset: number): CalendarMonth => {
+  if (!Number.isInteger(offset)) throw new RangeError(`Not a month offset: ${offset}`);
+  return monthOf(monthIndex(month) + offset);
+};
+
+/** Months from `from` to `to`: 0 for the same month, negative when `to` is earlier. */
+export const monthsBetween = (from: CalendarMonth, to: CalendarMonth): number =>
+  monthIndex(to) - monthIndex(from);
+
+/** Last day of a month, e.g. "2024-02" -> "2024-02-29". */
+export const monthEnd = (month: CalendarMonth): CalendarDate =>
+  fromDayNumber(dayNumber(`${monthOf(monthIndex(month) + 1)}-01`) - 1);
+
+/**
+ * Total, for the 8,000,000 RSD threshold, of the `width` frames starting at `start`. The bracket
+ * must fit on the row of frames.
+ */
 export function bracketTotal(frames: readonly MonthFrame[], start: number, width = BRACKET_MONTHS): number {
   if (!Number.isInteger(width) || width < 1) throw new RangeError(`Not a bracket width: ${width}`);
   if (!Number.isInteger(start) || start < 0 || start + width > frames.length) {
     throw new RangeError(`A ${width}-frame bracket at ${start} does not fit ${frames.length} frames`);
   }
   let paras = 0;
-  for (let index = start; index < start + width; index++) paras += toParas(frames[index].total);
+  for (let index = start; index < start + width; index++) paras += toParas(frames[index].totalForRolling);
   return fromParas(paras);
 }
 
 /**
- * The total of the bracket at every position where it fits: element i covers frames i to
- * i + width - 1. Empty when there are fewer frames than the bracket is wide.
+ * The total, for the 8,000,000 RSD threshold, of the bracket at every position where it fits:
+ * element i covers frames i to i + width - 1. Empty when there are fewer frames than the bracket
+ * is wide.
  *
  * A 12-month bracket is the strip's month-by-month view of the 365-day limit: it covers 365 or 366
  * days depending on the months. Exact figures for a given day come from `rollingTotal`.
@@ -261,7 +316,7 @@ export function bracketTotal(frames: readonly MonthFrame[], start: number, width
 export function bracketTotals(frames: readonly MonthFrame[], width = BRACKET_MONTHS): number[] {
   if (!Number.isInteger(width) || width < 1) throw new RangeError(`Not a bracket width: ${width}`);
   if (frames.length < width) return [];
-  const paras = frames.map((frame) => toParas(frame.total));
+  const paras = frames.map((frame) => toParas(frame.totalForRolling));
   let sum = paras.slice(0, width).reduce((a, b) => a + b, 0);
   const totals = [fromParas(sum)];
   for (let start = 1; start + width <= paras.length; start++) {

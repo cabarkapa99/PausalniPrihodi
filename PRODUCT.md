@@ -12,11 +12,11 @@ Lump-sum taxed entrepreneurs in Serbia ("paušalci"): mostly one-person business
 
 ## Product Purpose
 
-Paušalni Prihodi is an invoicing app that keeps the lump-sum limits in view. A user issues domestic and foreign invoices, and every invoice is counted against both legal limits: 6,000,000 RSD in a calendar year and 8,000,000 RSD in any 365 consecutive days. Success for the website: a visitor understands in one screen what the app does for them and creates a free account at app.pausalni-prihodi.com.
+Paušalni Prihodi is an invoicing app that keeps the lump-sum limits in view. A user issues domestic and foreign invoices, and each invoice is counted against the limits it falls under: 6,000,000 RSD of total income in a calendar year (every invoice, foreign ones converted to dinars), and 8,000,000 RSD of domestic turnover in any 365 consecutive days (the VAT threshold; invoices to foreign companies do not count). Success for the website: a visitor understands in one screen what the app does for them and creates a free account at app.pausalni-prihodi.com.
 
 ## Positioning
 
-The invoice and the limit are one thing here: issuing an invoice moves both limit meters, so the user always knows how much more they may invoice. Built only for paušalci, in Serbian, with the paperwork they actually owe (KPO book, IPS QR for payment, optional SEF XML).
+The invoice and the limit are one thing here: issuing an invoice moves the limit readings it belongs to, so the user always knows how much more they may invoice. Built only for paušalci, in Serbian, with the paperwork they actually owe (KPO book, IPS QR for payment, optional SEF XML).
 
 ## Operating Context
 
@@ -29,7 +29,7 @@ The invoice and the limit are one thing here: issuing an invoice moves both limi
 Confirmed in the app's code (December 2026):
 
 - Domestic invoices in RSD and foreign invoices in EUR or USD; three PDF designs; logo and branding; custom numbering format.
-- Tracking of both limits (6M calendar year, 8M rolling 365 days), with paid, sent and draft amounts shown separately; manual income entries.
+- Tracking of both limits (6M calendar year for all income; 8M rolling 365 days for domestic turnover), with paid, sent and draft amounts shown separately; manual income entries. Decided 23 December 2026 and being built: issued invoices (sent and paid together) count as used, by issue date, and each invoice carries a flag for whether it counts toward the 8M threshold. The KPO book export stays dated by payment.
 - KPO book export (PDF and CSV), IPS QR code on dinar invoices, sending an invoice by email with the PDF attached, scheduled sending.
 - Clients directory. Serbian and English interface.
 - Free plan ("Starter" in the app): unlimited invoices, limits, clients, KPO, IPS QR; PDFs carry a watermark.

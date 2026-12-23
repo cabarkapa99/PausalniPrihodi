@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   addDays,
+  addMonths,
   belgradeDate,
   bracketTotal,
   bracketTotals,
@@ -11,7 +12,9 @@ import {
   limitStatus,
   LIMIT_CALENDAR_YEAR_RSD,
   LIMIT_ROLLING_365_RSD,
+  monthEnd,
   monthFrames,
+  monthsBetween,
   reading,
   rollingTotal,
   windowStart,
@@ -19,6 +22,12 @@ import {
 } from "./limits";
 
 const e = (date: string, amountRsd: number): IncomeEntry => ({ date, amountRsd });
+/** An invoice to a foreign company: counts toward 6M, not toward 8M. */
+const foreign = (date: string, amountRsd: number): IncomeEntry => ({
+  date,
+  amountRsd,
+  countsTowardRolling: false,
+});
 
 describe("constants", () => {
   it("are the two legal limits", () => {
@@ -262,8 +271,20 @@ describe("month frames and the 12-month bracket", () => {
   it("builds consecutive months with inclusive first and last days", () => {
     const frames = monthFrames(entries, "2025-01", 24);
     expect(frames).toHaveLength(24);
-    expect(frames[0]).toEqual({ month: "2025-01", start: "2025-01-01", end: "2025-01-31", total: 101 });
-    expect(frames[1]).toEqual({ month: "2025-02", start: "2025-02-01", end: "2025-02-28", total: 200 });
+    expect(frames[0]).toEqual({
+      month: "2025-01",
+      start: "2025-01-01",
+      end: "2025-01-31",
+      total: 101,
+      totalForRolling: 101,
+    });
+    expect(frames[1]).toEqual({
+      month: "2025-02",
+      start: "2025-02-01",
+      end: "2025-02-28",
+      total: 200,
+      totalForRolling: 200,
+    });
     expect(frames[11]).toMatchObject({ month: "2025-12", total: 300 });
     expect(frames[12]).toMatchObject({ month: "2026-01", total: 400 });
     expect(frames[23]).toMatchObject({ month: "2026-12", end: "2026-12-31", total: 500 });
@@ -294,5 +315,85 @@ describe("month frames and the 12-month bracket", () => {
     expect(() => monthFrames([], "2025-13", 1)).toThrow(RangeError);
     expect(() => monthFrames([], "2025-1", 1)).toThrow(RangeError);
     expect(() => monthFrames([], "2025-01", -1)).toThrow(RangeError);
+  });
+});
+
+describe("the 8,000,000 RSD threshold flag", () => {
+  const entries = [
+    e("2026-01-10", 1_000_000),
+    foreign("2026-01-20", 500_000),
+    e("2026-03-05", 2_000_000),
+    foreign("2026-03-25", 250_000),
+    { date: "2026-04-01", amountRsd: 100, countsTowardRolling: true },
+  ];
+
+  it("counts every entry toward the calendar year", () => {
+    expect(calendarYearTotal(entries, 2026)).toBe(3_750_100);
+  });
+
+  it("leaves invoices to foreign companies out of the 365-day window", () => {
+    expect(rollingTotal(entries, "2026-12-31")).toBe(3_000_100);
+    expect(rollingTotal([foreign("2026-05-01", 9_000_000)], "2026-05-01")).toBe(0);
+  });
+
+  it("treats a missing flag as counting toward the threshold", () => {
+    expect(rollingTotal([{ date: "2026-05-01", amountRsd: 7 }], "2026-05-01")).toBe(7);
+  });
+
+  it("keeps the two readings apart in limitStatus", () => {
+    const status = limitStatus(entries, "2026-06-30");
+    expect(status.calendarYear.total).toBe(3_750_100);
+    expect(status.rolling.total).toBe(3_000_100);
+    expect(status.rolling.remaining).toBe(4_999_900);
+  });
+
+  it("a year under 6M with a domestic window over 8M, and foreign income that moves only the year", () => {
+    const sample = [
+      e("2025-08-15", 4_500_000),
+      e("2026-02-15", 3_800_000),
+      foreign("2026-03-15", 1_000_000),
+    ];
+    const status = limitStatus(sample, "2026-07-31");
+    expect(status.calendarYear.total).toBe(4_800_000);
+    expect(status.rolling.total).toBe(8_300_000);
+    expect(status.rolling.over).toBe(300_000);
+    // Another foreign invoice changes the year, not the window.
+    const more = limitStatus([...sample, foreign("2026-07-01", 500_000)], "2026-07-31");
+    expect(more.calendarYear.total).toBe(5_300_000);
+    expect(more.rolling.total).toBe(8_300_000);
+  });
+
+  it("ignores foreign invoices when looking for the heaviest window", () => {
+    const sample = [foreign("2025-06-01", 9_000_000), e("2025-09-01", 100), e("2026-02-01", 200)];
+    expect(largestWindowTotal(sample, "2025-01-01", "2026-12-31").total).toBe(300);
+  });
+
+  it("gives each month frame both totals, and sums the bracket over the threshold part", () => {
+    const frames = monthFrames(entries, "2026-01", 12);
+    expect(frames[0]).toMatchObject({ total: 1_500_000, totalForRolling: 1_000_000 });
+    expect(frames[2]).toMatchObject({ total: 2_250_000, totalForRolling: 2_000_000 });
+    expect(frames[3]).toMatchObject({ total: 100, totalForRolling: 100 });
+    expect(bracketTotal(frames, 0)).toBe(3_000_100);
+    expect(bracketTotals(frames)).toEqual([3_000_100]);
+  });
+});
+
+describe("month arithmetic", () => {
+  it("adds months across years", () => {
+    expect(addMonths("2026-12", 1)).toBe("2027-01");
+    expect(addMonths("2026-01", -1)).toBe("2025-12");
+    expect(addMonths("2026-06", -18)).toBe("2024-12");
+    expect(() => addMonths("2026-06", 0.5)).toThrow(RangeError);
+  });
+
+  it("counts months between two months", () => {
+    expect(monthsBetween("2025-01", "2026-12")).toBe(23);
+    expect(monthsBetween("2026-03", "2026-01")).toBe(-2);
+  });
+
+  it("knows the last day of a month, also in February of a leap year", () => {
+    expect(monthEnd("2024-02")).toBe("2024-02-29");
+    expect(monthEnd("2026-02")).toBe("2026-02-28");
+    expect(monthEnd("2026-12")).toBe("2026-12-31");
   });
 });
