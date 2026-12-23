@@ -1,7 +1,6 @@
 // Review captures: full-page or first-viewport screenshots of the site, each validated (every image
 // loaded after scrolling to the bottom and back, no horizontal overflow, no CSP violation, no console
-// error) and recorded in <out>/report.json under "shots". For the four first-viewport captures of
-// the landing page it also measures the share of orange pixels ("orangeShare").
+// error) and recorded in <out>/report.json under "shots".
 //
 // Usage (the site must be running on REVIEW_BASE, default http://localhost:3120):
 //   node scripts/review/capture.mjs <out-dir> <name,name,...|all|production|drafts> "<build label>"
@@ -40,43 +39,11 @@ const groups = {
   production: Object.keys(shots).filter((name) => !draftsOnly.includes(name)),
 };
 const names = groups[process.argv[3]] ?? (process.argv[3] ?? "").split(",").filter(Boolean);
-const orangeShots = ["desktop-fold", "desktop-1280", "mobile-fold", "mobile-320"];
 
 fs.mkdirSync(out, { recursive: true });
 const reportFile = path.join(out, "report.json");
 const report = fs.existsSync(reportFile) ? JSON.parse(fs.readFileSync(reportFile, "utf8")) : {};
 report.shots ??= {};
-
-// Orange = R > 150, R - G > 60, R - B > 90: the tape orange (#ff6113) and its grain, on every second pixel.
-async function orangeShare(browser, file) {
-  const page = await browser.newPage();
-  try {
-    const data = `data:image/png;base64,${fs.readFileSync(file).toString("base64")}`;
-    return await page.evaluate(async (src) => {
-      const img = new Image();
-      img.src = src;
-      await img.decode();
-      const canvas = document.createElement("canvas");
-      canvas.width = img.naturalWidth;
-      canvas.height = img.naturalHeight;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0);
-      const { data: px } = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      let n = 0;
-      let t = 0;
-      for (let y = 0; y < canvas.height; y += 2) {
-        for (let x = 0; x < canvas.width; x += 2) {
-          const i = (y * canvas.width + x) * 4;
-          t++;
-          if (px[i] > 150 && px[i] - px[i + 1] > 60 && px[i] - px[i + 2] > 90) n++;
-        }
-      }
-      return Math.round((n / t) * 1000) / 10;
-    }, data);
-  } finally {
-    await page.close();
-  }
-}
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 let failed = 0;
@@ -100,15 +67,18 @@ try {
       await page.getByRole("button", { name: "Učitaj primer" }).click();
       await page.waitForTimeout(400);
     }
-    // Scroll to the bottom and back so every lazy image is requested, then wait for all of them.
+    // Scroll to the bottom and back so every lazy image is requested, then wait for all of them. The
+    // jumps are instant: the site sets scroll-behavior: smooth, and smooth steps 90 ms apart never
+    // reach the bottom of a long page, so its last lazy image (the footer's logo) was never asked for.
     await page.evaluate(async () => {
+      const jump = (top) => scrollTo({ top, behavior: "instant" });
       for (let y = 0; y <= document.documentElement.scrollHeight; y += Math.max(300, innerHeight * 0.7)) {
-        scrollTo(0, y);
+        jump(y);
         await new Promise((r) => setTimeout(r, 90));
       }
-      scrollTo(0, document.documentElement.scrollHeight);
-      await new Promise((r) => setTimeout(r, 150));
-      scrollTo(0, 0);
+      jump(document.documentElement.scrollHeight);
+      await new Promise((r) => setTimeout(r, 250));
+      jump(0);
     });
     let imagesOk = true;
     try {
@@ -119,27 +89,25 @@ try {
     await page.waitForTimeout(600);
     const checks = await page.evaluate(() => ({
       overflowX: document.documentElement.scrollWidth - window.innerWidth,
-      images: [...document.images].map((img) => `${img.alt ? img.alt.slice(0, 24) : img.src.split("/").pop().slice(0, 30)}:${img.complete && img.naturalWidth > 0 ? "ok" : "MISSING"}`),
+      images: [...document.images].map((img) => `${img.alt ? img.alt.slice(0, 24) : decodeURIComponent(img.src).split("/").pop().slice(0, 40)}:${img.complete && img.naturalWidth > 0 ? "ok" : "MISSING"}`),
       csp: window.__csp,
       h1: document.querySelector("h1")?.textContent?.trim().slice(0, 60),
       height: document.documentElement.scrollHeight,
     }));
-    if (!imagesOk) issues.push("an image did not load");
+    if (!imagesOk) issues.push(`an image did not load: ${checks.images.filter((i) => i.endsWith(":MISSING")).join(", ")}`);
     if (checks.overflowX > 0) issues.push(`horizontal overflow ${checks.overflowX}px`);
     if (checks.csp.length) issues.push(`CSP: ${checks.csp.join(", ")}`);
     const file = path.join(out, `${name}.png`);
     await page.screenshot({ path: file, fullPage: full });
     await context.close();
     const entry = { build, commit, route, size: `${width}x${height}`, fullPage: full, status: response?.status(), ...checks, issues };
-    if (orangeShots.includes(name)) entry.orangeSharePercent = await orangeShare(browser, file);
     report.shots[name] = entry;
     if (issues.length) failed++;
-    console.log(`${name} [${build} ${commit}] ${response?.status()} images=${checks.images.map((i) => i.split(":").pop()).join(",") || "none"} issues=${issues.length ? issues.join("; ") : "none"} h=${checks.height}${entry.orangeSharePercent !== undefined ? ` orange=${entry.orangeSharePercent}%` : ""}`);
+    console.log(`${name} [${build} ${commit}] ${response?.status()} images=${checks.images.map((i) => i.split(":").pop()).join(",") || "none"} issues=${issues.length ? issues.join("; ") : "none"} h=${checks.height}`);
   }
 } finally {
   await browser.close();
 }
-const shares = Object.fromEntries(orangeShots.filter((n) => report.shots[n]?.orangeSharePercent !== undefined).map((n) => [n, report.shots[n].orangeSharePercent]));
-if (Object.keys(shares).length) report.orangeShare = { method: "every second pixel; orange = R>150, R-G>60, R-B>90", percent: shares };
+delete report.orangeShare;
 fs.writeFileSync(reportFile, JSON.stringify(report, null, 1));
 process.exit(failed ? 1 : 0);
