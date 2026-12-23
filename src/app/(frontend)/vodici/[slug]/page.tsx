@@ -14,6 +14,11 @@ import { absoluteUrl, SITE_URL } from "@/lib/site";
 
 export const revalidate = 43200;
 
+// Only the guides known at build time have pages; any other slug is an unknown URL and gets the
+// prerendered 404 (app/global-not-found.tsx). A guide created only in the CMS appears after the
+// next deployment; editing an existing guide shows up on save.
+export const dynamicParams = false;
+
 type Params = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
