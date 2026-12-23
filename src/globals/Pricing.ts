@@ -12,6 +12,8 @@ export const Pricing: GlobalConfig = {
     afterChange: [revalidateAfterGlobalChange],
   },
   fields: [
+    { name: "metaTitle", type: "text", label: "Naslov za pretraživače" },
+    { name: "metaDescription", type: "textarea", label: "Opis za pretraživače" },
     { name: "heading", type: "text", label: "Naslov" },
     { name: "intro", type: "textarea", label: "Uvod" },
     {
@@ -31,6 +33,7 @@ export const Pricing: GlobalConfig = {
           ],
         },
         { name: "name", type: "text", label: "Naziv" },
+        { name: "subtitle", type: "text", label: "Red ispod naziva" },
         { name: "description", type: "textarea", label: "Kratak opis" },
         {
           name: "prices",
@@ -72,6 +75,34 @@ export const Pricing: GlobalConfig = {
           fields: [{ name: "text", type: "text", required: true, label: "Tekst" }],
         },
         { name: "actionLabel", type: "text", label: "Tekst dugmeta" },
+      ],
+    },
+    {
+      name: "comparison",
+      type: "array",
+      label: "Poređenje planova",
+      labels: { singular: "Red", plural: "Redovi" },
+      fields: [
+        { name: "label", type: "text", required: true, label: "Šta se poredi" },
+        { name: "free", type: "text", required: true, label: "Besplatan plan" },
+        { name: "pro", type: "text", required: true, label: "Pro" },
+      ],
+    },
+    { name: "footnote", type: "textarea", label: "Napomena ispod planova" },
+    {
+      name: "explanation",
+      type: "array",
+      label: "Plaćanje, otkazivanje, povraćaj",
+      labels: { singular: "Blok", plural: "Blokovi" },
+      fields: [
+        { name: "title", type: "text", required: true, label: "Naslov" },
+        {
+          name: "body",
+          type: "textarea",
+          required: true,
+          label: "Tekst",
+          admin: { description: "[tekst](/putanja) pravi link ka strani sajta." },
+        },
       ],
     },
     {

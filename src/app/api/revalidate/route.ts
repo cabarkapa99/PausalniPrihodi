@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 
 // On-demand revalidation, called by the Payload hooks in src/lib/revalidate.ts after an editor
@@ -54,6 +54,8 @@ export async function POST(request: Request) {
   for (const target of targets) {
     revalidatePath(target.path, target.type);
   }
+  // Content cached outside the page cache (the calculator's copy, src/app/(frontend)/kalkulator).
+  revalidateTag("cms");
 
   return NextResponse.json({ ok: true, revalidated: targets });
 }

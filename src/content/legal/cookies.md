@@ -1,6 +1,6 @@
 ## 1. Šta su kolačići?
 
-Kolačići (cookies) su male tekstualne datoteke koje se čuvaju na vašem uređaju kada posetite našu aplikaciju. Oni nam pomažu da poboljšamo vaše iskustvo korišćenja aplikacije i da razumemo kako koristite našu uslugu.
+Kolačići (cookies) su male tekstualne datoteke koje se čuvaju na vašem uređaju kada posetite našu aplikaciju. Oni omogućavaju prijavu i pamte vaša podešavanja.
 
 Kolačići ne sadrže lične podatke koji mogu identifikovati vas kao fizičku osobu, osim ako eksplicitno ne unesete takve informacije.
 
@@ -10,9 +10,7 @@ Paušalni Prihodi koristi kolačiće za sledeće svrhe:
 
 - Autentifikaciju i sigurnost
 - Pamćenje vaših preferenci
-- Analizu korišćenja aplikacije
 - Poboljšanje funkcionalnosti
-- Personalizaciju sadržaja
 
 ## 3. Tipovi kolačića koje koristimo
 
@@ -30,33 +28,15 @@ Ovi kolačići su neophodni za osnovno funkcionisanje aplikacije i ne mogu se is
 Ovi kolačići omogućavaju aplikaciji da pamti vaše izbore i preferencije:
 
 - Jezik aplikacije
-- Tema (svetla/tamna)
-- Podešavanja prikaza
-- Poslednje aktivnosti
 
-### 3.3 Analitički kolačići
+### 3.3 Analitički i marketing kolačići
 
-Koristimo analitičke kolačiće da razumemo kako korisnici koriste našu aplikaciju:
-
-- Broj posetilaca
-- Najčešće korišćene funkcionalnosti
-- Vreme provedeno u aplikaciji
-- Greške i probleme
-
-### 3.4 Marketing kolačići
-
-Trenutno ne koristimo marketing kolačiće, ali možemo ih dodati u budućnosti za:
-
-- Pratenje konverzija
-- Personalizovane oglase
-- Retargeting kampanje
+Ne koristimo analitičke ni marketing kolačiće.
 
 ## 4. Kolačići trećih strana
 
 Naša aplikacija može koristiti servise trećih strana koji postavljaju svoje kolačiće:
 
-- Google Analytics: Za analizu korišćenja aplikacije
-- Google Fonts: Za učitavanje fontova
 - CDN servisi: Za brže učitavanje sadržaja
 
 Ovi kolačići se regulišu politikama privatnosti odgovarajućih kompanija.
@@ -72,10 +52,6 @@ Možete kontrolisati kolačiće kroz podešavanja vašeg pregledača:
 - Safari: Preferencije → Privatnost → Kolačići
 - Edge: Postavke → Kolačići i dozvole lokacije
 
-### 5.2 Kroz aplikaciju
-
-U aplikaciji možete upravljati funkcionalnim kolačićima kroz podešavanja naloga.
-
 ## 6. Posledice isključivanja kolačića
 
 Ako isključite kolačiće, neke funkcionalnosti aplikacije možda neće raditi pravilno:
@@ -89,9 +65,9 @@ Ako isključite kolačiće, neke funkcionalnosti aplikacije možda neće raditi 
 
 Kolačići koje koristimo imaju različito trajanje:
 
-- Sešn kolačići: Brišu se kada zatvorite pregledač
+- Sesijski kolačići: Brišu se kada zatvorite pregledač
 - Trajni kolačići: Ostaju na uređaju određeno vreme
-- Autentifikacijski kolačići: Obično 30 dana
+- Kolačići za prijavu: Obično 30 dana
 - Preferencije: Do 1 godine
 
 ## 8. Sigurnost kolačića

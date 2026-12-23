@@ -10,12 +10,17 @@ export const Calculator: GlobalConfig = {
     afterChange: [revalidateAfterGlobalChange],
   },
   fields: [
+    { name: "metaTitle", type: "text", label: "Naslov za pretraživače" },
+    { name: "metaDescription", type: "textarea", label: "Opis za pretraživače" },
     { name: "heading", type: "text", label: "Naslov" },
     { name: "intro", type: "textarea", label: "Uvod" },
+    { name: "limitations", type: "textarea", label: "Šta kalkulator ne radi" },
+    { name: "storageNote", type: "textarea", label: "Gde se čuvaju upisani iznosi" },
+    { name: "methodTitle", type: "text", label: "Naslov objašnjenja" },
     {
       name: "explanation",
       type: "array",
-      label: "Objašnjenje",
+      label: "Objašnjenje (kako kalkulator računa)",
       labels: { singular: "Blok", plural: "Blokovi" },
       fields: [
         { name: "title", type: "text", required: true, label: "Naslov" },
@@ -38,5 +43,6 @@ export const Calculator: GlobalConfig = {
     },
     { name: "noscript", type: "textarea", label: "Poruka bez JavaScript-a" },
     { name: "disclaimer", type: "textarea", label: "Napomena" },
+    { name: "ctaLine", type: "text", label: "Red iznad dugmeta za nalog" },
   ],
 };

@@ -14,8 +14,11 @@ export const Landing: GlobalConfig = {
     { name: "hook", type: "text", label: "Udarna rečenica" },
     { name: "supportingLine", type: "textarea", label: "Prateća rečenica" },
     { name: "primaryActionLabel", type: "text", label: "Glavno dugme (otvaranje naloga)" },
+    { name: "primaryActionNote", type: "text", label: "Red ispod glavnog dugmeta" },
     { name: "secondaryActionLabel", type: "text", label: "Drugo dugme (kalkulator)" },
     { name: "signInLabel", type: "text", label: "Link za prijavu" },
+    { name: "shareTitle", type: "text", label: "Naslov za deljenje (Open Graph)" },
+    { name: "shareDescription", type: "textarea", label: "Opis za deljenje (Open Graph)" },
     {
       name: "sections",
       type: "array",
@@ -29,7 +32,7 @@ export const Landing: GlobalConfig = {
           required: true,
           label: "Ključ",
           admin: {
-            description: "Stalni identifikator koji strana koristi (npr. limiti, funkcije). Ne menjati.",
+            description: "Stalni identifikator koji strana koristi (npr. faktura, limiti, kpo). Ne menjati.",
           },
         },
         { name: "title", type: "text", label: "Naslov" },
@@ -37,7 +40,9 @@ export const Landing: GlobalConfig = {
           name: "body",
           type: "textarea",
           label: "Tekst",
-          admin: { description: "Pasusi su odvojeni praznim redom." },
+          admin: {
+            description: "Pasusi su odvojeni praznim redom. [tekst](/putanja) pravi link ka strani sajta.",
+          },
         },
         {
           name: "items",
@@ -48,6 +53,15 @@ export const Landing: GlobalConfig = {
             { name: "title", type: "text", required: true, label: "Naslov" },
             { name: "text", type: "textarea", label: "Tekst" },
           ],
+        },
+        { name: "linkLabel", type: "text", label: "Link ispod sekcije: tekst" },
+        {
+          name: "linkHref",
+          type: "text",
+          label: "Link ispod sekcije: putanja",
+          admin: {
+            description: "Putanja na ovom sajtu, npr. /vodici/kpo-knjiga. Link ka neobjavljenom vodiču se ne prikazuje.",
+          },
         },
       ],
     },

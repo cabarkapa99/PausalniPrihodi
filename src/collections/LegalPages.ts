@@ -1,6 +1,7 @@
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import type { CollectionConfig } from "payload";
 
+import { editorFeatures } from "../lib/editor.ts";
 import {
   revalidateAfterDocumentChange,
   revalidateAfterDocumentDelete,
@@ -56,7 +57,7 @@ export const LegalPages: CollectionConfig = {
       type: "richText",
       required: true,
       label: "Tekst",
-      editor: lexicalEditor({}),
+      editor: lexicalEditor({ features: editorFeatures }),
     },
   ],
 };

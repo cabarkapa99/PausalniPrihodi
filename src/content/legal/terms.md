@@ -4,13 +4,15 @@ Dobrodošli u Paušalni Prihodi. Korišćenjem naše aplikacije ("Usluga"), vi s
 
 ## 2. Opis usluge
 
-Paušalni Prihodi je aplikacija dizajnirana za paušalne preduzetnike u Srbiji za praćenje prihoda, obračunavanje poreza i upravljanje finansijskim podacima. Usluga uključuje:
+Paušalni Prihodi je aplikacija za paušalne preduzetnike u Srbiji za izdavanje faktura i praćenje limita prihoda. Usluga uključuje:
 
-- Unos i praćenje prihoda
-- Automatski obračun poreza
-- Generisanje izveštaja
-- Pregled finansijskih trendova
-- Eksport podataka
+- Domaće i međunarodne fakture u dinarima, evrima i dolarima
+- Tri izgleda PDF fakture, sa vašim logom i bojama, i numeraciju faktura u formatu koji izaberete
+- Slanje fakture emailom sa PDF-om u prilogu, odmah ili zakazano
+- Imenik klijenata
+- Zbirove za limite od 6.000.000 RSD u kalendarskoj godini i 8.000.000 RSD u 365 dana i ručni unos prihoda
+- Izvoz KPO knjige (PDF i CSV) i NBS IPS QR kod na fakturama u dinarima
+- Na Pro planu: mesečne ponavljajuće fakture, SEF XML izvoz, API za integracije i PDF fakture bez natpisa pausalni-prihodi.com
 
 ## 3. Registracija i nalog
 
@@ -32,8 +34,8 @@ Ne smete deliti svoje korisničke podatke sa drugim osobama ili dozvoliti drugim
 ### 4.1 Dozvoljene aktivnosti
 
 - Korišćenje aplikacije u skladu sa namenom
-- Unos vlastitih finansijskih podataka
-- Generisanje izveštaja za ličnu upotrebu
+- Unos podataka o svojoj firmi, klijentima, fakturama i prihodima
+- Izdavanje i slanje faktura za svoje poslovanje
 - Kontaktiranje podrške za pomoć
 
 ### 4.2 Zabranjene aktivnosti
@@ -71,7 +73,7 @@ U najvećoj meri dozvoljenoj zakonom, Paušalni Prihodi neće biti odgovoran za 
 
 ## 8. Prekidanje usluge
 
-Možemo prekinuti ili suspendovati vaš pristup usluzi u bilo kom trenutku, bez prethodne obaveštenosti, zbog:
+Možemo prekinuti ili suspendovati vaš pristup usluzi u bilo kom trenutku, bez prethodnog obaveštenja, zbog:
 
 - Kršenja ovih uslova
 - Zakonskih zahteva
@@ -88,7 +90,7 @@ Uslugu Paušalni Prihodi pruža UWIT DOO. Naplatu Pro pretplate obrađuje Paddle
 
 Pro plan se plaća platnom karticom: 3 € mesečno ili 29 € godišnje. Pretplata se automatski obnavlja na kraju svakog obračunskog perioda dok je ne otkažete.
 
-Pretplatu možete otkazati u bilo kom trenutku u aplikaciji (Profil → Pretplata). Otkazivanje stupa na snagu na kraju tekućeg plaćenog perioda — do tada zadržavate sve Pro funkcije.
+Pretplatu možete otkazati u bilo kom trenutku u aplikaciji (Profil → Pretplata → Pređi na Starter). Otkazivanje stupa na snagu na kraju tekućeg plaćenog perioda — do tada zadržavate sve Pro funkcije.
 
 Uslovi povraćaja novca opisani su u Politici refundacije, dostupnoj na pausalni-prihodi.com/refund.
 

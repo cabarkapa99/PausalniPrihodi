@@ -11,6 +11,7 @@ import { pricing as pricingFile } from "@/content/pricing";
 import { site as siteFile } from "@/content/site";
 import type {
   CalculatorContent,
+  ComparisonRow,
   FaqContent,
   GuideMeta,
   LandingContent,
@@ -22,8 +23,10 @@ import type {
   QuestionAnswer,
   SiteContent,
   Source,
+  TitledText,
 } from "@/content/types";
 import { isCalendarDate, toCalendarDate } from "@/lib/dates";
+import { formatAmount } from "@/lib/money";
 import { markdownToRichText, readContentFile, type RichTextState } from "@/lib/markdown";
 import { getPayloadClient } from "@/lib/payload";
 
@@ -94,18 +97,19 @@ const list = <T>(value: unknown, map: (row: Doc) => T | null, fallback: T[]): T[
   return mapped.length > 0 ? mapped : fallback;
 };
 
+const titledText = (row: Doc): TitledText | null => {
+  const title = text(row.title, "");
+  const body = text(row.body, "");
+  return title && body ? { title, body } : null;
+};
+
 const questionAnswer = (row: Doc): QuestionAnswer | null => {
   const question = text(row.question, "");
   const answer = text(row.answer, "");
   return question && answer ? { question, answer } : null;
 };
 
-/** Splits a plain-text field into paragraphs (separated by an empty line). */
-export const paragraphs = (value: string): string[] =>
-  value
-    .split(/\n\s*\n/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean);
+export { paragraphs } from "@/lib/text";
 
 // ---------------------------------------------------------------------------------------------
 // Site settings
@@ -130,6 +134,9 @@ export const getSite = cache(async (): Promise<Site> => {
       registrationNumber: text(operator.registrationNumber, siteFile.operator.registrationNumber),
       address: text(operator.address, siteFile.operator.address),
     },
+    paymentsLine: text(cms?.paymentsLine, siteFile.paymentsLine),
+    contentNote: text(cms?.contentNote, siteFile.contentNote),
+    copyrightHolder: text(cms?.copyrightHolder, siteFile.copyrightHolder),
     ogImageUrl: ogImage && typeof ogImage.url === "string" ? ogImage.url : null,
   };
 });
@@ -155,6 +162,8 @@ const mergeSection = (cms: Doc | undefined, file: LandingSection | undefined, ke
     },
     file?.items ?? [],
   ),
+  linkLabel: text(cms?.linkLabel, file?.linkLabel ?? ""),
+  linkHref: text(cms?.linkHref, file?.linkHref ?? ""),
 });
 
 export const getLanding = cache(async (): Promise<LandingContent> => {
@@ -174,15 +183,25 @@ export const getLanding = cache(async (): Promise<LandingContent> => {
     hook: text(cms?.hook, landingFile.hook),
     supportingLine: text(cms?.supportingLine, landingFile.supportingLine),
     primaryActionLabel: text(cms?.primaryActionLabel, landingFile.primaryActionLabel),
+    primaryActionNote: text(cms?.primaryActionNote, landingFile.primaryActionNote),
     secondaryActionLabel: text(cms?.secondaryActionLabel, landingFile.secondaryActionLabel),
     signInLabel: text(cms?.signInLabel, landingFile.signInLabel),
+    shareTitle: text(cms?.shareTitle, landingFile.shareTitle),
+    shareDescription: text(cms?.shareDescription, landingFile.shareDescription),
     sections,
   };
 });
 
 /** The landing section with this key, or an empty one, so a page never breaks on a missing key. */
 export const sectionByKey = (landing: LandingContent, key: string): LandingSection =>
-  landing.sections.find((section) => section.key === key) ?? { key, title: "", body: "", items: [] };
+  landing.sections.find((section) => section.key === key) ?? {
+    key,
+    title: "",
+    body: "",
+    items: [],
+    linkLabel: "",
+    linkHref: "",
+  };
 
 // ---------------------------------------------------------------------------------------------
 // Pricing
@@ -196,6 +215,7 @@ const mergePlan = (cms: Doc, file: Plan | undefined): Plan | null => {
   return {
     key,
     name: text(cms.name, file?.name ?? ""),
+    subtitle: text(cms.subtitle, file?.subtitle ?? ""),
     description: text(cms.description, file?.description ?? ""),
     prices: list(
       cms.prices,
@@ -220,9 +240,21 @@ export const getPricing = cache(async (): Promise<PricingContent> => {
   const fileByKey = new Map(pricingFile.plans.map((plan) => [plan.key, plan]));
 
   return {
+    metaTitle: text(cms?.metaTitle, pricingFile.metaTitle),
+    metaDescription: text(cms?.metaDescription, pricingFile.metaDescription),
     heading: text(cms?.heading, pricingFile.heading),
     intro: text(cms?.intro, pricingFile.intro),
     plans: list(cms?.plans, (row) => mergePlan(row, fileByKey.get(row.key as Plan["key"])), pricingFile.plans),
+    comparison: list(
+      cms?.comparison,
+      (row): ComparisonRow | null => {
+        const label = text(row.label, "");
+        return label ? { label, free: text(row.free, ""), pro: text(row.pro, "") } : null;
+      },
+      pricingFile.comparison,
+    ),
+    footnote: text(cms?.footnote, pricingFile.footnote),
+    explanation: list(cms?.explanation, titledText, pricingFile.explanation),
     questions: list(cms?.questions, questionAnswer, pricingFile.questions),
   };
 });
@@ -230,16 +262,22 @@ export const getPricing = cache(async (): Promise<PricingContent> => {
 const PERIOD_LABELS: Record<Plan["prices"][number]["period"], string> = {
   month: "mesečno",
   year: "godišnje",
-  forever: "zauvek",
+  forever: "bez roka trajanja",
 };
+
+/** Whether a path on this site may be linked: a guide only while it is listed (published, or drafts shown). */
+export async function linkablePath(href: string): Promise<boolean> {
+  if (!href.startsWith("/")) return false;
+  const match = /^\/vodici\/([a-z0-9-]+)\/?$/.exec(href);
+  if (!match) return true;
+  return (await listGuides()).some((guide) => guide.slug === match[1]);
+}
 
 /** "3 €", "29 €", "0 €" */
 export const formatPrice = (line: Plan["prices"][number]) =>
-  line.currency === "EUR"
-    ? `${line.amount.toLocaleString("sr-Latn-RS")} €`
-    : `${line.amount.toLocaleString("sr-Latn-RS")} RSD`;
+  line.currency === "EUR" ? `${formatAmount(line.amount)} €` : `${formatAmount(line.amount)} RSD`;
 
-/** "mesečno", "godišnje", "zauvek" */
+/** "mesečno", "godišnje", "bez roka trajanja" */
 export const formatPeriod = (line: Plan["prices"][number]) => PERIOD_LABELS[line.period];
 
 // ---------------------------------------------------------------------------------------------
@@ -259,17 +297,14 @@ export const getCalculator = cache(async (): Promise<CalculatorContent> => {
   const fileLabels = calculatorFile.labels;
 
   return {
+    metaTitle: text(cms?.metaTitle, calculatorFile.metaTitle),
+    metaDescription: text(cms?.metaDescription, calculatorFile.metaDescription),
     heading: text(cms?.heading, calculatorFile.heading),
     intro: text(cms?.intro, calculatorFile.intro),
-    explanation: list(
-      cms?.explanation,
-      (row) => {
-        const title = text(row.title, "");
-        const body = text(row.body, "");
-        return title && body ? { title, body } : null;
-      },
-      calculatorFile.explanation,
-    ),
+    limitations: text(cms?.limitations, calculatorFile.limitations),
+    storageNote: text(cms?.storageNote, calculatorFile.storageNote),
+    methodTitle: text(cms?.methodTitle, calculatorFile.methodTitle),
+    explanation: list(cms?.explanation, titledText, calculatorFile.explanation),
     labels: {
       entryDate: text(labels.entryDate, fileLabels.entryDate),
       entryAmount: text(labels.entryAmount, fileLabels.entryAmount),
@@ -281,6 +316,7 @@ export const getCalculator = cache(async (): Promise<CalculatorContent> => {
     },
     noscript: text(cms?.noscript, calculatorFile.noscript),
     disclaimer: text(cms?.disclaimer, calculatorFile.disclaimer),
+    ctaLine: text(cms?.ctaLine, calculatorFile.ctaLine),
   };
 });
 

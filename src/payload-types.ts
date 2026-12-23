@@ -499,7 +499,13 @@ export interface SiteSetting {
   contactPhone?: string | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
+  /**
+   * Ne koristi se: sajt sam pravi sliku za deljenje (src/app/(frontend)/opengraph-image.tsx).
+   */
   ogImage?: (number | null) | Media;
+  paymentsLine?: string | null;
+  contentNote?: string | null;
+  copyrightHolder?: string | null;
   /**
    * Podaci operatera za pravne strane i strukturisane podatke. Popunjava vlasnik.
    */
@@ -521,17 +527,20 @@ export interface Landing {
   hook?: string | null;
   supportingLine?: string | null;
   primaryActionLabel?: string | null;
+  primaryActionNote?: string | null;
   secondaryActionLabel?: string | null;
   signInLabel?: string | null;
+  shareTitle?: string | null;
+  shareDescription?: string | null;
   sections?:
     | {
         /**
-         * Stalni identifikator koji strana koristi (npr. limiti, funkcije). Ne menjati.
+         * Stalni identifikator koji strana koristi (npr. faktura, limiti, kpo). Ne menjati.
          */
         key: string;
         title?: string | null;
         /**
-         * Pasusi su odvojeni praznim redom.
+         * Pasusi su odvojeni praznim redom. [tekst](/putanja) pravi link ka strani sajta.
          */
         body?: string | null;
         items?:
@@ -541,6 +550,11 @@ export interface Landing {
               id?: string | null;
             }[]
           | null;
+        linkLabel?: string | null;
+        /**
+         * Putanja na ovom sajtu, npr. /vodici/kpo-knjiga. Link ka neobjavljenom vodiču se ne prikazuje.
+         */
+        linkHref?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -553,12 +567,15 @@ export interface Landing {
  */
 export interface Pricing {
   id: number;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
   heading?: string | null;
   intro?: string | null;
   plans?:
     | {
         key: 'free' | 'pro';
         name?: string | null;
+        subtitle?: string | null;
         description?: string | null;
         prices?:
           | {
@@ -576,6 +593,25 @@ export interface Pricing {
             }[]
           | null;
         actionLabel?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  comparison?:
+    | {
+        label: string;
+        free: string;
+        pro: string;
+        id?: string | null;
+      }[]
+    | null;
+  footnote?: string | null;
+  explanation?:
+    | {
+        title: string;
+        /**
+         * [tekst](/putanja) pravi link ka strani sajta.
+         */
+        body: string;
         id?: string | null;
       }[]
     | null;
@@ -612,8 +648,13 @@ export interface Faq {
  */
 export interface Calculator {
   id: number;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
   heading?: string | null;
   intro?: string | null;
+  limitations?: string | null;
+  storageNote?: string | null;
+  methodTitle?: string | null;
   explanation?:
     | {
         title: string;
@@ -632,6 +673,7 @@ export interface Calculator {
   };
   noscript?: string | null;
   disclaimer?: string | null;
+  ctaLine?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -647,6 +689,9 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   metaTitle?: T;
   metaDescription?: T;
   ogImage?: T;
+  paymentsLine?: T;
+  contentNote?: T;
+  copyrightHolder?: T;
   operator?:
     | T
     | {
@@ -667,8 +712,11 @@ export interface LandingSelect<T extends boolean = true> {
   hook?: T;
   supportingLine?: T;
   primaryActionLabel?: T;
+  primaryActionNote?: T;
   secondaryActionLabel?: T;
   signInLabel?: T;
+  shareTitle?: T;
+  shareDescription?: T;
   sections?:
     | T
     | {
@@ -682,6 +730,8 @@ export interface LandingSelect<T extends boolean = true> {
               text?: T;
               id?: T;
             };
+        linkLabel?: T;
+        linkHref?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -693,6 +743,8 @@ export interface LandingSelect<T extends boolean = true> {
  * via the `definition` "pricing_select".
  */
 export interface PricingSelect<T extends boolean = true> {
+  metaTitle?: T;
+  metaDescription?: T;
   heading?: T;
   intro?: T;
   plans?:
@@ -700,6 +752,7 @@ export interface PricingSelect<T extends boolean = true> {
     | {
         key?: T;
         name?: T;
+        subtitle?: T;
         description?: T;
         prices?:
           | T
@@ -717,6 +770,22 @@ export interface PricingSelect<T extends boolean = true> {
               id?: T;
             };
         actionLabel?: T;
+        id?: T;
+      };
+  comparison?:
+    | T
+    | {
+        label?: T;
+        free?: T;
+        pro?: T;
+        id?: T;
+      };
+  footnote?: T;
+  explanation?:
+    | T
+    | {
+        title?: T;
+        body?: T;
         id?: T;
       };
   questions?:
@@ -752,8 +821,13 @@ export interface FaqSelect<T extends boolean = true> {
  * via the `definition` "calculator_select".
  */
 export interface CalculatorSelect<T extends boolean = true> {
+  metaTitle?: T;
+  metaDescription?: T;
   heading?: T;
   intro?: T;
+  limitations?: T;
+  storageNote?: T;
+  methodTitle?: T;
   explanation?:
     | T
     | {
@@ -774,6 +848,7 @@ export interface CalculatorSelect<T extends boolean = true> {
       };
   noscript?: T;
   disclaimer?: T;
+  ctaLine?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

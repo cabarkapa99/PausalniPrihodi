@@ -4,7 +4,7 @@ Pro pretplatu za Paušalni Prihodi (uslugu pruža UWIT DOO) naplaćuje Paddle.co
 
 ## 2. Otkazivanje pretplate
 
-Pretplatu možete otkazati u bilo kom trenutku, jednim klikom, u aplikaciji: Profil → Pretplata → Pređi na Starter. Otkazivanje stupa na snagu na kraju tekućeg plaćenog perioda — do tada zadržavate pun pristup Pro funkcijama i novih naplata neće biti. Zakazano otkazivanje možete poništiti opcijom „Zadrži Pro“ pre isteka perioda.
+Pretplatu možete otkazati u bilo kom trenutku u aplikaciji: Profil → Pretplata → Pređi na Starter, pa potvrdite otkazivanje. Otkazivanje stupa na snagu na kraju tekućeg plaćenog perioda — do tada zadržavate pun pristup Pro funkcijama i novih naplata neće biti. Zakazano otkazivanje možete poništiti opcijom „Zadrži Pro“ pre isteka perioda.
 
 ## 3. Garancija povraćaja novca — rok od 30 dana
 
@@ -20,7 +20,7 @@ Pišite nam na podrska@pausalni-prihodi.com sa email adresom naloga i datumom up
 
 ## 6. Besplatan (Starter) plan
 
-Starter plan je besplatan i ne podleže naplati ni refundaciji. Nakon otkazivanja Pro pretplate vaš nalog i svi podaci ostaju sačuvani na Starter planu.
+Starter plan je besplatan i ne podleže naplati ni refundaciji. Nakon otkazivanja Pro pretplate vaš nalog i svi podaci ostaju sačuvani na Starter planu. Ponavljajući šabloni se pauziraju i sami se nastavljaju ako ponovo pređete na Pro, nove PDF fakture ponovo nose natpis pausalni-prihodi.com, a SEF XML izvoz i API ključevi prestaju da rade.
 
 ## 7. Kontakt
 
@@ -33,7 +33,7 @@ Starter plan je besplatan i ne podleže naplati ni refundaciji. Nakon otkazivanj
 
 Payments for the Paušalni Prihodi Pro subscription (a service provided by UWIT DOO) are processed by Paddle.com as Merchant of Record — Paddle issues the invoice and appears on your card statement.
 
-Cancellation: you can cancel at any time, in one click, in the app (Profile → Subscription → Switch to Starter). Cancellation takes effect at the end of the current paid billing period; you keep full Pro access until then and will not be charged again.
+Cancellation: you can cancel at any time in the app (Profile → Subscription → Switch to Starter), then confirm the cancellation. Cancellation takes effect at the end of the current paid billing period; you keep full Pro access until then and will not be charged again.
 
 Refund window — first purchase: 30 (thirty) calendar days from the date of the first charge (monthly or yearly). Within this window you can request a full refund, no questions asked.
 
@@ -41,4 +41,4 @@ Refund window — renewal charges: 14 (fourteen) calendar days from the date of 
 
 How to request a refund: email podrska@pausalni-prihodi.com with your account email address and the payment date. Refunds are processed by Paddle to the original payment method, typically within 5–10 business days.
 
-The Starter plan is free of charge and involves no payments or refunds. After cancelling Pro, your account and all data remain available on the Starter plan.
+The Starter plan is free of charge and involves no payments or refunds. After cancelling Pro, your account and all data remain available on the Starter plan. Recurring schedules are paused and resume by themselves if you return to Pro, new PDF invoices carry the pausalni-prihodi.com credit again, and SEF XML export and API keys stop working.

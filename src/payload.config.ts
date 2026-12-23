@@ -17,6 +17,7 @@ import { Landing } from "./globals/Landing.ts";
 import { Pricing } from "./globals/Pricing.ts";
 import { SiteSettings } from "./globals/SiteSettings.ts";
 import { assertSafeDatabaseUrl } from "./lib/db-guard.ts";
+import { editorFeatures } from "./lib/editor.ts";
 import { migrations } from "./migrations/index.ts";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -33,7 +34,7 @@ if (!payloadSecret) {
 
 export default buildConfig({
   sharp,
-  editor: lexicalEditor({}),
+  editor: lexicalEditor({ features: editorFeatures }),
   admin: {
     user: Users.slug,
     importMap: {
