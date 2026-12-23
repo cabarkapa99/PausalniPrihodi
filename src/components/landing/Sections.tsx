@@ -5,9 +5,10 @@ import type { ReactNode } from "react";
 import { inline, Paragraphs } from "@/components/site/InlineText";
 import { ArrowMark, CheckMark, ChevronMark, DashMark } from "@/components/site/Marks";
 import invoiceSample from "@/assets/primer/faktura-minimal.webp";
-import type { FaqContent, LandingContent, LandingSection, Plan, PricingContent } from "@/content/types";
+import type { FaqContent, LandingContent, LandingSection, PricingContent } from "@/content/types";
 
 import { ContactForm } from "./ContactForm";
+import { PlanCard, type PlanItem } from "./PlanCard";
 
 // The home page, section by section. Copy comes from the content files and the CMS; the examples
 // (the invoice, the KPO rows, the conversion) are invented and labelled as examples.
@@ -245,61 +246,9 @@ export function BooksSection({
   );
 }
 
-const PERIOD: Record<string, string> = { month: "mesečno", year: "godišnje", forever: "" };
-
-function PlanCard({
-  plan,
-  rows,
-  signUp,
-  more,
-}: {
-  plan: Plan;
-  rows: { label: string; value: string }[];
-  signUp: string;
-  more: { href: string; label: string } | null;
-}) {
-  const [first, ...rest] = plan.prices;
-  return (
-    <article className={`plan plan--${plan.key}`}>
-      <h3 className="plan__name">{plan.name}</h3>
-      <p className="plan__price">
-        <span className="plan__amount num">{first ? `${first.amount} €` : ""}</span>
-        {first && PERIOD[first.period] ? <span className="plan__per">{PERIOD[first.period]}</span> : null}
-        {first?.period === "forever" ? <span className="plan__alt">bez roka trajanja</span> : null}
-        {rest.map((price) => (
-          <span key={price.period} className="plan__alt">
-            ili {price.amount} € {PERIOD[price.period]}
-          </span>
-        ))}
-      </p>
-      <p className="plan__text">{plan.description}</p>
-      <ul className="plan__rows">
-        {rows.map((row) => {
-          const off = row.value === "Ne";
-          return (
-            <li key={row.label} className={off ? "is-off" : undefined}>
-              {off ? <DashMark /> : <CheckMark />}
-              <span>
-                {row.label}
-                {row.value !== "Da" && row.value !== "Ne" ? <em>{row.value}</em> : null}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-      {plan.key === "free" ? (
-        <a className="btn btn--primary" href={signUp}>
-          {plan.actionLabel}
-          <ArrowMark />
-        </a>
-      ) : more ? (
-        <Link className="btn btn--quiet" href={more.href}>
-          {more.label}
-          <ArrowMark />
-        </Link>
-      ) : null}
-    </article>
-  );
+/** A comparison row as a line of a plan card: "Da" a tick, "Ne" a dash, anything else its words. */
+function rowItem(label: string, value: string): PlanItem {
+  return { label, off: value === "Ne", detail: value !== "Da" && value !== "Ne" ? value : undefined };
 }
 
 export function PlansSection({
@@ -325,9 +274,20 @@ export function PlansSection({
             <PlanCard
               key={plan.key}
               plan={plan}
-              signUp={signUp}
-              more={link && section.linkLabel ? { href: link, label: section.linkLabel } : null}
-              rows={rows.map((row) => ({ label: row.label, value: plan.key === "free" ? row.free : row.pro }))}
+              items={rows.map((row) => rowItem(row.label, plan.key === "free" ? row.free : row.pro))}
+              action={
+                plan.key === "free" ? (
+                  <a className="btn btn--primary" href={signUp}>
+                    {plan.actionLabel}
+                    <ArrowMark />
+                  </a>
+                ) : link && section.linkLabel ? (
+                  <Link className="btn btn--quiet" href={link}>
+                    {section.linkLabel}
+                    <ArrowMark />
+                  </Link>
+                ) : null
+              }
             />
           ))}
         </div>

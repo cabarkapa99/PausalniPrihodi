@@ -2,94 +2,160 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 
+import { exampleInvoices } from "@/content/rail";
 import { getLanding } from "@/lib/content";
-import { ORANGE } from "@/lib/palette";
 
-// The share image: the hook in a white window above the strip, in the world's palette. Drawn in code
-// at build time (and on revalidation). The fonts are static instances of Sofia Sans Extra Condensed
-// 800 and Sofia Sans Condensed 600 (SIL Open Font License, src/assets/fonts/OFL.txt), downloaded
-// from Google Fonts on 23 December 2026 and read from disk: no request leaves the server.
+// The share image, in the site's light design: the hook in ink on paper, the two limits under it,
+// and the example year as 24 small columns with the 365-day window as the one orange accent. Drawn
+// in code at build time (and on revalidation). The fonts are static instances of Sofia Sans 800 and
+// 600 (SIL Open Font License, src/assets/fonts/OFL.txt), downloaded from Google Fonts on
+// 23 December 2026 and read from disk: no request leaves the server.
 
 export const alt = "Paušalni Prihodi: fakture za paušalce, limit pred očima";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const revalidate = 43200;
 
-const font = (file: string) => readFile(path.join(process.cwd(), "src", "assets", "fonts", file));
+// The same values as the tokens in src/styles/base.css.
+const PAPER = "#f6f6f3";
+const SURFACE = "#ffffff";
+const INK = "#15171a";
+const INK_2 = "#4a4f57";
+const INK_3 = "#6b717b";
+const LINE = "#e3e3dd";
+const ACCENT = "#f2541b";
+const ACCENT_SOFT = "#ffe8dc";
+const FOREIGN = "#a3a8b1";
 
-// A plausible year on the strip: which frames carry tape (an invoice) and which a second one.
-const MARKS = [0, 1, 0, 1, 1, 0, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 0, 1, 0, 1, 1];
+const asset = (...parts: string[]) => readFile(path.join(process.cwd(), "src", "assets", ...parts));
+
+/** The example year (src/content/rail.ts) as 24 months ending with the current one. */
+function exampleMonths() {
+  const months = Array.from({ length: 24 }, () => ({ domestic: 0, foreign: 0 }));
+  for (const invoice of exampleInvoices) {
+    const month = months[23 - invoice.monthsAgo];
+    if (!month) continue;
+    if (invoice.foreign) month.foreign += invoice.amountRsd;
+    else month.domestic += invoice.amountRsd;
+  }
+  // The window sits on the twelve months with the most domestic turnover, as the example opens.
+  let start = 0;
+  let best = -1;
+  for (let first = 0; first <= 12; first++) {
+    const sum = months.slice(first, first + 12).reduce((total, month) => total + month.domestic, 0);
+    if (sum >= best) {
+      best = sum;
+      start = first;
+    }
+  }
+  return { months, start };
+}
 
 export default async function OpenGraphImage() {
-  const [display, label, landing] = await Promise.all([
-    font("SofiaSansExtraCondensed-ExtraBold.ttf"),
-    font("SofiaSansCondensed-SemiBold.ttf"),
+  const [bold, semi, logo, landing] = await Promise.all([
+    asset("fonts", "SofiaSans-ExtraBold.ttf"),
+    asset("fonts", "SofiaSans-SemiBold.ttf"),
+    asset("logos", "logo.png"),
     getLanding(),
   ]);
-  const hook = landing.hook.toLocaleUpperCase("sr-Latn");
-  const frameWidth = 1200 / 24;
+  const comma = landing.hook.indexOf(", ");
+  const lead = comma > 0 ? landing.hook.slice(0, comma + 1) : landing.hook;
+  const rest = comma > 0 ? landing.hook.slice(comma + 2) : "";
+  const { months, start } = exampleMonths();
+  const top = Math.max(1_000_000, ...months.map((month) => month.domestic + month.foreign));
+  const plot = 118;
+  const column = 1056 / 24;
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#000", position: "relative" }}>
-        <div style={{ display: "flex", padding: "56px 56px 0 56px" }}>
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          padding: "60px 72px 56px",
+          background: PAPER,
+          color: INK,
+          fontFamily: "Sofia Sans",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 52,
+                height: 52,
+                borderRadius: 13,
+                background: SURFACE,
+                border: `1.5px solid ${LINE}`,
+              }}
+            >
+              <img src={`data:image/png;base64,${logo.toString("base64")}`} alt="" width={29} height={30} />
+            </div>
+            <div style={{ marginLeft: 16, fontSize: 28, fontWeight: 800, letterSpacing: -0.3 }}>Paušalni Prihodi</div>
+          </div>
+          <div style={{ fontSize: 24, fontWeight: 600, color: INK_3 }}>pausalni-prihodi.com</div>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 54, fontSize: 74, fontWeight: 800, letterSpacing: -2, lineHeight: 1.04 }}>
+          <div style={{ display: "flex" }}>{lead}</div>
+          {rest ? <div style={{ display: "flex", color: INK_3 }}>{rest}</div> : null}
+        </div>
+        <div style={{ display: "flex", marginTop: 22, fontSize: 30, fontWeight: 600, color: INK_2 }}>
+          6.000.000 RSD u godini · 8.000.000 RSD u 365 dana
+        </div>
+
+        <div style={{ display: "flex", position: "relative", marginTop: "auto", height: plot + 14, borderBottom: `2px solid ${INK}` }}>
           <div
             style={{
+              position: "absolute",
+              left: start * column,
+              top: 0,
+              width: column * 12,
+              height: plot + 14,
               display: "flex",
-              flexDirection: "column",
-              background: "#fff",
-              borderRadius: 18,
-              padding: "30px 36px 34px",
-              width: 760,
+              background: ACCENT_SOFT,
+              borderTop: `4px solid ${ACCENT}`,
+              borderLeft: `3px solid ${ACCENT}`,
+              borderRight: `3px solid ${ACCENT}`,
+              borderRadius: "12px 12px 0 0",
             }}
-          >
-            <div style={{ fontFamily: "Display", fontSize: 50, lineHeight: 1, color: "#000" }}>{hook}</div>
-            <div style={{ fontFamily: "Label", fontSize: 26, marginTop: 18, color: "#000" }}>
-              6.000.000 RSD u godini · 8.000.000 RSD u 365 dana
-            </div>
-          </div>
-        </div>
-
-        <div style={{ position: "absolute", left: frameWidth * 8, top: 318, width: frameWidth * 12, height: 30, display: "flex", alignItems: "center", background: "#fff", borderRadius: "8px 8px 2px 2px", paddingLeft: 14 }}>
-          <div style={{ fontFamily: "Display", fontSize: 22, color: "#000" }}>365 DANA</div>
-        </div>
-
-        <div style={{ position: "absolute", left: 0, top: 352, width: 1200, height: 150, display: "flex", background: ORANGE }}>
-          {MARKS.map((count, index) => (
-            <div key={index} style={{ width: frameWidth, height: 150, display: "flex", flexDirection: "column", position: "relative" }}>
-              <div style={{ display: "flex", height: 26, justifyContent: "space-around", alignItems: "flex-start", paddingTop: 4 }}>
-                {[0, 1, 2].map((perf) => (
-                  <div key={perf} style={{ width: 9, height: 7, background: "#000", borderRadius: 2 }} />
-                ))}
+          />
+          {months.map((month, index) => {
+            const height = Math.round(((month.domestic + month.foreign) / top) * plot);
+            const foreign = Math.round((month.foreign / top) * plot);
+            return (
+              <div
+                key={index}
+                style={{
+                  position: "absolute",
+                  left: index * column + column * 0.2,
+                  bottom: 0,
+                  width: column * 0.6,
+                  height: Math.max(height, 0),
+                  display: "flex",
+                  flexDirection: "column",
+                  borderRadius: "5px 5px 0 0",
+                  overflow: "hidden",
+                }}
+              >
+                {foreign > 0 ? <div style={{ display: "flex", height: foreign, background: FOREIGN }} /> : null}
+                <div style={{ display: "flex", flexGrow: 1, background: INK }} />
               </div>
-              <div style={{ display: "flex", flexDirection: "column", margin: "0 3px", height: 98, background: "#000", borderRadius: 2, padding: "26px 5px 0" }}>
-                {Array.from({ length: count }, (_, mark) => (
-                  <div key={mark} style={{ height: 13, background: ORANGE, borderRadius: 2, marginBottom: 5 }} />
-                ))}
-              </div>
-              <div style={{ display: "flex", height: 26, justifyContent: "space-around", alignItems: "flex-end", paddingBottom: 4 }}>
-                {[0, 1, 2].map((perf) => (
-                  <div key={perf} style={{ width: 9, height: 7, background: "#000", borderRadius: 2 }} />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ position: "absolute", left: frameWidth * 8 - 2, top: 344, width: 4, height: 158, background: "#fff" }} />
-        <div style={{ position: "absolute", left: frameWidth * 20 - 2, top: 344, width: 4, height: 158, background: "#fff" }} />
-
-        <div style={{ position: "absolute", left: 56, bottom: 44, display: "flex", alignItems: "baseline" }}>
-          <div style={{ fontFamily: "Display", fontSize: 40, color: "#fff" }}>PAUŠALNI PRIHODI</div>
-          <div style={{ fontFamily: "Label", fontSize: 26, color: ORANGE, marginLeft: 22 }}>pausalni-prihodi.com</div>
+            );
+          })}
         </div>
       </div>
     ),
     {
       ...size,
       fonts: [
-        { name: "Display", data: display, weight: 800, style: "normal" },
-        { name: "Label", data: label, weight: 600, style: "normal" },
+        { name: "Sofia Sans", data: bold, weight: 800, style: "normal" },
+        { name: "Sofia Sans", data: semi, weight: 600, style: "normal" },
       ],
     },
   );
