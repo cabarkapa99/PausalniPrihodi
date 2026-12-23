@@ -22,6 +22,34 @@ has touched the production database.
   `guides` collection, operator fields and footer lines on `site-settings`, `description` on
   `legal-pages` and `notified_at` on `contact-submissions`.
 
+## Launch gate: the app's wave 1 must be live first
+
+The site describes two app behaviours decided on 23 December 2026 and being built now ("wave 1"):
+issued invoices (sent and paid) count toward the limits by issue date, and each invoice carries a
+flag for whether it counts toward the 8.000.000 RSD limit (domestic clients yes, foreign companies
+no). Today the app counts paid invoices in its main figure and filters the 8.000.000 RSD total by
+currency. **The site may go live only after the app release that ships wave 1.** These sentences
+depend on it:
+
+| File | Where | Sentence that depends on wave 1 |
+|---|---|---|
+| `src/content/landing.ts` | section `limiti`, last sentence | "Aplikacija oba zbira računa po datumu izdavanja fakture, a u limit od 8.000.000 RSD ulaze fakture domaćim klijentima, ne i inostranim firmama." |
+| `src/content/landing.ts` | section `inostrani`, last sentence | "Fakture inostranim firmama ne ulaze u zbir za limit od 8.000.000 RSD." |
+| `src/content/faq.ts` | "Kako aplikacija računa limite?" | "Limit od 8.000.000 RSD računa za poslednjih 365 dana, za fakture domaćim klijentima; fakture inostranim firmama u njega ne ulaze. U iskorišćeno ulaze izdate fakture, poslate i plaćene, i ručno uneti prihodi, a nacrti stoje pored njih kao projekcija." |
+| `src/content/rail.ts` | `example.captionApp` (under the strip) | "U aplikaciji isti zbir vidite na stranici Prihodi, gde su plaćene i poslate fakture prikazane odvojeno." (the strip counts paid and sent together, as wave 1 does) |
+| `src/content/guides/limiti-za-pausalce.md` | "Kako aplikacija Paušalni Prihodi pomaže" | the whole paragraph (the flag and "U iskorišćeno ulaze izdate fakture, poslate i plaćene"); the guide is unpublished until the owner reviews it |
+| `src/content/calculator.ts` | method note | the paragraph "Razlika u odnosu na aplikaciju" from the copy deck was left out because wave 1 removes the difference; before wave 1 it would have to come back |
+
+The same CMS fields hold copies of these sentences after the seed (`landing`, `faq` globals, the
+`limiti-za-pausalce` guide). If wave 1 is delayed, change them in `src/content` and the CMS together.
+
+**The invoice sample** on the home page (`src/assets/primer/faktura-minimal.webp`) is the app's own
+"Minimal" template from pull request 19 (`fix/invoice-pdf-wording`, commit 05771f6): one "Ukupno za
+plaćanje" total and the VAT note, no VAT rows, the "NBS IPS QR" label. The owner's decision on that
+commit is pending (he asked to keep the "PDV (0%)" row). If he reverts it, re-render the sample from
+the template that ships (provenance and method in `src/assets/primer/faktura-minimal.webp.json`) so
+the site shows what the app prints.
+
 **Do not deploy this branch to production before the cut-over.** The pages would still render
 (they fall back to `src/content` when the CMS cannot be read), but the admin would fail on the new
 globals and the contact form would fail to store messages (its table lacks the new column).

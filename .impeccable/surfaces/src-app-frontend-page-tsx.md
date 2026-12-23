@@ -32,6 +32,13 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 - From the shader portal: one oversized reading per screen against small labels. The limit numerals are the only large thing in a viewport.
 - From the raku vessel: asymmetry as law. No centred symmetric sections.
 
+## Deviations accepted by the coordinator
+- Individual invoice amounts are not printed beside the marks: a frame is about 60 px wide, so each frame prints its total; an invoice's own amount appears in the frame when its mark is hovered or focused, in the inline editor and in the mark's accessible name.
+- The mark for invoices to foreign companies is labelled "STRANA FIRMA", not "EUR": the 8.000.000 RSD rule depends on the client, not on the currency.
+- Orange is about a fifth of the landing's first viewport on desktop, not a third.
+
 ## Unresolved
-- Real app screens need a demo account with invented data; until then the invoice sample comes from the app's own PDF templates rendered with invented data, labelled "primer".
+- Real app screens need a demo account with invented data; none exist yet. The invoice sample is the app's own "Minimal" template rendered with invented data and labelled "primer" (`src/assets/primer/faktura-minimal.webp`, provenance in its `.json` sidecar).
+- The invoice sample follows the app's pull request 19 (`fix/invoice-pdf-wording`, commit 05771f6: no VAT rows, "NBS IPS QR"). The owner's decision on that commit is pending; if he reverts it, the sample must be re-rendered from the template that ships.
+- Launch gate: the site may go live only after the app release that ships wave 1 (issued invoices count by issue date; a per-invoice flag for the 8.000.000 RSD limit). Sentences that depend on it: `src/content/landing.ts` sections `limiti` (last sentence) and `inostrani` (last sentence); `src/content/faq.ts` "Kako aplikacija računa limite?"; `src/content/rail.ts` `example.captionApp`; `src/content/guides/limiti-za-pausalce.md` "Kako aplikacija Paušalni Prihodi pomaže"; and the calculator method note's omitted paragraph "Razlika u odnosu na aplikaciju". Details in `docs/DEPLOY.md`, "Launch gate".
 - Guides' legal accuracy is reviewed by the owner before publishing.
