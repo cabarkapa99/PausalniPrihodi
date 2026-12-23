@@ -45,7 +45,7 @@ export const rail = {
     rollingFull: "Bilo kojih 365 dana zaredom: limit 8.000.000 RSD",
   },
   legend: {
-    title: "Oznake na traci",
+    title: "Oznake na grafikonu",
   },
   chart: {
     window: "365 dana",
@@ -83,7 +83,9 @@ export const rail = {
   },
   sr: {
     strip:
-      "Primer godine paušalca: 24 meseca, od {od} do {do}. Na mesecima su označene fakture. Okvir od 365 dana pokazuje zbir za limit od 8.000.000 dinara.",
+      "Primer godine paušalca: 24 meseca, od {od} do {do}. Po mesecima su prikazane fakture. Okvir od 365 dana pokazuje zbir za limit od 8.000.000 dinara.",
+    stripOwn:
+      "Vaše fakture po mesecima: 24 meseca, od {od} do {do}. Okvir od 365 dana pokazuje zbir za limit od 8.000.000 dinara.",
     readings:
       "Kalendarska godina {godina}: iskorišćeno {godinaIznos} dinara, {godinaOstatak}. 365 dana, od {od} do {do}: iskorišćeno {danaIznos} dinara, {danaOstatak}.",
     remainingYear: "preostalo {iznos} od 6.000.000",

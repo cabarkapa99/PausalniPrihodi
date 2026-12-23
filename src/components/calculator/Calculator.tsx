@@ -285,7 +285,7 @@ export function Calculator(props: Props) {
               windowEnd={referenceDay}
               stops={CALC_STOPS}
               onWindow={onWindow}
-              label={fill(rail.sr.strip, { od: `januara ${first.slice(0, 4)}.`, do: `decembra ${Number(first.slice(0, 4)) + 1}.` })}
+              label={fill(rail.sr.stripOwn, { od: `januara ${first.slice(0, 4)}.`, do: `decembra ${Number(first.slice(0, 4)) + 1}.` })}
             />
             <div className="demo__foot">
               <ul className="keys" aria-label={rail.legend.title}>
