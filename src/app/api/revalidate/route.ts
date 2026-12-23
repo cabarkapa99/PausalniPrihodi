@@ -1,5 +1,9 @@
+import { timingSafeEqual } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
+
+// On-demand revalidation, called by the Payload hooks in src/lib/revalidate.ts after an editor
+// saves content. Requires REVALIDATE_SECRET (no fallback to another secret).
 
 type RevalidateTarget = {
   path: string;
@@ -23,17 +27,21 @@ const normalizeTargets = (input: unknown): RevalidateTarget[] => {
   }, []);
 };
 
-export async function POST(request: Request) {
-  const expectedSecret = process.env.REVALIDATE_SECRET ?? process.env.PAYLOAD_SECRET;
-  const providedSecret = request.headers.get("x-revalidate-secret");
+/** Compares in constant time, so the response time does not reveal how much of a guess was right. */
+const secretMatches = (provided: string | null, expected: string) => {
+  if (!provided) return false;
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+};
 
-  if (!expectedSecret || providedSecret !== expectedSecret) {
+export async function POST(request: Request) {
+  const expectedSecret = process.env.REVALIDATE_SECRET;
+  if (!expectedSecret || !secretMatches(request.headers.get("x-revalidate-secret"), expectedSecret)) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }
 
-  const body = (await request.json().catch(() => null)) as
-    | { targets?: unknown }
-    | null;
+  const body = (await request.json().catch(() => null)) as { targets?: unknown } | null;
   const targets = normalizeTargets(body?.targets);
 
   if (!targets.length) {
