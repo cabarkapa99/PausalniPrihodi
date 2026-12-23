@@ -50,7 +50,7 @@ export function Readings({ readings, overHref, headingLevel = "h2", idPrefix }: 
         return (
           <section
             key={block.key}
-            className={`reading${isNear ? " is-near" : ""}${isOver ? " is-over" : ""}`}
+            className={`reading${isOver ? " is-over" : ""}`}
             aria-labelledby={headingId}
           >
             {isNear ? (

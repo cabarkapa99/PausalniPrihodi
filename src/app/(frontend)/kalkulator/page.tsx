@@ -65,7 +65,7 @@ export default async function CalculatorPage({ searchParams }: Props) {
           fromQuery={parsed.submitted}
         />
         <section className="method bench" aria-labelledby="kako-racuna">
-          <h2 id="kako-racuna" className="method__title display">
+          <h2 id="kako-racuna" className="method__title headline">
             {calculator.methodTitle}
           </h2>
           <div className="window ledger">

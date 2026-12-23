@@ -3,6 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 
 import { getLanding } from "@/lib/content";
+import { ORANGE } from "@/lib/palette";
 
 // The share image: the hook in a white window above the strip, in the world's palette. Drawn in code
 // at build time (and on revalidation). The fonts are static instances of Sofia Sans Extra Condensed
@@ -13,8 +14,6 @@ export const alt = "Paušalni Prihodi: fakture za paušalce, limit pred očima";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const revalidate = 43200;
-
-const ORANGE = "#ff6113";
 
 const font = (file: string) => readFile(path.join(process.cwd(), "src", "assets", "fonts", file));
 

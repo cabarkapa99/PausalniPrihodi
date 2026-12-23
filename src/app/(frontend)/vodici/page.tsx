@@ -70,7 +70,7 @@ export default async function GuidesPage() {
                 ))}
               </div>
               <div className="window">
-                <h2>Uskoro</h2>
+                <h2 className="headline">Uskoro</h2>
                 <p className="text">
                   Vodiče o limitima, KPO knjizi, testu samostalnosti, SEF-u i sadržaju fakture objavljujemo kada
                   ih proverimo. Do tada limit možete izračunati u kalkulatoru.

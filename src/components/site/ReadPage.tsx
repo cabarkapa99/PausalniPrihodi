@@ -46,7 +46,7 @@ export async function ReadPage(props: Props) {
       <main id="sadrzaj" className="read bench">
         <article className="window read__window">
           <header className="read__header">
-            <h1 className="read__title">{title}</h1>
+            <h1 className="read__title headline headline--sentence">{title}</h1>
             {summary ? <p className="read__summary">{summary}</p> : null}
             <p className="read__meta">
               <span>

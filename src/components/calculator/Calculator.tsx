@@ -265,7 +265,7 @@ export function Calculator(props: Props) {
       <section className="stage stage--calc bench" aria-labelledby="kalkulator-naslov">
         <div className="stage__hook">
           <div className="window hook calc__head">
-            <h1 id="kalkulator-naslov" className="calc__title">
+            <h1 id="kalkulator-naslov" className="calc__title headline">
               {content.heading}
             </h1>
             <p className="text">{content.intro}</p>

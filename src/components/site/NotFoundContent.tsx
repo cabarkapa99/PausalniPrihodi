@@ -24,7 +24,7 @@ export function NotFoundContent() {
           <p className="lost__code">404</p>
         </div>
         <div className="window lost__frame">
-          <h1>Stranica nije pronađena</h1>
+          <h1 className="headline">Stranica nije pronađena</h1>
           <p className="text">Link koji ste otvorili nije validan ili je sadržaj premešten.</p>
           <div className="lost__actions">
             <Link className="action action--small" href="/">

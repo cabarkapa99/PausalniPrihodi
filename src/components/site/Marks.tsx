@@ -1,3 +1,5 @@
+import { ORANGE } from "@/lib/palette";
+
 // The bench's marks, drawn once, in one stroke weight (2 units). Decorative: each use carries its
 // meaning in text next to it or in an accessible name, so the SVGs themselves are hidden.
 
@@ -23,7 +25,7 @@ export function CrossMark({ className }: MarkProps) {
 export function FlagMark({ className }: MarkProps) {
   return (
     <svg {...svgProps} className={className} viewBox="0 0 12 18">
-      <path d="M0 0h8l4 4v14H0z" fill="#ff6113" />
+      <path d="M0 0h8l4 4v14H0z" fill={ORANGE} />
       <path d="M8 0v4h4" fill="none" stroke="#000" strokeWidth="1.2" strokeLinejoin="round" />
     </svg>
   );
@@ -43,7 +45,7 @@ export function PinMark({ className }: MarkProps) {
 export function TapeMark({ className }: MarkProps) {
   return (
     <svg {...svgProps} className={className} viewBox="0 0 28 10">
-      <rect x="0" y="1" width="28" height="8" rx="1.5" fill="#ff6113" />
+      <rect x="0" y="1" width="28" height="8" rx="1.5" fill={ORANGE} />
     </svg>
   );
 }
@@ -52,7 +54,7 @@ export function TapeMark({ className }: MarkProps) {
 export function NotchMark({ className }: MarkProps) {
   return (
     <svg {...svgProps} className={className} viewBox="0 0 28 10">
-      <path d="M0 1h28v8H0l5-4z" fill="#ff6113" />
+      <path d="M0 1h28v8H0l5-4z" fill={ORANGE} />
     </svg>
   );
 }
@@ -61,7 +63,7 @@ export function NotchMark({ className }: MarkProps) {
 export function CornerMark({ className }: MarkProps) {
   return (
     <svg {...svgProps} className={className} viewBox="0 0 18 18">
-      <rect x="0" y="0" width="18" height="18" rx="2" fill="#ff6113" />
+      <rect x="0" y="0" width="18" height="18" rx="2" fill={ORANGE} />
       <path d="M3 3h8l4 4v8H3z" fill="#000" />
     </svg>
   );

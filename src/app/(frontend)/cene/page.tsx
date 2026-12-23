@@ -44,7 +44,7 @@ export default async function PricingPage() {
         {pricing.plans.map((plan) => (
           <section key={plan.key} className="plan" aria-labelledby={`plan-${plan.key}`}>
             <div className="plan__head">
-              <h2 className="plan__name" id={`plan-${plan.key}`}>
+              <h2 className="plan__name headline" id={`plan-${plan.key}`}>
                 {plan.name}
               </h2>
               {plan.subtitle ? <p className="plan__sub">{plan.subtitle}</p> : null}

@@ -3,24 +3,51 @@
 
 :root {
   --black: #000;
+  /* The one orange. TSX and the share image take it from src/lib/palette.ts (ORANGE). Three static
+     data-URI perforations carry it as %23ff6113 and must change with it: .leader (this file) and
+     the two images of .sec::before (site.css). src/lib/palette.test.ts fails if any differ. */
   --orange: #ff6113;
   --white: #fff;
 
-  /* Secondary text, tinted from the foreground of its ground. */
+  /* Secondary text, tinted from the foreground of its ground: about 10:1 on black, 7.8:1 on white
+     and 5.5:1 on orange (on orange only inside .field--orange, through .soft). */
   --ink-soft-on-black: rgb(255 255 255 / 0.72);
   --ink-soft-on-white: rgb(0 0 0 / 0.68);
+  --ink-soft-on-orange: rgb(0 0 0 / 0.78);
+  /* Hairlines between rows inside a window. */
+  --rule-on-white: rgb(0 0 0 / 0.18);
+
+  /* Label roles (Sofia Sans Condensed). A label's size is set where it sits; its weight and
+     tracking come from its role. label: names of fields, readings, rows and groups, and controls set
+     as labels (links, navigation, tools). small: edge print on the film at the 11 px floor, heavier
+     so it holds up on the grain. tag: text on a tag stuck onto something (example, today, draft).
+     note: sentence-case text in the label face; capitals need tracking, lowercase does not. */
+  --label-weight: 700;
+  --label-track: 0.06em;
+  --label-weight-small: 750;
+  --label-track-small: 0.08em;
+  --label-weight-tag: 800;
+  --label-track-tag: 0.08em;
+  --label-weight-note: 650;
+  --label-track-note: 0.02em;
 
   /* --font-display, --font-label and --font-text come from next/font (src/app/fonts.ts). */
 
   /* The bench grid: frame cells. 12 on phones and tablets, 24 on desktops (where a cell is one
-     frame of the strip). Text on black starts one cell in; white windows bleed on phones. */
+     frame of the strip). Text on black starts one cell in. On phones white windows span the full
+     width less --phone-gap on each side and keep their rounded corners. */
   --cols: 12;
   --inset: 3px; /* half a frame line: windows sit inside the frame lines */
   --frame-min: 56px;
   --pad: clamp(16px, 1.6vw + 8px, 32px);
-  --r-perf: 3px;
+  /* Two corner families, from film. Windows: 12 px, and 8 px for small windows, tools, the editor,
+     the bracket's bar and steps, and the monogram. Film: 2 px for the film, its frames and marks,
+     orange fields and tags. Inputs keep 6 px on purpose: a field you write in sits inside a window,
+     and a corner smaller than the window's reads as a slot in it, not as a second window. */
   --r-window: 12px;
   --r-window-small: 8px;
+  --r-input: 6px;
+  --r-film: 2px;
   --head-h: 56px;
   /* On phones white windows sit this far from the screen edge, rounded like perforations. */
   --phone-gap: 10px;
@@ -161,17 +188,18 @@ table {
 ::-webkit-scrollbar-thumb {
   background: var(--orange);
   border: 3px solid var(--black);
-  border-radius: 6px;
+  border-radius: var(--r-film);
 }
 
 :focus {
   outline: none;
 }
 
+/* The ring is drawn outside the element and follows the element's own corners: focus never
+   changes an element's shape. */
 :focus-visible {
   outline: 3px solid var(--focus, var(--orange));
   outline-offset: 3px;
-  border-radius: var(--focus-radius, 4px);
 }
 
 .window,
@@ -225,7 +253,7 @@ a:hover {
   background: var(--white);
   color: var(--black);
   font-family: var(--font-label);
-  font-weight: 700;
+  font-weight: var(--label-weight);
   text-decoration: none;
 }
 
@@ -237,18 +265,36 @@ a:hover {
 /* --------------------------------------------------------------------------------------------- */
 /* Type */
 
+/* Label roles; see the tokens at the top. */
 .label {
   font-family: var(--font-label);
-  font-weight: 650;
+  font-weight: var(--label-weight);
   font-size: 0.8125rem;
   line-height: 1.2;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
 }
 
 .label--small {
+  font-weight: var(--label-weight-small);
   font-size: 0.6875rem;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--label-track-small);
+}
+
+/* Page titles that are not fitted: calculator, method note, plan names, guides, 404, Read pages. */
+.headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 2.6vw + 1rem, 3.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Titles of Read pages (guides, legal pages) stay in sentence case. */
+.headline--sentence {
+  text-transform: none;
 }
 
 .display {
@@ -284,6 +330,10 @@ a:hover {
   color: var(--ink-soft-on-white);
 }
 
+.field--orange .soft {
+  color: var(--ink-soft-on-orange);
+}
+
 /* Type fitted to its window: --em is the text's width in ems, measured from the font's advance
    widths on the server (src/lib/fit.ts). The window is the container. */
 .fit {
@@ -315,7 +365,8 @@ a:hover {
   text-decoration-color: var(--black);
 }
 
-/* Orange fields: flat, grained, own about a third of a screen. Black type only. */
+/* Orange fields: flat and grained, with hard edges; they carry an action, a result, a table or a
+   title. Type on them is black (soft text is black at 78 %). */
 .field--orange {
   background-color: var(--orange);
   background-image: var(--grain-on-orange);
@@ -342,18 +393,31 @@ a:hover {
 
 /* --------------------------------------------------------------------------------------------- */
 /* Actions. The plate (a solid black plate) is the heaviest action on the site and is used only for
-   opening an account; every other action is an outline, lighter than it. */
+   opening an account; every other action is an outline, lighter than it. The outline takes its ink
+   from its ground: black in a window or on an orange field, white on the black ground, so no
+   ground can produce black on black. The focus ring follows the ground (--focus). */
+
+:root {
+  --action-ink: var(--white);
+  --action-ink-inverse: var(--black);
+}
+
+.window,
+.field--white,
+.field--orange {
+  --action-ink: var(--black);
+  --action-ink-inverse: var(--white);
+}
 
 .action {
-  --focus: var(--black);
   display: inline-flex;
   align-items: center;
   gap: 12px;
   min-height: 48px;
   padding: 8px 18px 8px 20px;
-  border: 2px solid var(--black);
+  border: 2px solid var(--action-ink);
   border-radius: var(--r-window);
-  color: var(--black);
+  color: var(--action-ink);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(1.25rem, 0.6vw + 1rem, 1.5rem);
@@ -375,8 +439,8 @@ a:hover {
 
 @media (hover: hover) {
   .action:hover {
-    background: var(--black);
-    color: var(--white);
+    background: var(--action-ink);
+    color: var(--action-ink-inverse);
   }
 
   .action:hover svg {
@@ -385,8 +449,8 @@ a:hover {
 }
 
 .action:active {
-  background: var(--black);
-  color: var(--white);
+  background: var(--action-ink);
+  color: var(--action-ink-inverse);
 }
 
 .action--plate {
@@ -431,9 +495,9 @@ a:hover {
   gap: 8px;
   min-height: 44px;
   font-family: var(--font-label);
-  font-weight: 700;
+  font-weight: var(--label-weight);
   font-size: 0.9375rem;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
@@ -455,9 +519,9 @@ a:hover {
   border: 1.5px solid currentColor;
   border-radius: var(--r-window-small);
   font-family: var(--font-label);
-  font-weight: 700;
+  font-weight: var(--label-weight);
   font-size: 0.8125rem;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   transition:
     background-color 120ms ease-out,
