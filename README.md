@@ -9,13 +9,14 @@ website: the landing page, pricing (`/cene`), the limit calculator (`/kalkulator
 `PRODUCT.md` says what the app does and what the site must not claim.
 
 Stack: Next.js 15 (App Router) with Payload CMS 3 embedded (admin at `/admin`), PostgreSQL,
-Tailwind CSS 4, React 19.
+React 19, plain CSS.
 
 ## Database warning
 
 **Never run the site, Payload or the seed against the production database from a development
-machine.** In development Payload pushes schema changes into whatever database it connects to, and
-this repository's `.env` files have pointed at production before.
+machine.** This repository's `.env` files have pointed at production before, and an earlier
+development run pushed its schema into it. Payload no longer pushes (the schema comes from
+migrations), but a development server or the seed can still write content.
 
 The Payload config refuses to start outside production when `DATABASE_URL` is not a local database
 (`src/lib/db-guard.ts`); `ALLOW_REMOTE_DEV_DB=1` overrides that for one command, on purpose only.
@@ -27,8 +28,9 @@ Requirements: Node 22 or newer, PostgreSQL 17 from Homebrew (`brew install postg
 
 ```sh
 npm ci
-scripts/dev-local.sh npm run seed      # first time: fill the local CMS from src/content
-scripts/dev-local.sh npm run dev       # http://localhost:3120, admin at /admin
+scripts/dev-local.sh npm run payload migrate   # first time: build the local schema
+scripts/dev-local.sh npm run seed              # first time: fill the local CMS from src/content
+scripts/dev-local.sh npm run dev               # http://localhost:3120, admin at /admin
 ```
 
 `scripts/dev-local.sh <command>` starts a private PostgreSQL cluster in `.local/pgdata` (created on
@@ -36,7 +38,8 @@ first use, listening only on 127.0.0.1:54329), runs the command with a safe envi
 `DATABASE_URL`, a development `PAYLOAD_SECRET`, no SMTP so no email is sent, no S3 so uploads stay
 on disk, `PORT=3120`) and stops the database again afterwards if it started it. Values it sets win
 over `.env` files. `PP_PORT=3200` picks another port, `KEEP_DB=1` leaves the database running,
-`scripts/dev-local.sh --stop` stops it. The seed creates a local admin `admin@example.com` /
+`scripts/dev-local.sh --stop` stops it, `PP_DB_NAME=<name>` uses another database in the same
+local cluster. The seed creates a local admin `admin@example.com` /
 `local-dev-only` (override with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`).
 
 Other commands:
@@ -47,6 +50,8 @@ npm run typecheck                            # tsc --noEmit
 scripts/dev-local.sh npm run build           # production build
 scripts/dev-local.sh npm start               # serve it on http://localhost:3120
 scripts/dev-local.sh npm run payload:types   # after changing collections or globals
+scripts/dev-local.sh npm run payload migrate:create <name>   # ... and a migration for it
+SHOW_DRAFTS=1 scripts/dev-local.sh npm run build   # a build that includes unpublished guides
 scripts/dev-local.sh npm run seed -- --dry-run
 ```
 
@@ -79,6 +84,15 @@ Coolify on UWIT's VPS builds the `Dockerfile` (Next.js standalone output, Node 2
 CMS database is PostgreSQL on Neon; uploaded media go to S3 under the `website-media/` prefix.
 Environment variables are listed in `.env.example` and set in Coolify.
 
-Production never pushes schema changes: it runs the migrations in `src/migrations` when the server
-starts. There are none yet; `docs/DEPLOY.md` describes the cut-over of the production database that
-must happen before this schema goes live.
+No environment pushes schema changes: the schema comes from the migrations in `src/migrations`,
+which production runs when the server starts. `docs/DEPLOY.md` describes the cut-over of the
+production database that must happen before this schema goes live.
+
+## The design
+
+The site is set in one visual world ("Traka"): the year as a strip of film, in tape-flag orange,
+black and white windows, set in Sofia Sans. Styles are plain CSS in `src/styles` (no Tailwind);
+the strip, the calculator and the contact form are the only client components
+(`src/components/rail`, `src/components/calculator`, `src/components/landing/ContactForm.tsx`).
+The limits arithmetic is `src/lib/limits.ts`, the calculator's `src/lib/calculator.ts`; both are
+unit-tested.

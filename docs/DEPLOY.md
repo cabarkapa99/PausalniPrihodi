@@ -8,35 +8,53 @@ has touched the production database.
 - The production CMS database (Neon) was created by Payload's development-mode "push": someone ran
   the site in development against it. It has no migrations, and its `payload_migrations` table very
   likely holds a row with `batch = -1`, Payload's marker for a pushed database.
-- Production never pushes. Since this branch it runs the migrations in `src/migrations`
-  (`prodMigrations` in `src/payload.config.ts`) when the server starts with `NODE_ENV=production`.
-  The list is empty on purpose while the redesign still changes the schema.
+- Nothing pushes any more, in production or in development (`push: false` in
+  `src/payload.config.ts`). Every database gets its schema from the migrations in `src/migrations`.
+  Production runs pending migrations when the server starts with `NODE_ENV=production`
+  (`prodMigrations`); a local database is migrated with `scripts/dev-local.sh npm run payload migrate`.
+- The first migration is `src/migrations/20261223_035858_initial.ts` (generated 23 December 2026
+  from the final schema of the redesign, branch `redesign/traka`). It creates every table from
+  scratch, so it fits an empty database (Option A below); it cannot run on the pushed production
+  database as it is (Option B).
 - This branch changes the schema. It removes the old landing globals (`hero`, `features`,
   `trust-section`, `app-preview`, `social-proof`, `final-cta`, `migration-notice`,
   `contact-info`), reshapes `pricing`, and adds the globals `landing` and `calculator`, the
-  `guides` collection, operator fields on `site-settings`, `description` on `legal-pages` and
-  `notified_at` on `contact-submissions`.
+  `guides` collection, operator fields and footer lines on `site-settings`, `description` on
+  `legal-pages` and `notified_at` on `contact-submissions`.
 
 **Do not deploy this branch to production before the cut-over.** The pages would still render
 (they fall back to `src/content` when the CMS cannot be read), but the admin would fail on the new
 globals and the contact form would fail to store messages (its table lacks the new column).
 
-## Before either option: the first migration
+## The first migration, and how it was tested
 
-When the schema is final (after the design build):
+`scripts/dev-local.sh npm run payload migrate:create initial` wrote
+`src/migrations/20261223_035858_initial.ts` and `.json` and `src/migrations/index.ts`. It was tested
+on a second, empty database in the same local cluster (`PP_DB_NAME` picks it; `dev-local.sh`
+creates it when it is missing):
 
 ```sh
-scripts/dev-local.sh npm run payload migrate:create initial
+export PP_DB_NAME=pausalni_website_check KEEP_DB=1
+scripts/dev-local.sh sh -c 'NODE_ENV=production npm run payload migrate'   # 28 tables
+scripts/dev-local.sh npm run seed            # no push: fails if the migration missed anything
+scripts/dev-local.sh npm run payload migrate:status
+scripts/dev-local.sh npm run build           # pages prerender from that database
+unset PP_DB_NAME KEEP_DB
+dropdb -h 127.0.0.1 -p 54329 -U postgres pausalni_website_check   # PostgreSQL 17 from Homebrew
 ```
 
-This writes `src/migrations/<timestamp>_initial.ts` and `.json` and updates
-`src/migrations/index.ts`. Review the SQL, then test it on an empty local database:
-`scripts/dev-local.sh --stop`, rename `.local/pgdata` to `.local/pgdata-dev`, run
-`scripts/dev-local.sh sh -c 'NODE_ENV=production npm run payload migrate'`, then
-`scripts/dev-local.sh npm run seed` (development mode: if Payload's push still wants to change
-anything, the migration is incomplete) and look at the site. Put the old directory back afterwards
-and commit the migration. From then on every schema change gets its own migration
-(`migrate:create <name>`).
+All of it passed. The local development database (`pausalni_website_dev`, built earlier by push)
+had the same tables, columns, types, constraints and indexes as the migrated one (compared with
+`pg_dump --schema-only`; only column order differed), so it was baselined instead of rebuilt:
+its `batch = -1` row was deleted and the initial migration recorded as applied (batch 1).
+
+From now on every schema change gets its own migration: change the config, run
+`scripts/dev-local.sh npm run payload migrate:create <name>`, review it, apply it locally with
+`scripts/dev-local.sh npm run payload migrate`, commit it. The dev server no longer changes the
+schema by itself.
+
+A fresh local database: `scripts/dev-local.sh npm run payload migrate`, then
+`scripts/dev-local.sh npm run seed`.
 
 ## How to run a command against production
 
@@ -67,7 +85,7 @@ a throwaway shell.
 1. Create a new database on Neon (a new database in the same project, or a new branch with no
    data). Note its URL.
 2. Build the schema: `npm run payload migrate` with the production-mode command above and the new
-   URL.
+   URL. This runs `20261223_035858_initial` (tested locally as described above).
 3. Fill the content: `npm run seed -- --remote <new host>` (dry run first). It creates the first
    admin from `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`, the globals, the four legal pages and the
    guides from `src/content`.

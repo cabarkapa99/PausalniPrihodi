@@ -23,8 +23,8 @@ import { migrations } from "./migrations/index.ts";
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(dirname, "..");
 
-// Outside production Payload pushes schema changes into the database it connects to. Refuse to
-// start unless that database is on this machine (see src/lib/db-guard.ts).
+// Development must never reach a remote database (a development run once pushed schema changes
+// into production). Refuse to start unless the database is on this machine (src/lib/db-guard.ts).
 assertSafeDatabaseUrl(process.env);
 
 const payloadSecret = process.env.PAYLOAD_SECRET;
@@ -76,11 +76,12 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
-  // Development changes the schema automatically (push, local database only: see the guard above).
-  // Production never pushes; it runs the migrations in src/migrations when the server starts.
-  // After the schema is final: `scripts/dev-local.sh npm run payload migrate:create <name>`, then
-  // read docs/DEPLOY.md before deploying.
+  // The schema comes from the migrations in src/migrations, in development too: Payload never
+  // pushes schema changes (push: false). Production runs pending migrations when the server starts;
+  // locally run `scripts/dev-local.sh npm run payload migrate`. A schema change gets its own
+  // migration: `scripts/dev-local.sh npm run payload migrate:create <name>` (see docs/DEPLOY.md).
   db: postgresAdapter({
+    push: false,
     pool: {
       connectionString: process.env.DATABASE_URL || "",
       // Fail a read within seconds when the database is unreachable, so pages fall back to the

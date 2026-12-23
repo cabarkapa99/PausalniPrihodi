@@ -10,6 +10,9 @@
 #   scripts/dev-local.sh npm run payload migrate:create <name>
 #   scripts/dev-local.sh --stop                 stop the local database
 #   scripts/dev-local.sh --status               is it running?
+#   PP_DB_NAME=pausalni_website_check scripts/dev-local.sh <command>
+#                                               the same, against another database in the same
+#                                               local cluster (created if missing; see docs/DEPLOY.md)
 #
 # What it does:
 #   - The database is a PostgreSQL 17 cluster in .local/pgdata (git-ignored), created on first use,
@@ -21,6 +24,8 @@
 #     seed (which reads no .env file) only fill in variables that are not set at all, and an empty
 #     string counts as set.
 #   - PORT defaults to 3120 (PP_PORT=... to change it); Next.js reads PORT, so no -p is needed.
+#   - The database name defaults to pausalni_website_dev (PP_DB_NAME=... for another local one,
+#     letters, digits and underscores only).
 
 set -euo pipefail
 
@@ -30,10 +35,12 @@ PGDATA="$REPO/.local/pgdata"
 PGRUN="$REPO/.local/run"
 PGLOG="$REPO/.local/postgres.log"
 PGPORT=54329
-DB_NAME=pausalni_website_dev
+DB_NAME="${PP_DB_NAME:-pausalni_website_dev}"
 DB_USER=postgres
 
 die() { echo "dev-local: $*" >&2; exit 1; }
+
+[[ "$DB_NAME" =~ ^[a-z0-9_]+$ ]] || die "PP_DB_NAME must be lower-case letters, digits and underscores."
 
 [ -x "$PG_BIN/pg_ctl" ] || die "PostgreSQL 17 not found in $PG_BIN (brew install postgresql@17, or set PG_BIN)."
 
@@ -47,7 +54,7 @@ case "${1:-}" in
     if pg_running; then echo "dev-local: database running on 127.0.0.1:$PGPORT ($PGDATA)"; else echo "dev-local: database not running"; fi
     exit 0 ;;
   ""|-h|--help)
-    sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'
     exit 0 ;;
 esac
 
