@@ -1,130 +1,84 @@
-# Income Tracker for Small Business Owners
+# pausalni-prihodi.com
 
-This is a Next.js application written in TypeScript designed to help small business owners track their income and monitor their tax limits. The app utilizes Tailwind CSS, Shadcn for UI components, and Clerk for authentication.
+The public website of Paušalni Prihodi, the invoicing app for Serbian lump-sum entrepreneurs
+("paušalci") that keeps the two income limits in view. The app itself lives at
+app.pausalni-prihodi.com (repository `uwitbg/pausalni-prihodi`); this repository is only the
+website: the landing page, pricing (`/cene`), the limit calculator (`/kalkulator`), guides
+(`/vodici`) and the legal pages (`/privacy`, `/terms`, `/cookies`, `/refund`), in Serbian.
 
-## Features
+`PRODUCT.md` says what the app does and what the site must not claim.
 
-- **Income Tracking**: Allows users to input their income and calculate remaining tax-free limits.
-- **User Authentication**: Secure and easy login/signup using Clerk, including support for social logins like Google and Apple.
-- **Responsive Design**: Built with Tailwind CSS and Shadcn for a modern and responsive UI.
-- **Data Security**: User data is securely stored and accessible only to authorized users.
+Stack: Next.js 15 (App Router) with Payload CMS 3 embedded (admin at `/admin`), PostgreSQL,
+Tailwind CSS 4, React 19.
 
-## Tech Stack
+## Database warning
 
-- **Framework**: [Next.js](https://nextjs.org/) with the App Router.
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) for utility-first styling.
-- **UI Components**: [Shadcn](https://shadcn.dev/) for pre-designed components.
-- **Authentication**: [Clerk](https://clerk.dev/) for user authentication and management.
-- **Language**: TypeScript for type safety.
+**Never run the site, Payload or the seed against the production database from a development
+machine.** In development Payload pushes schema changes into whatever database it connects to, and
+this repository's `.env` files have pointed at production before.
 
-## Prerequisites
+The Payload config refuses to start outside production when `DATABASE_URL` is not a local database
+(`src/lib/db-guard.ts`); `ALLOW_REMOTE_DEV_DB=1` overrides that for one command, on purpose only.
+Use `scripts/dev-local.sh` for everything.
 
-Before running the application, ensure you have the following installed:
+## Run it locally
 
-- [Node.js](https://nodejs.org/) (v16.0.0 or higher)
-- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
-- A Clerk API key
+Requirements: Node 22 or newer, PostgreSQL 17 from Homebrew (`brew install postgresql@17`).
 
-## Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone <repository-url>
-   cd <repository-directory>
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-
-3. Set up environment variables:
-
-   Create a `.env.local` file in the root directory and add the following:
-
-   ```env
-   NEXT_PUBLIC_CLERK_FRONTEND_API=<your-clerk-frontend-api>
-   CLERK_API_KEY=<your-clerk-api-key>
-   ```
-
-4. Run the development server:
-
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
-
-   The app will be available at [http://localhost:3000](http://localhost:3000).
-
-## Project Structure
-
-The project follows a modular structure for scalability and ease of development:
-
-```
-.
-├── components/        # Reusable UI components
-├── pages/             # Next.js pages (App Router structure used)
-├── styles/            # Tailwind CSS configuration and global styles
-├── utils/             # Utility functions
-├── hooks/             # Custom React hooks
-├── public/            # Static assets
-├── prisma/            # Prisma ORM configurations (if applicable)
-├── .env.local         # Environment variables
-├── next.config.js     # Next.js configuration
-├── tailwind.config.js # Tailwind CSS configuration
-├── package.json       # Project dependencies and scripts
-└── README.md          # Project documentation
+```sh
+npm ci
+scripts/dev-local.sh npm run seed      # first time: fill the local CMS from src/content
+scripts/dev-local.sh npm run dev       # http://localhost:3120, admin at /admin
 ```
 
-## Customization
+`scripts/dev-local.sh <command>` starts a private PostgreSQL cluster in `.local/pgdata` (created on
+first use, listening only on 127.0.0.1:54329), runs the command with a safe environment (local
+`DATABASE_URL`, a development `PAYLOAD_SECRET`, no SMTP so no email is sent, no S3 so uploads stay
+on disk, `PORT=3120`) and stops the database again afterwards if it started it. Values it sets win
+over `.env` files. `PP_PORT=3200` picks another port, `KEEP_DB=1` leaves the database running,
+`scripts/dev-local.sh --stop` stops it. The seed creates a local admin `admin@example.com` /
+`local-dev-only` (override with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`).
 
-You can customize the app to match your specific requirements:
+Other commands:
 
-- **Income Categories**: Add or modify income categories in the components.
-- **Tax Limit Rules**: Update the tax limit calculation logic in the `utils/` folder.
-- **Styling**: Modify styles by editing `tailwind.config.js` or using Tailwind's utility classes.
+```sh
+npm test                                     # unit tests (vitest)
+npm run typecheck                            # tsc --noEmit
+scripts/dev-local.sh npm run build           # production build
+scripts/dev-local.sh npm start               # serve it on http://localhost:3120
+scripts/dev-local.sh npm run payload:types   # after changing collections or globals
+scripts/dev-local.sh npm run seed -- --dry-run
+```
+
+## How content flows
+
+One source of truth, in the repository; the CMS is an editable copy that nothing overwrites.
+
+- `src/content/` holds the copy: TypeScript for structured text (`site.ts`, `landing.ts`,
+  `pricing.ts`, `faq.ts`, `calculator.ts`), Markdown for guides (`guides/<slug>.md`, metadata in
+  `guides/index.ts`) and legal pages (`legal/<slug>.md`, metadata in `legal/index.ts`). Draft copy
+  is marked `[NACRT]`.
+- The CMS has the same fields: globals `site-settings`, `landing`, `pricing`, `faq`, `calculator`;
+  collections `legal-pages`, `guides`, plus `users`, `media` and `contact-submissions`.
+- Pages read the CMS and fall back to `src/content` field by field (`src/lib/content.ts`): an empty
+  CMS field, a missing document or an unreachable database all show the repository copy.
+- `npm run seed` copies the repository copy into the CMS only where the CMS has nothing (a global
+  never saved, a legal page or guide whose slug does not exist). `--force <name>` replaces one item
+  on purpose. See the top of `scripts/seed.ts`.
+- Saving in `/admin` refreshes the site through `/api/revalidate` (needs `REVALIDATE_SECRET`);
+  otherwise pages refresh every 12 hours.
+- Guides are shown on the live site only when `published` is set; development shows drafts too.
+
+Changing copy: edit `src/content` and commit. If the CMS already holds that item, the CMS copy wins
+until an editor changes it there or someone runs the seed with `--force`.
 
 ## Deployment
 
-1. Build the application for production:
+Coolify on UWIT's VPS builds the `Dockerfile` (Next.js standalone output, Node 22) using
+`docker-compose.yaml`; Cloudflare, then the nginx edge, then Coolify's Traefik sit in front. The
+CMS database is PostgreSQL on Neon; uploaded media go to S3 under the `website-media/` prefix.
+Environment variables are listed in `.env.example` and set in Coolify.
 
-   ```bash
-   npm run build
-   # or
-   yarn build
-   ```
-
-2. Start the production server:
-
-   ```bash
-   npm run start
-   # or
-   yarn start
-   ```
-
-3. Deploy to a hosting provider such as Vercel, AWS, or your preferred platform.
-
-## Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository.
-2. Create a new branch for your feature or bugfix.
-3. Commit your changes and push the branch.
-4. Open a pull request with a detailed description of your changes.
-
-## License
-
-This project is licensed under the MIT License. See the `LICENSE` file for more details.
-
-## Acknowledgments
-
-- [Next.js](https://nextjs.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Shadcn](https://shadcn.dev/)
-- [Clerk](https://clerk.dev/)
+Production never pushes schema changes: it runs the migrations in `src/migrations` when the server
+starts. There are none yet; `docs/DEPLOY.md` describes the cut-over of the production database that
+must happen before this schema goes live.
