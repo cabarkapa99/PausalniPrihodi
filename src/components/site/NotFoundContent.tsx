@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { CompactStrip } from "@/components/rail/CompactStrip";
+import { InnerRail } from "@/components/rail/InnerRail";
 import { Head } from "@/components/site/Head";
 import { ArrowMark, ChevronMark } from "@/components/site/Marks";
 import { appLinks } from "@/lib/content";
@@ -17,7 +17,7 @@ export function NotFoundContent() {
     <>
       <Head place="other" />
       <div className="page-strip">
-        <CompactStrip referenceDate={belgradeDate(new Date())} />
+        <InnerRail referenceDate={belgradeDate(new Date())} calculatorLabel={"Izračunaj svoj limit"} />
       </div>
       <main id="sadrzaj" className="lost bench">
         <div className="lost__code-wrap" aria-hidden="true">
@@ -27,7 +27,7 @@ export function NotFoundContent() {
           <h1>Stranica nije pronađena</h1>
           <p className="text">Link koji ste otvorili nije validan ili je sadržaj premešten.</p>
           <div className="lost__actions">
-            <Link className="action action--small action--ink" href="/">
+            <Link className="action action--small" href="/">
               Nazad na početnu
               <ArrowMark />
             </Link>

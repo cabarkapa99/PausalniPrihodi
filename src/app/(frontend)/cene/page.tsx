@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
-import { CompactStrip } from "@/components/rail/CompactStrip";
+import { InnerRail } from "@/components/rail/InnerRail";
 import { Footer } from "@/components/site/Footer";
 import { Head } from "@/components/site/Head";
 import { Paragraphs } from "@/components/site/InlineText";
 import { ArrowMark, ChevronMark, TapeMark } from "@/components/site/Marks";
 import { Fitted, Splice } from "@/components/site/Splice";
-import { appLinks, formatPeriod, formatPrice, getPricing, getSite } from "@/lib/content";
+import { appLinks, formatPeriod, formatPrice, getLanding, getPricing, getSite } from "@/lib/content";
 import { belgradeDate } from "@/lib/limits";
 import { absoluteUrl } from "@/lib/site";
 
@@ -24,14 +24,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PricingPage() {
-  const [site, pricing] = await Promise.all([getSite(), getPricing()]);
+  const [site, pricing, landing] = await Promise.all([getSite(), getPricing(), getLanding()]);
   const links = appLinks(site);
 
   return (
     <>
       <Head place="cene" appUrl={site.appUrl} />
       <div className="page-strip">
-        <CompactStrip referenceDate={belgradeDate(new Date())} />
+        <InnerRail referenceDate={belgradeDate(new Date())} calculatorLabel={landing.secondaryActionLabel} />
       </div>
       <main id="sadrzaj" className="pricing bench">
         <Splice as="h1" className="pricing__title">
@@ -70,7 +70,7 @@ export default async function PricingPage() {
               </ul>
             </div>
             <div className="plan__act field--orange">
-              <a className="action" href={links.signUp}>
+              <a className={`action${plan.key === "free" ? " action--plate" : ""}`} href={links.signUp}>
                 {plan.actionLabel}
                 <ArrowMark />
               </a>

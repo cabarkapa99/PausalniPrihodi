@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 
-import { CompactStrip } from "@/components/rail/CompactStrip";
+import { InnerRail } from "@/components/rail/InnerRail";
 import { Footer } from "@/components/site/Footer";
 import { Head } from "@/components/site/Head";
 import { ArrowMark, ChevronMark, PinMark } from "@/components/site/Marks";
@@ -35,7 +34,7 @@ export default async function GuidesPage() {
     <>
       <Head place="vodici" appUrl={site.appUrl} />
       <div className="page-strip">
-        <CompactStrip referenceDate={belgradeDate(new Date())} />
+        <InnerRail referenceDate={belgradeDate(new Date())} calculatorLabel={landing.secondaryActionLabel} />
       </div>
       <main id="sadrzaj" className="guides bench">
         <Splice as="h1" className="guides__head">
@@ -44,28 +43,23 @@ export default async function GuidesPage() {
         {guides.length > 0 ? (
           <>
             <p className="guides__intro text">{DESCRIPTION}</p>
-            <ul className="guides__list">
-              {guides.map((guide, index) => (
-                <li
-                  key={guide.slug}
-                  className="guides__item"
-                  style={{ "--drop": `${DROPS[index % DROPS.length]}px` } as CSSProperties}
-                >
-                  <PinMark className="hang__pin" />
-                  <span className="hang__thread" aria-hidden="true" />
-                  <Link className="window window--small guides__tag" href={`/vodici/${guide.slug}`}>
+            <ol className="window guides__rows">
+              {guides.map((guide) => (
+                <li key={guide.slug}>
+                  <Link className="guides__row" href={`/vodici/${guide.slug}`}>
                     <h2>{guide.title}</h2>
                     {guide.summary ? <p>{guide.summary}</p> : null}
                     <p className="read__meta">
                       <span>
-                        Poslednja izmena: <time dateTime={guide.lastModified}>{formatCalendarDate(guide.lastModified)}</time>
+                        Poslednja izmena:{" "}
+                        <time dateTime={guide.lastModified}>{formatCalendarDate(guide.lastModified)}</time>
                       </span>
                       {guide.published ? null : <span className="read__draft">Nacrt</span>}
                     </p>
                   </Link>
                 </li>
               ))}
-            </ul>
+            </ol>
           </>
         ) : (
           <>
@@ -90,7 +84,7 @@ export default async function GuidesPage() {
               </div>
             </div>
             <div className="guides__side read__side field--orange">
-              <a className="action" href={links.signUp}>
+              <a className="action action--plate" href={links.signUp}>
                 {landing.primaryActionLabel}
                 <ArrowMark />
               </a>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { CompactStrip } from "@/components/rail/CompactStrip";
+import { InnerRail } from "@/components/rail/InnerRail";
 import { Footer } from "@/components/site/Footer";
 import { Head, type Place } from "@/components/site/Head";
 import { ArrowMark } from "@/components/site/Marks";
@@ -41,7 +41,7 @@ export async function ReadPage(props: Props) {
     <>
       <Head place={place} appUrl={site.appUrl} />
       <div className="page-strip">
-        <CompactStrip referenceDate={belgradeDate(new Date())} />
+        <InnerRail referenceDate={belgradeDate(new Date())} calculatorLabel={landing.secondaryActionLabel} />
       </div>
       <main id="sadrzaj" className="read bench">
         <article className="window read__window">
@@ -101,7 +101,7 @@ export async function ReadPage(props: Props) {
               </nav>
             ) : null}
             <div className="read__side-act">
-              <a className="action" href={links.signUp}>
+              <a className="action action--plate" href={links.signUp}>
                 {landing.primaryActionLabel}
                 <ArrowMark />
               </a>

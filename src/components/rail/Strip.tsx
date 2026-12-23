@@ -24,35 +24,48 @@ import {
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export type StripProps = {
-  id?: string;
   firstMonth: CalendarMonth;
   today: CalendarDate;
   frames: StripFrame[];
   /** Last day of the 365-day window. */
   windowEnd: CalendarDate;
-  /** Frame edges the bracket may settle on (inclusive). */
-  minEnd: number;
-  maxEnd: number;
-  /** The bracket moved to a frame edge (live while dragging, and when it settles). */
-  onBracket: (endFrame: number, settled: boolean) => void;
+  /**
+   * Positions (in frames, ascending) where the bracket's right edge may settle: frame edges, and on
+   * the example also today. The bracket never rests between them.
+   */
+  stops: number[];
+  /** The bracket moved to a stop (live while dragging, and once when it settles). */
+  onBracket: (stop: number, settled: boolean) => void;
   /** Accessible name of the strip region. */
   label: string;
   /** Tag under the strip, e.g. PRIMER. */
   tag?: string;
   /** Show the folded flag on the bracket: where the visitor stopped last time. */
   stopped?: boolean;
-  /** Amounts may be edited (the example). */
+  /** Amounts may be edited (the example on the home page). */
   editable?: boolean;
   onAmount?: (id: string, amountRsd: number) => void;
   onUnpin?: (id: string) => void;
   /** An item that just arrived (drop or pin): it settles with a small motion. */
   freshId?: string | null;
+  /** The quiet line that invites the drag, until the bracket has moved once. */
+  dragCue?: string | null;
+  /** The cue that the amounts can be changed, under the latest frame with invoices. */
+  editCue?: string | null;
+  /** The compact strip at the top of the other pages. */
+  compact?: boolean;
 };
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+const nearestIndex = (stops: number[], pos: number) => {
+  let best = 0;
+  for (let index = 1; index < stops.length; index++) {
+    if (Math.abs(stops[index] - pos) < Math.abs(stops[best] - pos)) best = index;
+  }
+  return best;
+};
 
 function markLabel(item: StripItem) {
   const state = item.status === "paid" ? rail.sr.markStatePaid : rail.sr.markStateSent;
@@ -83,8 +96,7 @@ export function Strip(props: StripProps) {
     today,
     frames,
     windowEnd,
-    minEnd,
-    maxEnd,
+    stops,
     onBracket,
     label,
     tag,
@@ -93,24 +105,27 @@ export function Strip(props: StripProps) {
     onAmount,
     onUnpin,
     freshId,
+    dragCue,
+    editCue,
+    compact = false,
   } = props;
   const uid = useId();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const bracketRef = useRef<HTMLDivElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
 
   const endPos = endPosition(firstMonth, windowEnd);
   const startPos = startPosition(firstMonth, windowStart(windowEnd));
   const width = endPos - startPos;
+  const first = stops[0];
+  const last = stops[stops.length - 1];
 
   // ------------------------------------------------------------------------------------------
-  // The bracket: drag with inertia, settle on frame pitch. Position in frames, written straight to
-  // the element while it moves; React hears about it only when the frame edge under it changes.
+  // The bracket: drag with inertia, settle on a stop. Position in frames, written straight to the
+  // element while it moves; React hears about it only when the stop nearest to it changes.
 
   const motion = useRef({
     pos: endPos,
-    velocity: 0,
     dragging: false,
     pointerId: -1,
     startX: 0,
@@ -118,9 +133,10 @@ export function Strip(props: StripProps) {
     frameWidth: 1,
     samples: [] as { t: number; pos: number }[],
     raf: 0,
-    lastEdge: Math.round(endPos),
+    lastStop: nearestIndex(stops, endPos),
   });
   const [dragging, setDragging] = useState(false);
+  const [moved, setMoved] = useState(false);
 
   const paint = useCallback(
     (pos: number) => {
@@ -136,20 +152,20 @@ export function Strip(props: StripProps) {
     const m = motion.current;
     if (m.dragging || m.raf) return;
     m.pos = endPos;
-    m.lastEdge = Math.round(endPos);
+    m.lastStop = nearestIndex(stops, endPos);
     paint(endPos);
-  }, [endPos, paint]);
+  }, [endPos, paint, stops]);
 
-  const reportEdge = useCallback(
+  const report = useCallback(
     (pos: number, settled: boolean) => {
-      const edge = clamp(Math.round(pos), minEnd, maxEnd);
+      const index = nearestIndex(stops, pos);
       const m = motion.current;
-      if (settled || edge !== m.lastEdge) {
-        m.lastEdge = edge;
-        onBracket(edge, settled);
+      if (settled || index !== m.lastStop) {
+        m.lastStop = index;
+        onBracket(stops[index], settled);
       }
     },
-    [maxEnd, minEnd, onBracket],
+    [onBracket, stops],
   );
 
   const stopAnimation = () => {
@@ -162,37 +178,38 @@ export function Strip(props: StripProps) {
     (target: number, initialVelocity: number) => {
       const m = motion.current;
       stopAnimation();
+      setMoved(true);
       if (prefersReducedMotion()) {
         m.pos = target;
         paint(target);
-        reportEdge(target, true);
+        report(target, true);
         return;
       }
-      // A spring, slightly under-damped: it lands on the frame edge and rests there.
+      // A spring, slightly under-damped: it lands on the stop and rests there exactly.
       const stiffness = 320;
       const damping = 2 * Math.sqrt(stiffness) * 0.78;
       let velocity = initialVelocity;
-      let last = performance.now();
+      let previous = performance.now();
       const step = (now: number) => {
-        const dt = Math.min(0.032, (now - last) / 1000);
-        last = now;
+        const dt = Math.min(0.032, (now - previous) / 1000);
+        previous = now;
         const force = -stiffness * (m.pos - target) - damping * velocity;
         velocity += force * dt;
         m.pos += velocity * dt;
         paint(m.pos);
-        reportEdge(m.pos, false);
+        report(m.pos, false);
         if (Math.abs(m.pos - target) < 0.002 && Math.abs(velocity) < 0.01) {
           m.pos = target;
           m.raf = 0;
           paint(target);
-          reportEdge(target, true);
+          report(target, true);
           return;
         }
         m.raf = requestAnimationFrame(step);
       };
       m.raf = requestAnimationFrame(step);
     },
-    [paint, reportEdge],
+    [paint, report],
   );
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -216,16 +233,16 @@ export function Strip(props: StripProps) {
     if (!m.dragging || event.pointerId !== m.pointerId) return;
     const raw = m.startPos + (event.clientX - m.startX) / m.frameWidth;
     // Past the ends the strip resists instead of stopping dead.
-    const lo = minEnd;
-    const hi = maxEnd;
-    let pos = raw < lo ? lo - (lo - raw) * 0.3 : raw > hi ? hi + (raw - hi) * 0.3 : raw;
-    if (prefersReducedMotion()) pos = clamp(Math.round(pos), lo, hi);
+    let pos = raw < first ? first - (first - raw) * 0.3 : raw > last ? last + (raw - last) * 0.3 : raw;
+    // Without motion the bracket steps from stop to stop under the pointer.
+    if (prefersReducedMotion()) pos = stops[nearestIndex(stops, pos)];
     m.pos = pos;
     const now = performance.now();
     m.samples.push({ t: now, pos });
     while (m.samples.length > 2 && now - m.samples[0].t > 90) m.samples.shift();
     paint(pos);
-    reportEdge(pos, false);
+    report(pos, false);
+    if (!moved) setMoved(true);
 
     // Near the edge of a narrow screen, the strip follows the bracket.
     const scroller = scrollerRef.current;
@@ -241,36 +258,38 @@ export function Strip(props: StripProps) {
     if (!m.dragging || event.pointerId !== m.pointerId) return;
     m.dragging = false;
     setDragging(false);
-    const first = m.samples[0];
+    const firstSample = m.samples[0];
     const lastSample = m.samples[m.samples.length - 1];
-    const dt = (lastSample.t - first.t) / 1000;
-    const velocity = dt > 0.008 ? (lastSample.pos - first.pos) / dt : 0; // frames per second
-    // Throw: where the bracket would coast to, then the nearest frame edge.
+    const dt = (lastSample.t - firstSample.t) / 1000;
+    const velocity = dt > 0.008 && !prefersReducedMotion() ? (lastSample.pos - firstSample.pos) / dt : 0;
+    // Throw: where the bracket would coast to, then the nearest stop.
     const projected = m.pos + velocity * 0.18;
-    const target = clamp(Math.round(projected), minEnd, maxEnd);
-    settleTo(target, velocity);
+    settleTo(stops[nearestIndex(stops, projected)], velocity);
   };
 
   useEffect(() => () => stopAnimation(), []);
 
-  const step = (delta: number) => {
+  const stepBy = (delta: number) => {
     stopAnimation();
     const m = motion.current;
-    const base = delta > 0 ? Math.floor(m.pos + 1e-6) : Math.ceil(m.pos - 1e-6);
-    const target = clamp(base + delta, minEnd, maxEnd);
+    // From a position between stops, the first step goes to the neighbour in that direction.
+    let index = nearestIndex(stops, m.pos);
+    if (delta > 0 && stops[index] < m.pos - 1e-6) index -= 1;
+    if (delta < 0 && stops[index] > m.pos + 1e-6) index += 1;
+    const target = stops[Math.max(0, Math.min(stops.length - 1, index + delta))];
     settleTo(target, 0);
   };
 
   const onBarKey = (event: KeyboardEvent<HTMLDivElement>) => {
     const keys: Record<string, () => void> = {
-      ArrowLeft: () => step(-1),
-      ArrowDown: () => step(-1),
-      ArrowRight: () => step(1),
-      ArrowUp: () => step(1),
-      PageDown: () => step(-3),
-      PageUp: () => step(3),
-      Home: () => settleTo(minEnd, 0),
-      End: () => settleTo(maxEnd, 0),
+      ArrowLeft: () => stepBy(-1),
+      ArrowDown: () => stepBy(-1),
+      ArrowRight: () => stepBy(1),
+      ArrowUp: () => stepBy(1),
+      PageDown: () => stepBy(-3),
+      PageUp: () => stepBy(3),
+      Home: () => settleTo(first, 0),
+      End: () => settleTo(last, 0),
     };
     const action = keys[event.key];
     if (!action) return;
@@ -284,7 +303,7 @@ export function Strip(props: StripProps) {
     const track = trackRef.current;
     if (!scroller || !track || scroller.scrollWidth <= scroller.clientWidth) return;
     const frameWidth = track.scrollWidth / FRAME_COUNT;
-    scroller.scrollLeft = Math.max(0, endPos * frameWidth - scroller.clientWidth + frameWidth * 0.5);
+    scroller.scrollLeft = Math.max(0, endPos * frameWidth - scroller.clientWidth + frameWidth * 0.6);
     // Only on mount: later the visitor's own scrolling wins.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -296,9 +315,11 @@ export function Strip(props: StripProps) {
 
   // ------------------------------------------------------------------------------------------
   // Marks: one tab stop for all of them, arrows move between them, Enter opens the inline field.
+  // Hovering or focusing a mark shows its amount in the frame, where the frame's total stands.
 
   const allItems = frames.flatMap((frame) => frame.items);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [shownId, setShownId] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const markRefs = useRef(new Map<string, HTMLButtonElement>());
   const rovingId = activeId && allItems.some((item) => item.id === activeId) ? activeId : allItems[0]?.id ?? null;
@@ -326,17 +347,31 @@ export function Strip(props: StripProps) {
     focusMark(move());
   };
 
-  const firstOfYear = (frame: StripFrame) => frame.monthNumber === 0;
   const todayPos = startPosition(firstMonth, today) + 0.5 / 31;
+  const todayNearEnd = todayPos > FRAME_COUNT - 3;
   const thisYearStart = frames.findIndex((frame) => frame.year === Number(today.slice(0, 4)) && frame.monthNumber === 0);
+  // The editing cue hangs under a frame with invoices at least two frames before today's, so it never
+  // meets the today label or the bracket's end.
+  const todayIndex = frames.findIndex((frame) => frame.current);
+  const cueFrame = [...frames]
+    .reverse()
+    .find((frame) => frame.items.length > 0 && !frame.future && (todayIndex < 0 || frame.index <= todayIndex - 2));
   const helpId = `${uid}-help`;
+  const valueIndex = nearestIndex(stops, endPos);
 
   return (
-    <div className="strip" role="region" aria-label={label}>
+    <div className={`strip${compact ? " strip--compact" : ""}${editable ? " strip--editable" : ""}`} role="region" aria-label={label}>
       <p className="sr-only" id={helpId}>
         {editable ? `${rail.help.edit} ` : ""}
         {rail.help.dragKeys}
       </p>
+      {dragCue ? (
+        <p className={`strip__cue${moved || stopped ? " is-done" : ""}`} aria-hidden="true">
+          <ChevronMark direction="left" />
+          {dragCue}
+          <ChevronMark />
+        </p>
+      ) : null}
       <div className="strip__scroller" ref={scrollerRef}>
         <div className="strip__track" ref={trackRef}>
           <div
@@ -348,14 +383,13 @@ export function Strip(props: StripProps) {
             }}
           >
             <div
-              ref={barRef}
               className="bracket__bar"
               role="slider"
               tabIndex={0}
               aria-label={rail.sr.bracket}
-              aria-valuemin={minEnd - 12}
-              aria-valuemax={maxEnd - 12}
-              aria-valuenow={clamp(Math.round(endPos), minEnd, maxEnd) - 12}
+              aria-valuemin={0}
+              aria-valuemax={stops.length - 1}
+              aria-valuenow={valueIndex}
               aria-valuetext={periodText}
               aria-describedby={helpId}
               onKeyDown={onBarKey}
@@ -363,13 +397,12 @@ export function Strip(props: StripProps) {
               onPointerMove={onPointerMove}
               onPointerUp={endDrag}
               onPointerCancel={endDrag}
-              title={rail.help.dragPointer}
             >
               <span className="bracket__label">
                 {stopped ? (
-                  <span className="bracket__stopped" title={rail.help.stopped}>
+                  <span className="bracket__stopped">
                     <FlagMark />
-                    <span className="sr-only">{rail.help.stopped}</span>
+                    <span className="bracket__stopped-text">{rail.help.stopped}</span>
                   </span>
                 ) : null}
                 <span className="bracket__name">{rail.readings.rollingShort}</span>
@@ -383,7 +416,7 @@ export function Strip(props: StripProps) {
                 tabIndex={-1}
                 aria-hidden="true"
                 title={rail.help.stepBack}
-                onClick={() => step(-1)}
+                onClick={() => stepBy(-1)}
               >
                 <ChevronMark direction="left" />
               </button>
@@ -394,7 +427,7 @@ export function Strip(props: StripProps) {
                 tabIndex={-1}
                 aria-hidden="true"
                 title={rail.help.stepForward}
-                onClick={() => step(1)}
+                onClick={() => stepBy(1)}
               >
                 <ChevronMark />
               </button>
@@ -403,80 +436,99 @@ export function Strip(props: StripProps) {
 
           <div className="strip__film">
             <ol className="strip__frames" role="list">
-              {frames.map((frame) => (
-                <li
-                  key={frame.month}
-                  className={`frame${frame.future ? " is-future" : ""}${frame.current ? " is-current" : ""}`}
-                  data-frame-index={frame.index}
-                  data-month={frame.month}
-                  data-future={frame.future ? "true" : undefined}
-                >
-                  <span className="frame__edge" aria-hidden="true">
-                    {MONTHS_SHORT[frame.monthNumber]}
-                  </span>
-                  {firstOfYear(frame) ? (
-                    <span className="frame__year" aria-hidden="true">
-                      {frame.year}
+              {frames.map((frame) => {
+                const shown = frame.items.find((item) => item.id === shownId) ?? null;
+                return (
+                  <li
+                    key={frame.month}
+                    className={`frame${frame.future ? " is-future" : ""}${frame.current ? " is-current" : ""}${shown ? " is-showing" : ""}`}
+                    data-frame-index={frame.index}
+                    data-month={frame.month}
+                    data-future={frame.future ? "true" : undefined}
+                  >
+                    <span className="frame__edge" aria-hidden="true">
+                      {MONTHS_SHORT[frame.monthNumber]}
                     </span>
-                  ) : null}
-                  <span className="sr-only">{frameDescription(frame)}</span>
-                  <div className="frame__window">
-                    <span className={`frame__total${frame.items.length ? "" : " is-empty"}`} aria-hidden="true">
-                      {frame.future ? "" : frame.items.length ? formatAmount(frame.total) : "–"}
-                    </span>
-                    {frame.items.length > 0 ? (
-                      <ul className="frame__marks">
-                        {frame.items.map((item) => (
-                          <li key={item.id}>
-                            <button
-                              type="button"
-                              ref={(node) => {
-                                if (node) markRefs.current.set(item.id, node);
-                                else markRefs.current.delete(item.id);
-                              }}
-                              className={`mark mark--${item.status}${item.foreign ? " mark--foreign" : ""}${freshId === item.id ? " is-new" : ""}`}
-                              tabIndex={rovingId === item.id ? 0 : -1}
-                              aria-label={markLabel(item)}
-                              aria-describedby={editable ? helpId : undefined}
-                              aria-expanded={editable ? editing === item.id : undefined}
-                              title={`${formatAmount(item.amountRsd)} RSD`}
-                              onFocus={() => setActiveId(item.id)}
-                              onKeyDown={(event) => onMarkKey(event, item, frame)}
-                              onClick={() => (editable ? setEditing(editing === item.id ? null : item.id) : undefined)}
-                            >
-                              {item.status === "paid" ? <CrossMark className="mark__cross" /> : null}
-                              {item.pinned ? <PinMark className="mark__pin" /> : null}
-                            </button>
-                            {editable && editing === item.id ? (
-                              <AmountEditor
-                                item={item}
-                                frame={frame}
-                                onSave={(amount) => {
-                                  onAmount?.(item.id, amount);
-                                  setEditing(null);
-                                  requestAnimationFrame(() => markRefs.current.get(item.id)?.focus());
-                                }}
-                                onCancel={() => {
-                                  setEditing(null);
-                                  requestAnimationFrame(() => markRefs.current.get(item.id)?.focus());
-                                }}
-                                onUnpin={
-                                  item.pinned && onUnpin
-                                    ? () => {
-                                        setEditing(null);
-                                        onUnpin(item.id);
-                                      }
-                                    : undefined
-                                }
-                              />
-                            ) : null}
-                          </li>
-                        ))}
-                      </ul>
+                    {frame.monthNumber === 0 ? (
+                      <span className="frame__year" aria-hidden="true">
+                        {frame.year}
+                      </span>
                     ) : null}
-                  </div>
-                </li>
-              ))}
+                    <span className="sr-only">{frameDescription(frame)}</span>
+                    <div className="frame__window">
+                      <span className={`frame__total${frame.items.length ? "" : " is-empty"}`} aria-hidden="true">
+                        {frame.future ? "" : shown ? formatAmount(shown.amountRsd) : frame.items.length ? formatAmount(frame.total) : "–"}
+                      </span>
+                      {frame.items.length > 0 ? (
+                        <ul className="frame__marks">
+                          {frame.items.map((item) => (
+                            <li key={item.id}>
+                              {editable ? (
+                                <button
+                                  type="button"
+                                  ref={(node) => {
+                                    if (node) markRefs.current.set(item.id, node);
+                                    else markRefs.current.delete(item.id);
+                                  }}
+                                  className={`mark mark--${item.status}${item.foreign ? " mark--foreign" : ""}${freshId === item.id ? " is-new" : ""}${shownId === item.id ? " is-shown" : ""}`}
+                                  tabIndex={rovingId === item.id ? 0 : -1}
+                                  aria-label={markLabel(item)}
+                                  aria-describedby={helpId}
+                                  aria-expanded={editing === item.id}
+                                  onFocus={() => {
+                                    setActiveId(item.id);
+                                    setShownId(item.id);
+                                  }}
+                                  onBlur={() => setShownId((current) => (current === item.id ? null : current))}
+                                  onPointerEnter={() => setShownId(item.id)}
+                                  onPointerLeave={() => setShownId((current) => (current === item.id ? null : current))}
+                                  onKeyDown={(event) => onMarkKey(event, item, frame)}
+                                  onClick={() => setEditing(editing === item.id ? null : item.id)}
+                                >
+                                  {item.status === "paid" ? <CrossMark className="mark__cross" /> : null}
+                                  {item.pinned ? <PinMark className="mark__pin" /> : null}
+                                </button>
+                              ) : (
+                                <span className={`mark mark--${item.status}${item.foreign ? " mark--foreign" : ""}`} aria-hidden="true">
+                                  {item.status === "paid" ? <CrossMark className="mark__cross" /> : null}
+                                </span>
+                              )}
+                              {editable && editing === item.id ? (
+                                <AmountEditor
+                                  item={item}
+                                  frame={frame}
+                                  onSave={(amount) => {
+                                    onAmount?.(item.id, amount);
+                                    setEditing(null);
+                                    requestAnimationFrame(() => markRefs.current.get(item.id)?.focus());
+                                  }}
+                                  onCancel={() => {
+                                    setEditing(null);
+                                    requestAnimationFrame(() => markRefs.current.get(item.id)?.focus());
+                                  }}
+                                  onUnpin={
+                                    item.pinned && onUnpin
+                                      ? () => {
+                                          setEditing(null);
+                                          onUnpin(item.id);
+                                        }
+                                      : undefined
+                                  }
+                                />
+                              ) : null}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </div>
+                    {editCue && cueFrame?.index === frame.index ? (
+                      <span className="frame__cue" aria-hidden="true">
+                        {editCue}
+                      </span>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ol>
           </div>
 
@@ -488,6 +540,14 @@ export function Strip(props: StripProps) {
           ) : null}
 
           <div className="strip__below" aria-hidden="true">
+            {todayPos >= 0 && todayPos <= FRAME_COUNT ? (
+              <span
+                className={`strip__today-label${todayNearEnd ? " is-near-end" : ""}`}
+                style={{ left: `${(todayPos / FRAME_COUNT) * 100}%` }}
+              >
+                {rail.legend.today.label} {formatDate(today).replace(/\s?\d{4}\.$/, "")}
+              </span>
+            ) : null}
             {tag ? <span className="strip__tag">{tag}</span> : null}
             {thisYearStart >= 0 ? (
               <span

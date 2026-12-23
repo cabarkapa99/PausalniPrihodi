@@ -4,27 +4,30 @@ import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent, t
 
 import { CornerMark, CrossMark, FlagMark, NotchMark, PinMark, ReturnMark, TapeMark } from "@/components/site/Marks";
 import { rail } from "@/content/rail";
-import { addMonths, belgradeDate, monthsBetween, type CalendarDate } from "@/lib/limits";
+import { addMonths, belgradeDate, type CalendarDate } from "@/lib/limits";
 import { formatAmount } from "@/lib/money";
 
 import {
   buildFrames,
   exampleDraftList,
-  exampleItems,
   fill,
   firstMonthFor,
-  heaviestEnd,
-  MAX_END,
-  MIN_END,
+  monthGenitive,
   monthName,
   readingsFor,
-  type StripItem,
-  windowEndAt,
 } from "./model";
 import { Readings, readingsSentence } from "./Readings";
+import {
+  applyStored,
+  exampleStops,
+  pinnedItem,
+  readStored,
+  storedEnd,
+  type StoredStrip,
+  windowEndForStop,
+  writeStored,
+} from "./state";
 import { Strip } from "./Strip";
-
-const STORAGE_KEY = "pausalni-prihodi:traka:okvir";
 
 type Draft = ReturnType<typeof exampleDraftList>[number];
 
@@ -41,55 +44,64 @@ type Props = {
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** The first viewport: hook, readings, the strip with the example year, drafts on pins, the action. */
+/** The first viewport: hook, the action, the readings, the strip with the example year, drafts on pins. */
 export function ExampleRail({ referenceDate, hook, action, overHref }: Props) {
   const [today, setToday] = useState(referenceDate);
-  const [items, setItems] = useState<StripItem[]>(() => exampleItems(referenceDate));
-  const [hanging, setHanging] = useState<Draft[]>(() => exampleDraftList());
-  const [end, setEnd] = useState(() => heaviestEnd(exampleItems(referenceDate), referenceDate));
+  const initial = useMemo(() => applyStored(referenceDate, null), [referenceDate]);
+  const [items, setItems] = useState(initial.items);
+  const [hanging, setHanging] = useState<string[]>(initial.hanging);
+  const [stop, setStop] = useState(initial.stop);
   const [stopped, setStopped] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const [freshId, setFreshId] = useState<string | null>(null);
   const [swinging, setSwinging] = useState<string | null>(null);
   const announceTimer = useRef(0);
+  const hydrated = useRef(false);
 
   const first = firstMonthFor(today);
   const todayMonth = today.slice(0, 7);
-  const lastPastEnd = monthsBetween(first, todayMonth) + 1;
+  const stops = useMemo(() => exampleStops(today), [today]);
   const frames = useMemo(() => buildFrames(first, today, items), [first, today, items]);
-  const windowEnd = windowEndAt(first, end);
-  const readings = useMemo(() => readingsFor(items, Number(today.slice(0, 4)), windowEnd), [items, today, windowEnd]);
+  const windowEnd = windowEndForStop(today, stop);
+  const year = Number(today.slice(0, 4));
+  const readings = useMemo(() => readingsFor(items, year, windowEnd), [items, year, windowEnd]);
 
-  // The browser's own today, and where the visitor left the bracket last time.
+  // The browser's own today, and the example as the visitor left it.
   useEffect(() => {
     const actual = belgradeDate(new Date());
-    let start = heaviestEnd(exampleItems(actual), actual);
-    if (actual !== referenceDate) {
-      setToday(actual);
-      setItems(exampleItems(actual));
+    const state = applyStored(actual, readStored());
+    setToday(actual);
+    setItems(state.items);
+    setHanging(state.hanging);
+    setStop(state.stop);
+    setStopped(state.stopped);
+  }, []);
+
+  // Keep the example in this browser, for the next visit and the strip on the other pages.
+  useEffect(() => {
+    // The first run is the server's state; the stored one is applied above and written from then on.
+    if (!hydrated.current) {
+      hydrated.current = true;
+      return;
     }
-    try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored && /^\d{4}-\d{2}$/.test(stored)) {
-        const edge = monthsBetween(firstMonthFor(actual), stored) + 1;
-        if (edge >= MIN_END && edge <= MAX_END) {
-          start = edge;
-          setStopped(true);
-        }
-      }
-    } catch {
-      // Storage unavailable (private mode): the bracket opens on the example's position.
+    const amounts: Record<string, number> = {};
+    const base = applyStored(today, null).items;
+    for (const item of items) {
+      const original = base.find((entry) => entry.id === item.id);
+      if (item.pinned || (original && original.amountRsd !== item.amountRsd)) amounts[item.id] = item.amountRsd;
     }
-    setEnd(start);
-  }, [referenceDate]);
+    const pins: StoredStrip["pins"] = {};
+    for (const item of items) if (item.pinned) pins[item.id.replace(/^pin-/, "")] = item.date.slice(0, 7);
+    writeStored({ end: storedEnd(today, stop), amounts, pins });
+  }, [items, stop, today]);
 
   const announce = useCallback((text: string) => {
     window.clearTimeout(announceTimer.current);
     announceTimer.current = window.setTimeout(() => setAnnouncement(text), 250);
   }, []);
 
-  const readingsRef = useRef(readings);
-  readingsRef.current = readings;
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
   const pendingAnnounce = useRef(false);
   useEffect(() => {
     if (!pendingAnnounce.current) return;
@@ -97,24 +109,13 @@ export function ExampleRail({ referenceDate, hook, action, overHref }: Props) {
     announce(readingsSentence(readings));
   }, [announce, readings]);
 
-  const itemsRef = useRef(items);
-  itemsRef.current = items;
-
   const onBracket = useCallback(
-    (edge: number, settled: boolean) => {
-      setEnd(edge);
+    (next: number, settled: boolean) => {
+      setStop(next);
       setStopped(false);
-      if (settled) {
-        const year = Number(today.slice(0, 4));
-        announce(readingsSentence(readingsFor(itemsRef.current, year, windowEndAt(firstMonthFor(today), edge))));
-        try {
-          window.localStorage.setItem(STORAGE_KEY, addMonths(firstMonthFor(today), edge - 1));
-        } catch {
-          // Not stored: nothing else depends on it.
-        }
-      }
+      if (settled) announce(readingsSentence(readingsFor(itemsRef.current, year, windowEndForStop(today, next))));
     },
-    [announce, today],
+    [announce, today, year],
   );
 
   const onAmount = useCallback((id: string, amountRsd: number) => {
@@ -122,54 +123,38 @@ export function ExampleRail({ referenceDate, hook, action, overHref }: Props) {
     setItems((current) => current.map((item) => (item.id === id ? { ...item, amountRsd } : item)));
   }, []);
 
-  /** The month a draft goes to from the keyboard: the bracket's last month, or this month if that is later. */
-  const pinMonthIndex = Math.min(end, lastPastEnd) - 1;
-  const pinMonth = addMonths(first, pinMonthIndex);
+  /** The month a draft goes to from the keyboard: the bracket's last month (never after today). */
+  const pinMonth = windowEnd.slice(0, 7) > todayMonth ? todayMonth : windowEnd.slice(0, 7);
 
   const pin = useCallback(
-    (draft: Draft, frameIndex: number) => {
-      const month = addMonths(first, frameIndex);
-      if (month > todayMonth) return false;
-      const date = month === todayMonth ? today : `${month}-15`;
-      const id = `pin-${draft.id}`;
+    (draft: Draft, month: string) => {
+      const item = pinnedItem(draft.id, month, today);
+      if (!item) return false;
       pendingAnnounce.current = true;
-      setItems((current) => [
-        ...current.filter((item) => item.id !== id),
-        { id, date, amountRsd: draft.amountRsd, status: "sent", foreign: draft.foreign, pinned: true },
-      ]);
-      setHanging((current) => current.filter((entry) => entry.id !== draft.id));
-      setFreshId(id);
+      setItems((current) => [...current.filter((entry) => entry.id !== item.id), item]);
+      setHanging((current) => current.filter((entry) => entry !== draft.id));
+      setFreshId(item.id);
       return true;
     },
-    [first, today, todayMonth],
+    [today],
   );
 
   const unpin = useCallback((itemId: string) => {
     const draftId = itemId.replace(/^pin-/, "");
-    const original = exampleDraftList().find((draft) => draft.id === draftId);
     pendingAnnounce.current = true;
     setItems((current) => current.filter((item) => item.id !== itemId));
-    if (original) {
-      setHanging((current) =>
-        [...current.filter((draft) => draft.id !== draftId), original].sort((a, b) => a.id.localeCompare(b.id)),
-      );
-      setSwinging(draftId);
-    }
+    setHanging((current) => [...current.filter((id) => id !== draftId), draftId].sort());
+    setSwinging(draftId);
   }, []);
 
   const reset = () => {
     pendingAnnounce.current = true;
-    const fresh = exampleItems(today);
-    setItems(fresh);
-    setHanging(exampleDraftList());
-    setEnd(heaviestEnd(fresh, today));
+    const fresh = applyStored(today, null);
+    setItems(fresh.items);
+    setHanging(fresh.hanging);
+    setStop(fresh.stop);
     setStopped(false);
     setFreshId(null);
-    try {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // Nothing stored.
-    }
   };
 
   const allDrafts = exampleDraftList();
@@ -177,6 +162,8 @@ export function ExampleRail({ referenceDate, hook, action, overHref }: Props) {
   return (
     <>
       <div className="stage__hook">{hook}</div>
+
+      <div className="stage__action">{action}</div>
 
       <div className="stage__readings">
         <Readings readings={readings} overHref={overHref} idPrefix="traka" />
@@ -190,19 +177,17 @@ export function ExampleRail({ referenceDate, hook, action, overHref }: Props) {
         today={today}
         frames={frames}
         windowEnd={windowEnd}
-        minEnd={MIN_END}
-        maxEnd={MAX_END}
+        stops={stops}
         onBracket={onBracket}
-        label={fill(rail.sr.strip, {
-          od: `${monthGenitiveOf(first)}`,
-          do: `${monthGenitiveOf(addMonths(first, 23))}`,
-        })}
+        label={fill(rail.sr.strip, { od: monthGenitive(first), do: monthGenitive(addMonths(first, 23)) })}
         tag={rail.example.tag}
         stopped={stopped}
         editable
         onAmount={onAmount}
         onUnpin={unpin}
         freshId={freshId}
+        dragCue={rail.help.dragPointer}
+        editCue={rail.help.edit}
       />
 
       <div className="stage__bench">
@@ -210,7 +195,7 @@ export function ExampleRail({ referenceDate, hook, action, overHref }: Props) {
           <div className="pins__rod" aria-hidden="true" />
           <ul className="pins__list" aria-label={rail.legend.draft.label}>
             {allDrafts.map((draft) => {
-              const isHanging = hanging.some((entry) => entry.id === draft.id);
+              const isHanging = hanging.includes(draft.id);
               return (
                 <li key={draft.id} className="pins__slot">
                   <PinMark className="pins__pin" />
@@ -220,8 +205,8 @@ export function ExampleRail({ referenceDate, hook, action, overHref }: Props) {
                       monthLabel={monthName(Number(pinMonth.slice(5, 7)) - 1)}
                       swinging={swinging === draft.id}
                       onSwingEnd={() => setSwinging(null)}
-                      onPinKeyboard={() => pin(draft, pinMonthIndex)}
-                      onDrop={(frameIndex) => pin(draft, frameIndex)}
+                      onPinKeyboard={() => pin(draft, pinMonth)}
+                      onDrop={(month) => pin(draft, month)}
                     />
                   ) : (
                     <button
@@ -243,84 +228,60 @@ export function ExampleRail({ referenceDate, hook, action, overHref }: Props) {
           </p>
         </div>
 
-        <dl className="legend" aria-label={rail.legend.title}>
-          <LegendItem glyph="paid" {...rail.legend.paid} />
-          <LegendItem glyph="sent" {...rail.legend.sent} />
-          <LegendItem glyph="foreign" {...rail.legend.foreign} />
-          <LegendItem glyph="draft" {...rail.legend.draft} />
-          <LegendItem glyph="today" {...rail.legend.today} />
-          <LegendItem glyph="future" {...rail.legend.future} />
-        </dl>
-
-        <div className="stage__caption">
-          <p>{rail.example.caption}</p>
-          <p className="soft">{rail.example.captionApp}</p>
-          <button type="button" className="tool" onClick={reset} aria-label={rail.example.resetLabel}>
-            <ReturnMark />
-            {rail.example.reset}
-          </button>
+        <div className="stage__notes">
+          <ul className="legend-line" aria-label={rail.legend.title}>
+            {LEGEND.map((entry) => (
+              <li key={entry.key}>
+                <span className={`legend__glyph legend__glyph--${entry.glyph}`} aria-hidden="true">
+                  {entry.icon}
+                </span>
+                {rail.legend[entry.key].label}
+                <span className="sr-only">: {rail.legend[entry.key].text}</span>
+              </li>
+            ))}
+          </ul>
+          <details className="legend-more">
+            <summary>{rail.legend.title}</summary>
+            <dl>
+              {LEGEND.map((entry) => (
+                <div key={entry.key}>
+                  <dt>{rail.legend[entry.key].label}</dt>
+                  <dd>{rail.legend[entry.key].text}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+          <div className="stage__caption">
+            <p>{rail.example.caption}</p>
+            <p className="soft">{rail.example.captionApp}</p>
+            <button type="button" className="tool" onClick={reset} aria-label={rail.example.resetLabel}>
+              <ReturnMark />
+              {rail.example.reset}
+            </button>
+          </div>
         </div>
       </div>
-
-      <div className="stage__action">{action}</div>
     </>
   );
 }
 
-function monthGenitiveOf(month: string) {
-  // "januara 2025."
-  const names = [
-    "januara",
-    "februara",
-    "marta",
-    "aprila",
-    "maja",
-    "juna",
-    "jula",
-    "avgusta",
-    "septembra",
-    "oktobra",
-    "novembra",
-    "decembra",
-  ];
-  return `${names[Number(month.slice(5, 7)) - 1]} ${month.slice(0, 4)}.`;
-}
-
-const glyphClass: Record<string, string> = {
-  paid: "paid",
-  sent: "sent",
-  foreign: "foreign",
-  draft: "pin",
-  today: "flag",
-  future: "corner",
-};
-
-function LegendItem({ glyph, label, text }: { glyph: string; label: string; text: string }) {
-  const glyphs: Record<string, ReactNode> = {
-    paid: (
+const LEGEND: { key: "paid" | "sent" | "foreign" | "draft" | "today" | "future"; glyph: string; icon: ReactNode }[] = [
+  {
+    key: "paid",
+    glyph: "paid",
+    icon: (
       <>
         <TapeMark />
         <CrossMark />
       </>
     ),
-    sent: <TapeMark />,
-    foreign: <NotchMark />,
-    draft: <PinMark />,
-    today: <FlagMark />,
-    future: <CornerMark />,
-  };
-  return (
-    <div className="legend__item">
-      <dt>
-        <span className={`legend__glyph legend__glyph--${glyphClass[glyph]}`} aria-hidden="true">
-          {glyphs[glyph]}
-        </span>
-        {label}
-      </dt>
-      <dd>{text}</dd>
-    </div>
-  );
-}
+  },
+  { key: "sent", glyph: "sent", icon: <TapeMark /> },
+  { key: "foreign", glyph: "foreign", icon: <NotchMark /> },
+  { key: "draft", glyph: "pin", icon: <PinMark /> },
+  { key: "today", glyph: "flag", icon: <FlagMark /> },
+  { key: "future", glyph: "corner", icon: <CornerMark /> },
+];
 
 function HangingDraft({
   draft,
@@ -335,7 +296,7 @@ function HangingDraft({
   swinging: boolean;
   onSwingEnd: () => void;
   onPinKeyboard: () => boolean;
-  onDrop: (frameIndex: number) => boolean;
+  onDrop: (month: string) => boolean;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
   const drag = useRef({ active: false, moved: false, x: 0, y: 0, id: -1, target: null as HTMLElement | null });
@@ -362,10 +323,11 @@ function HangingDraft({
 
   const highlight = (frame: HTMLElement | null) => {
     const d = drag.current;
-    if (d.target === frame) return;
+    const target = frame && !frame.dataset.future ? frame : null;
+    if (d.target === target) return;
     d.target?.classList.remove("is-drop-target");
-    if (frame && !frame.dataset.future) frame.classList.add("is-drop-target");
-    d.target = frame && !frame.dataset.future ? frame : null;
+    target?.classList.add("is-drop-target");
+    d.target = target;
   };
 
   const onPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
@@ -402,7 +364,7 @@ function HangingDraft({
       element.style.transform = "";
     }
     if (!d.moved || cancelled) return;
-    const pinned = target ? onDrop(Number(target.dataset.frameIndex)) : false;
+    const pinned = target?.dataset.month ? onDrop(target.dataset.month) : false;
     if (!pinned) swing();
   };
 

@@ -32,6 +32,8 @@ import { CURRENCIES, type Currency, formatAmount, formatRate } from "@/lib/money
 import { pluralIndex } from "@/lib/plural";
 
 const STORAGE_KEY = "pausalni-prihodi:kalkulator";
+/** The bracket settles on frame edges: windows ending on the last day of a month. */
+const CALC_STOPS = Array.from({ length: MAX_END - MIN_END + 1 }, (_, index) => MIN_END + index);
 const BLANK_ROWS = 3;
 
 type Row = CalculatorRow & { key: string };
@@ -219,7 +221,7 @@ export function Calculator(props: Props) {
 
   const onBracket = useCallback(
     (edge: number) => {
-      const day = windowEndAt(first, edge);
+      const day = windowEndAt(first, Math.round(edge));
       setReferenceDay(day);
     },
     [first],
@@ -281,9 +283,9 @@ export function Calculator(props: Props) {
           today={today}
           frames={frames}
           windowEnd={referenceDay}
-          minEnd={MIN_END}
-          maxEnd={MAX_END}
+          stops={CALC_STOPS}
           onBracket={onBracket}
+          dragCue={rail.help.dragPointer}
           label={fill(rail.sr.strip, { od: `januara ${first.slice(0, 4)}.`, do: `decembra ${Number(first.slice(0, 4)) + 1}.` })}
         />
         <dl className="legend calc__legend" aria-label={rail.legend.title}>
@@ -480,7 +482,7 @@ export function Calculator(props: Props) {
               <ReturnMark />
               {ui.buttons.clear}
             </button>
-            <button type="submit" className="action action--small action--ink calc__submit">
+            <button type="submit" className="action action--small calc__submit">
               {labels.calculate}
             </button>
           </div>
@@ -535,7 +537,7 @@ export function Calculator(props: Props) {
           )}
           <div className="calc__cta">
             <p>{content.ctaLine}</p>
-            <a className="action" href={signUp}>
+            <a className="action action--plate" href={signUp}>
               {primaryActionLabel}
               <ArrowMark />
             </a>
