@@ -3,9 +3,9 @@
 - The business app itself lives on `app.pausalni-prihodi.com`; landing CTAs should link there.
 
 ## Core Stack
-- Next.js App Router (v15), TypeScript, Tailwind CSS v4, shadcn/ui primitives.
+- Next.js App Router (v15), TypeScript, React 19, plain CSS in `src/styles` (no Tailwind, no component library).
 - Payload CMS v3 with PostgreSQL via `@payloadcms/db-postgres`.
-- Rich text must use Payload Lexical fields and frontend rendering helpers.
+- Rich text uses Payload Lexical fields; the site renders it with `src/components/site/Prose.tsx`.
 
 ## Architecture Rules
 - Public pages live under `src/app/(frontend)/`.
@@ -15,25 +15,27 @@
 - Keep side effects in route handlers, server actions, hooks, or dedicated server utilities.
 
 ## Content Modeling Rules
-- Landing sections should be modeled as Payload Globals (Hero, Features, FAQ, etc.).
+- Copy lives in `src/content` (source of truth) and in the CMS globals `site-settings`, `landing`, `pricing`, `faq`, `calculator` (an editable copy; readers in `src/lib/content.ts`).
 - Reusable or list-like entities should be Collections (Users, Media, ContactSubmissions, LegalPages).
-- Legal pages (`privacy`, `terms`, `cookies`) are CMS-driven and rendered from Payload content.
+- Legal pages (`privacy`, `terms`, `cookies`, `refund`) and guides are Markdown in `src/content`, copied into the CMS by the seed.
+- Schema changes get a migration (`scripts/dev-local.sh npm run payload migrate:create <name>`); Payload never pushes.
 - Use clear Serbian field labels where editor-facing text benefits from localization.
 
 ## SEO Rules
 - Every public page must export metadata with canonical URL and meaningful title/description.
 - Home page should include JSON-LD where applicable (Organization, WebSite, SoftwareApplication, FAQPage).
-- Keep `<html lang="sr">` in root layout.
+- Keep `<html lang="sr-Latn">` in the site document (`src/components/site/SiteDocument.tsx`).
 - `src/app/sitemap.ts` and `src/app/robots.ts` must reflect public routes and disallow `/admin`.
 
 ## Revalidation and Caching
 - Default ISR for landing/legal routes is 12h (`revalidate = 43200`).
-- Payload `afterChange` hooks must call `revalidatePath` for impacted routes.
+- Payload `afterChange` hooks call `/api/revalidate` (`src/lib/revalidate.ts`), which revalidates the site and the `cms` tag.
 - Site-wide setting changes should invalidate shared layout dependencies.
 
 ## UI and Styling
-- Follow design tokens and Tailwind utility patterns from the landing design system.
-- Avoid hardcoded magic colors; prefer semantic classes or shared token values.
+- The visual world is "Traka" (the year as a strip of film): tokens in `src/styles/world.css`
+  (orange #ff6113, black, white windows; Sofia Sans in three widths). No gradients, shadows or card grids.
+- Avoid hardcoded magic colors; use the tokens.
 - Maintain consistent heading hierarchy and spacing rhythm across sections.
 
 ## Language and Copy
