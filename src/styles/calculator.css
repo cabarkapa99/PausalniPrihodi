@@ -63,7 +63,7 @@
 }
 
 .calc .input[aria-invalid="true"] {
-  border-color: var(--accent-ink);
+  border-color: var(--danger);
 }
 
 /* Rows ------------------------------------------------------------------------------------ */
@@ -151,7 +151,7 @@
 
 .calc__errors {
   margin-top: 12px;
-  color: var(--accent-ink);
+  color: var(--danger);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.45;
@@ -195,7 +195,7 @@
 
 .calc__results {
   position: sticky;
-  top: 20px;
+  top: calc(var(--head-h) + 20px);
 }
 
 .calc__block {

@@ -14,12 +14,18 @@
   margin-bottom: clamp(28px, 3vw, 40px);
 }
 
-.hero__title span {
+.hero__title > span {
   display: block;
 }
 
-.hero__second {
-  color: var(--ink-3);
+/* The second half of the hook, marked the way a figure gets marked in a ledger. */
+.hero__mark {
+  padding: 0 0.16em;
+  margin: 0 -0.16em;
+  border-radius: 0.14em;
+  background: linear-gradient(var(--brand), var(--brand)) no-repeat 0 78% / 100% 0.66em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .hero__side .lead {
@@ -377,6 +383,10 @@
   height: 16px;
 }
 
+.rate__counts li:not(.is-out) svg {
+  color: var(--brand-ink);
+}
+
 .rate__counts .is-out {
   color: var(--ink-3);
 }
@@ -548,7 +558,7 @@
 }
 
 .contact__status.is-error {
-  color: var(--accent-ink);
+  color: var(--danger);
 }
 
 .contact__consent,

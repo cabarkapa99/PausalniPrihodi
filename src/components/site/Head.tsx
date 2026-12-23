@@ -41,7 +41,7 @@ export function Head({ place, appUrl = APP_URL }: { place: Place; appUrl?: strin
           <a className="head__link" href={`${app}/sign-in`}>
             Prijava
           </a>
-          <a className="btn btn--primary btn--small head__cta" href={`${app}/sign-up`}>
+          <a className="btn btn--ink btn--small head__cta" href={`${app}/sign-up`}>
             Otvori nalog
           </a>
         </div>

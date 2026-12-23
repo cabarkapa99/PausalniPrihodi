@@ -100,8 +100,33 @@
   font-style: normal;
 }
 
+.plan__rows li:not(.is-off, .is-soon) svg {
+  color: var(--brand-ink);
+}
+
 .plan__rows .is-off {
   color: var(--ink-3);
+}
+
+/* Planned, not in the app yet: no tick, and it says so. */
+.plan__rows .is-soon svg {
+  color: var(--ink-3);
+}
+
+.plan__soon {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: 1px;
 }
 
 .plan .btn {
@@ -145,7 +170,7 @@
 }
 
 .faq__item summary:hover {
-  color: var(--accent-ink);
+  color: var(--brand-ink);
 }
 
 .faq__chevron {
@@ -182,14 +207,15 @@
   gap: 32px 48px;
   padding: clamp(32px, 5.5vw, 72px);
   border-radius: 28px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .closing__text {
   margin-top: 14px;
   max-width: 44ch;
-  color: #c9ccd2;
+  /* secondary text from the panel's own hue, 8.4:1 */
+  color: #3a3f33;
 }
 
 .closing__actions {
@@ -200,9 +226,9 @@
 }
 
 .closing .more {
-  border-color: #7d838d;
+  border-color: rgb(21 23 26 / 0.4);
 }
 
 .closing .more:hover {
-  border-color: #fff;
+  border-color: var(--ink);
 }

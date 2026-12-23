@@ -6,6 +6,8 @@ import { formatAmount } from "@/lib/money";
 
 import { fill, formatDate, type Readings } from "@/components/rail/model";
 
+import { AmountTween } from "./AmountTween";
+
 type Props = {
   readings: Readings;
   /** The limits guide, when it may be linked; the "over" sentences point to it. */
@@ -67,7 +69,7 @@ export function LimitTiles({ readings, overHref, headingLevel = "h2", idPrefix }
               </span>
             </div>
             <p className="tile__left">
-              <span className="tile__num num">{formatAmount(isOver ? data.over : data.remaining)}</span>
+              <AmountTween className="tile__num num" value={isOver ? data.over : data.remaining} introFrom={data.limit} />
               <span className="tile__unit">{isOver ? rail.chart.overUnit : rail.chart.leftUnit}</span>
             </p>
             <div className="meter" aria-hidden="true">

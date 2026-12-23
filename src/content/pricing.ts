@@ -49,6 +49,7 @@ export const pricing: PricingContent = {
         "SEF XML izvoz domaćih faktura u dinarima, za ručno učitavanje na efaktura.gov.rs",
         "API za integracije, sa API ključevima koje sami pravite i povlačite",
         "PDF fakture bez natpisa pausalni-prihodi.com",
+        "U pripremi: MCP server, za rad sa aplikacijom iz Claude-a i drugih AI asistenata (klijenti, nacrti faktura, uplate, stanje limita)",
       ],
       actionLabel: "Pređi na Pro",
     },
@@ -60,9 +61,11 @@ export const pricing: PricingContent = {
     { label: "Ponavljajuće fakture", free: "Ne", pro: "Da, mesečno" },
     { label: "SEF XML izvoz", free: "Ne", pro: "Da" },
     { label: "API za integracije", free: "Ne", pro: "Da" },
+    { label: "MCP server za AI asistente", free: "Ne", pro: "U pripremi" },
     { label: "Natpis na PDF-u", free: "pausalni-prihodi.com", pro: "Bez natpisa" },
   ],
-  footnote: "Aplikacija ne šalje fakture na SEF. Slanje na SEF je u pripremi, bez obećanog datuma.",
+  footnote:
+    "Aplikacija ne šalje fakture na SEF. Slanje na SEF i MCP server su u pripremi, bez obećanog datuma; MCP server će biti deo Pro plana.",
   explanation: [
     {
       title: "Kako se plaća",

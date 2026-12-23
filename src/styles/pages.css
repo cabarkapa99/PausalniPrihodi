@@ -314,7 +314,7 @@
 }
 
 .guide-row:hover .guide-row__title {
-  color: var(--accent-ink);
+  color: var(--brand-ink);
 }
 
 .guide-row:hover .guide-row__go {

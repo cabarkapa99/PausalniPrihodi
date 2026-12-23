@@ -214,6 +214,7 @@ export function MonthChart({ firstMonth, today, frames, windowEnd, stops, onWind
                 <li
                   key={frame.month}
                   className={`col${frame.future ? " is-future" : ""}${hover === frame.index ? " is-shown" : ""}`}
+                  style={{ "--i": frame.index } as CSSProperties}
                 >
                   {frame.total > 0 ? <span className="col__value">{formatAmount(frame.total)}</span> : null}
                   <span className="col__bar" style={{ height: `${(frame.total / scale) * 100}%` }} aria-hidden="true">

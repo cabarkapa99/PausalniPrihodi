@@ -113,7 +113,8 @@ export const landing: LandingContent = {
         { title: "Podsetnici klijentima za plaćanje.", text: "" },
         { title: "Slanje faktura na SEF iz aplikacije.", text: "" },
         {
-          title: "Rad sa aplikacijom iz Claude-a (MCP server): klijenti, nacrti faktura, uplate i stanje limita.",
+          title:
+            "Rad sa aplikacijom iz Claude-a i drugih AI asistenata (MCP server), na Pro planu: klijenti, nacrti faktura, uplate i stanje limita.",
           text: "",
         },
       ],

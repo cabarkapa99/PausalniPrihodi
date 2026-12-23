@@ -1,0 +1,308 @@
+/* What moves by itself. Three things, each with a reason:
+
+   1. The first screen. The hook settles, the highlighter is drawn across its second half, and the
+      example fills in the way a year does: month by month, the two meters running up as it goes
+      (the figures count down with them, AmountTween), and then the 365-day window is laid over
+      the months and its handle gives one nudge, because it is there to be dragged.
+   2. A few pieces further down arrive as what they are when they come into view: the invoice is
+      put on the table, the months of the two limits are counted off, the book gets its entries,
+      the conversion is worked out left to right, the plans are dealt, the closing panel opens.
+      Headings and paragraphs do not move.
+   3. Answers to the questions open and close instead of jumping.
+
+   Every start state below is conditional: on the visitor allowing motion, and for the pieces in 2
+   on SiteMotion having marked them as still below the screen. Without either the page is simply
+   there. Feedback on controls (hover, press, the window following the pointer) stays with the
+   controls in their own files. */
+
+/* 1. The first screen ---------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__title > span,
+  .hero__side > .lead,
+  .hero__actions,
+  .hero .demo {
+    animation: settle 0.8s var(--ease-out) both;
+  }
+
+  .hero__title > span:nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  .hero__side > .lead {
+    animation-delay: 140ms;
+  }
+
+  .hero__actions {
+    animation-delay: 210ms;
+  }
+
+  .hero .demo {
+    animation-name: settle-card;
+    animation-duration: 0.9s;
+    animation-delay: 260ms;
+  }
+
+  .hero__mark {
+    animation: mark 0.75s var(--ease-out) 480ms both;
+  }
+
+  /* The months, left to right. */
+  .hero .col__bar {
+    transform-origin: 50% 100%;
+    animation: grow 0.7s var(--ease-out) both;
+    animation-delay: calc(620ms + var(--i, 0) * 34ms);
+  }
+
+  .hero .col__value {
+    animation: appear 0.4s var(--ease) both;
+    animation-delay: calc(900ms + var(--i, 0) * 34ms);
+  }
+
+  .hero .meter span {
+    animation: run 1.5s var(--ease-out) 620ms both;
+  }
+
+  /* Then the window, drawn across them, and its handle. */
+  .hero .chart__band {
+    animation: lay 0.9s var(--ease-out) 1500ms both;
+  }
+
+  .hero .chart__today {
+    animation: appear 0.4s var(--ease) 2100ms both;
+  }
+
+  .hero .chart__grip {
+    animation:
+      appear 0.3s var(--ease) 2200ms both,
+      nudge 1.1s var(--ease) 2500ms 1;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes settle-card {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.985);
+  }
+}
+
+@keyframes mark {
+  from {
+    background-size: 0% 0.66em;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes run {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lay {
+  from {
+    clip-path: inset(0 100% 0 0 round 10px 10px 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 10px 10px 0 0);
+  }
+}
+
+/* One look left and right: the handle says it moves sideways. The centring transform is kept. */
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(-50%);
+  }
+  25% {
+    transform: translateX(calc(-50% - 7px));
+  }
+  60% {
+    transform: translateX(calc(-50% + 7px));
+  }
+}
+
+/* 2. Pieces that arrive ------------------------------------------------------------------- */
+
+/* The invoice, put on the table. */
+.sheet[data-seen="wait"] {
+  opacity: 0;
+  transform: translateY(56px) rotate(2.4deg);
+}
+
+.sheet[data-seen="in"] {
+  transition:
+    opacity 0.5s var(--ease),
+    transform 1s var(--ease-out);
+}
+
+/* Twenty-four months, counted off. */
+.limits__pair[data-seen="wait"] .span i {
+  opacity: 0;
+  transform: scaleY(0.25);
+}
+
+.limits__pair[data-seen="in"] .span i {
+  transition:
+    opacity 0.3s var(--ease),
+    transform 0.5s var(--ease-out);
+  transition-delay: calc(var(--c, 0) * 28ms);
+}
+
+.limits__pair[data-seen="in"] .limit--rolling .span i {
+  transition-delay: calc(240ms + var(--c, 0) * 28ms);
+}
+
+/* The book gets its entries, one line at a time. */
+.kpo[data-seen="wait"] tbody tr {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.kpo[data-seen="in"] tbody tr {
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.6s var(--ease-out);
+}
+
+.kpo[data-seen="in"] tbody tr:nth-child(2) {
+  transition-delay: 160ms;
+}
+
+.kpo[data-seen="in"] tbody tr:nth-child(3) {
+  transition-delay: 320ms;
+}
+
+/* The conversion, worked out left to right; what it counts toward comes last. */
+.rate[data-seen="wait"] .rate__sum > *,
+.rate[data-seen="wait"] .rate__counts li {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.rate[data-seen="in"] .rate__sum > *,
+.rate[data-seen="in"] .rate__counts li {
+  transition:
+    opacity 0.4s var(--ease),
+    transform 0.55s var(--ease-out);
+}
+
+.rate[data-seen="in"] .rate__sum > :nth-child(2) {
+  transition-delay: 120ms;
+}
+
+.rate[data-seen="in"] .rate__sum > :nth-child(3) {
+  transition-delay: 240ms;
+}
+
+.rate[data-seen="in"] .rate__sum > :nth-child(4) {
+  transition-delay: 360ms;
+}
+
+.rate[data-seen="in"] .rate__sum > :nth-child(5) {
+  transition-delay: 480ms;
+}
+
+.rate[data-seen="in"] .rate__counts li:nth-child(1) {
+  transition-delay: 760ms;
+}
+
+.rate[data-seen="in"] .rate__counts li:nth-child(2) {
+  transition-delay: 880ms;
+}
+
+/* The plans, dealt. */
+.plans__cards[data-seen="wait"] .plan {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.plans__cards[data-seen="in"] .plan {
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.8s var(--ease-out);
+}
+
+.plans__cards[data-seen="in"] .plan:nth-child(2) {
+  transition-delay: 110ms;
+}
+
+/* The closing panel opens from its middle. */
+.closing__panel[data-seen="wait"] {
+  clip-path: inset(18% 6% 18% 6% round 28px);
+  opacity: 0;
+}
+
+.closing__panel[data-seen="wait"] > * {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.closing__panel[data-seen="in"] {
+  clip-path: inset(0 round 28px);
+  transition:
+    clip-path 0.9s var(--ease-out),
+    opacity 0.35s var(--ease);
+}
+
+.closing__panel[data-seen="in"] > * {
+  transition:
+    opacity 0.5s var(--ease) 0.25s,
+    transform 0.7s var(--ease-out) 0.25s;
+}
+
+.closing__panel[data-seen="in"] > :nth-child(2) {
+  transition-delay: 0.36s;
+}
+
+@media print {
+  [data-seen="wait"],
+  [data-seen="wait"] * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* 3. Questions ---------------------------------------------------------------------------- */
+
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .faq__item {
+      interpolate-size: allow-keywords;
+    }
+
+    .faq__item::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size 0.34s var(--ease-out),
+        opacity 0.25s var(--ease),
+        content-visibility 0.34s allow-discrete;
+    }
+
+    .faq__item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}

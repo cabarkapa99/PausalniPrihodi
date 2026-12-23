@@ -1,13 +1,23 @@
 import type { ReactNode } from "react";
 
-import { CheckMark, DashMark } from "@/components/site/Marks";
+import { CheckMark, DashMark, SoonMark } from "@/components/site/Marks";
 import type { Plan } from "@/content/types";
 
 // One plan as a card: its name, price, one line about it, what it includes and its action. The home
 // page shows the comparison rows with the action at the bottom; the pricing page (`full`) shows the
 // subtitle, every price with its note, the action under the price and the whole feature list.
 
-export type PlanItem = { label: string; detail?: string; off?: boolean };
+export type PlanItem = { label: string; detail?: string; off?: boolean; soon?: boolean };
+
+/** How the content marks something that is planned and not in the app yet: as a comparison value,
+    and as the start of a feature line ("U pripremi: ..."). */
+export const SOON = "U pripremi";
+
+/** A feature line of a plan; one that starts with "U pripremi:" is shown as planned. */
+export function featureItem(feature: string): PlanItem {
+  const prefix = `${SOON}: `;
+  return feature.startsWith(prefix) ? { label: feature.slice(prefix.length), soon: true } : { label: feature };
+}
 
 const PERIOD: Record<string, string> = { month: "mesečno", year: "godišnje", forever: "" };
 
@@ -52,9 +62,10 @@ export function PlanCard({
       {full ? action : null}
       <ul className="plan__rows">
         {items.map((item) => (
-          <li key={item.label} className={item.off ? "is-off" : undefined}>
-            {item.off ? <DashMark /> : <CheckMark />}
+          <li key={item.label} className={item.off ? "is-off" : item.soon ? "is-soon" : undefined}>
+            {item.off ? <DashMark /> : item.soon ? <SoonMark /> : <CheckMark />}
             <span>
+              {item.soon ? <span className="plan__soon">{SOON}</span> : null}
               {item.label}
               {item.detail ? <em>{item.detail}</em> : null}
             </span>

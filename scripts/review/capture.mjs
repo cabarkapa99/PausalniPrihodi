@@ -50,7 +50,9 @@ let failed = 0;
 try {
   for (const name of names) {
     const [route, width, height, full, example] = shots[name];
-    const context = await browser.newContext({ viewport: { width, height } });
+    // Stills show the layout, so nothing is caught halfway through arriving: reduced motion leaves
+    // every piece in place (the movement itself is checked in checks.mjs).
+    const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
     const page = await context.newPage();
     const issues = [];
     page.on("console", (m) => {

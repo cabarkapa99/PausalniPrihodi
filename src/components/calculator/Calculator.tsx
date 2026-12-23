@@ -483,7 +483,7 @@ export function Calculator(props: Props) {
             <button type="button" className="btn btn--quiet btn--small js-only" onClick={clearAll}>
               {ui.buttons.clear}
             </button>
-            <button type="submit" className="btn btn--primary btn--small calc__submit">
+            <button type="submit" className="btn btn--ink btn--small calc__submit">
               {labels.calculate}
             </button>
           </div>

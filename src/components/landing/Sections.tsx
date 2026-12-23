@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { inline, Paragraphs } from "@/components/site/InlineText";
 import { ArrowMark, CheckMark, ChevronMark, DashMark } from "@/components/site/Marks";
@@ -8,7 +8,7 @@ import invoiceSample from "@/assets/primer/faktura-minimal.webp";
 import type { FaqContent, LandingContent, LandingSection, PricingContent } from "@/content/types";
 
 import { ContactForm } from "./ContactForm";
-import { PlanCard, type PlanItem } from "./PlanCard";
+import { PlanCard, SOON, type PlanItem } from "./PlanCard";
 
 // The home page, section by section. Copy comes from the content files and the CMS; the examples
 // (the invoice, the KPO rows, the conversion) are invented and labelled as examples.
@@ -43,7 +43,10 @@ export function Hero({
           <h1 id="udarna" className="h1 hero__title">
             {comma > 0 ? (
               <>
-                <span>{landing.hook.slice(0, comma + 1)}</span> <span className="hero__second">{landing.hook.slice(comma + 2)}</span>
+                <span>{landing.hook.slice(0, comma + 1)}</span>{" "}
+                <span className="hero__second">
+                  <span className="hero__mark">{landing.hook.slice(comma + 2)}</span>
+                </span>
               </>
             ) : (
               landing.hook
@@ -97,7 +100,7 @@ export function InvoiceSection({ section }: SectionProps) {
             </dl>
           ) : null}
         </div>
-        <figure className="sheet">
+        <figure className="sheet" data-seen="">
           <a className="sheet__paper" href={invoiceSample.src} aria-label="Otvori primer fakture u punoj veličini">
             <Image src={invoiceSample} alt={INVOICE_ALT} sizes="(min-width: 960px) 520px, 92vw" placeholder="empty" />
           </a>
@@ -127,7 +130,7 @@ export function LimitsSection({ section, link }: SectionProps) {
           </div>
         </div>
         {section.items.length ? (
-          <div className="limits__pair">
+          <div className="limits__pair" data-seen="">
             {section.items.map((item, index) => {
               const { figure, period } = splitLimit(item.title);
               return (
@@ -139,7 +142,7 @@ export function LimitsSection({ section, link }: SectionProps) {
                   {/* Twenty-four months: the calendar year is fixed, the 365 days move. */}
                   <div className="span" aria-hidden="true">
                     {Array.from({ length: 24 }, (_, cell) => (
-                      <i key={cell} />
+                      <i key={cell} style={{ "--c": cell } as CSSProperties} />
                     ))}
                   </div>
                   <p className="limit__text">{inline(item.text)}</p>
@@ -181,7 +184,7 @@ export function BooksSection({
             <Paragraphs text={kpo.body} />
           </div>
           <SectionLink section={kpo} href={kpoLink} />
-          <figure className="kpo">
+          <figure className="kpo" data-seen="">
             <table>
               <thead>
                 <tr>
@@ -220,7 +223,7 @@ export function BooksSection({
               <strong>{item.title}.</strong> {inline(item.text)}
             </p>
           ))}
-          <figure className="rate">
+          <figure className="rate" data-seen="">
             <p className="rate__sum num">
               <span>1.800 EUR</span>
               <span className="rate__op">×</span>
@@ -248,6 +251,7 @@ export function BooksSection({
 
 /** A comparison row as a line of a plan card: "Da" a tick, "Ne" a dash, anything else its words. */
 function rowItem(label: string, value: string): PlanItem {
+  if (value === SOON) return { label, soon: true };
   return { label, off: value === "Ne", detail: value !== "Da" && value !== "Ne" ? value : undefined };
 }
 
@@ -269,7 +273,7 @@ export function PlansSection({
             <Paragraphs text={section.body} />
           </div>
         </div>
-        <div className="plans__cards">
+        <div className="plans__cards" data-seen="">
           {pricing.plans.map((plan) => (
             <PlanCard
               key={plan.key}
@@ -388,7 +392,7 @@ export function ClosingSection({
   return (
     <section className="closing" aria-labelledby="zavrsni-poziv">
       <div className="wrap">
-        <div className="closing__panel">
+        <div className="closing__panel" data-seen="">
           <div>
             <h2 id="zavrsni-poziv" className="h2">
               {section.title}
@@ -396,7 +400,7 @@ export function ClosingSection({
             <p className="closing__text">{section.body}</p>
           </div>
           <div className="closing__actions">
-            <a className="btn btn--accent" href={signUp}>
+            <a className="btn btn--ink" href={signUp}>
               {landing.primaryActionLabel}
               <ArrowMark />
             </a>

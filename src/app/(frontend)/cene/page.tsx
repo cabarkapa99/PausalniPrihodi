@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { ClosingSection, FaqSection } from "@/components/landing/Sections";
-import { PlanCard } from "@/components/landing/PlanCard";
+import { featureItem, PlanCard } from "@/components/landing/PlanCard";
 import { Footer } from "@/components/site/Footer";
 import { Head } from "@/components/site/Head";
 import { Paragraphs } from "@/components/site/InlineText";
@@ -60,7 +60,7 @@ export default async function PricingPage() {
               plan={plan}
               headingLevel="h2"
               headingId={`plan-${plan.key}`}
-              items={plan.features.map((feature) => ({ label: feature }))}
+              items={plan.features.map(featureItem)}
               action={
                 <a className={`btn ${plan.key === "free" ? "btn--primary" : "btn--quiet"}`} href={links.signUp}>
                   {plan.actionLabel}

@@ -38,6 +38,15 @@ export function CheckMark({ className }: MarkProps) {
   );
 }
 
+/** A dashed ring: planned, not in the app yet. */
+export function SoonMark({ className }: MarkProps) {
+  return (
+    <svg {...svgProps} className={className} viewBox="0 0 16 16" fill="none">
+      <circle cx="8" cy="8" r="5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray="2.6 3.16" />
+    </svg>
+  );
+}
+
 /** A dash: not included. */
 export function DashMark({ className }: MarkProps) {
   return (

@@ -51,7 +51,9 @@ async function fresh(context, route, name, { clear = true } = {}) {
     await page.reload({ waitUntil: "load" });
   }
   await page.evaluate(() => document.fonts.ready);
-  await sleep(400);
+  // The first screen's intro (motion.css) has finished: its last part, the handle's nudge, ends
+  // 3.6 s after the page starts loading.
+  await sleep(route === "/" ? 3800 : 400);
   return page;
 }
 
@@ -72,8 +74,14 @@ const chartState = () => {
     pressed: [...document.querySelectorAll(".draft-toggle")].map((el) => el.getAttribute("aria-pressed")),
   };
 };
+// The two big figures count to a new value (AmountTween, 420 ms): read the state once they rest.
+const settled = async (page) => {
+  await sleep(520);
+  return page.evaluate(chartState);
+};
 const onStop = (edge, today) => Math.abs(edge - Math.round(edge)) < 0.001 || Math.abs(edge - today) < 0.001;
 
+let stillTiles = [];
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 try {
   const desk = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -81,7 +89,7 @@ try {
   // 1. Drag the 365-day window by pointer; it settles on a stop and the readings follow.
   {
     const page = await fresh(desk, "/", "drag");
-    const before = await page.evaluate(chartState);
+    const before = await settled(page);
     const area = await page.locator(".chart__area").boundingBox();
     const win = await page.locator(".chart__window").boundingBox();
     const column = area.width / 24;
@@ -97,7 +105,7 @@ try {
     }
     await page.mouse.up();
     await sleep(900);
-    const after = await page.evaluate(chartState);
+    const after = await settled(page);
     const measured = {
       before, after, rightEdgeDuringDrag: during,
       settledOnStop: onStop(after.rightEdgeMonths, before.rightEdgeMonths),
@@ -114,23 +122,23 @@ try {
   // 2. Step buttons and arrow keys.
   {
     const page = await fresh(desk, "/", "steps");
-    const start = await page.evaluate(chartState);
+    const start = await settled(page);
     await page.getByRole("button", { name: "Pomeri okvir mesec unazad" }).click();
     await sleep(300);
-    const back = await page.evaluate(chartState);
+    const back = await settled(page);
     await page.getByRole("button", { name: "Pomeri okvir mesec unapred" }).click();
     await sleep(300);
-    const forward = await page.evaluate(chartState);
+    const forward = await settled(page);
     await page.focus('.chart [role="slider"]');
     await page.keyboard.press("ArrowLeft");
     await sleep(200);
-    const keyLeft = await page.evaluate(chartState);
+    const keyLeft = await settled(page);
     await page.keyboard.press("Home");
     await sleep(200);
-    const keyHome = await page.evaluate(chartState);
+    const keyHome = await settled(page);
     await page.keyboard.press("End");
     await sleep(200);
-    const keyEnd = await page.evaluate(chartState);
+    const keyEnd = await settled(page);
     const forwardDisabledAtEnd = await page.getByRole("button", { name: "Pomeri okvir mesec unapred" }).isDisabled();
     add("step-buttons-and-arrow-keys",
       "1440x900, /: pressed the step-back and step-forward buttons, then focused the window and pressed ArrowLeft, Home and End.",
@@ -143,13 +151,13 @@ try {
   // 3. Drafts switched on and off change the totals; the state survives a reload; "Vrati primer" resets.
   {
     const page = await fresh(desk, "/", "drafts");
-    const start = await page.evaluate(chartState);
+    const start = await settled(page);
     await page.locator(".draft-toggle").first().click();
     await sleep(300);
-    const on = await page.evaluate(chartState);
+    const on = await settled(page);
     await page.locator(".draft-toggle").first().click();
     await sleep(300);
-    const off = await page.evaluate(chartState);
+    const off = await settled(page);
     add("draft-toggles-change-totals",
       "1440x900, /: switched the first draft on, then off again.",
       { start, on, off },
@@ -159,16 +167,16 @@ try {
     await page.getByRole("button", { name: "Pomeri okvir mesec unazad" }).click();
     await page.getByRole("button", { name: "Pomeri okvir mesec unazad" }).click();
     await sleep(400);
-    const changed = await page.evaluate(chartState);
+    const changed = await settled(page);
     const stored = await page.evaluate(() => localStorage.getItem("pausalni-prihodi:traka"));
     await page.reload({ waitUntil: "load" });
     await sleep(700);
-    const reloaded = await page.evaluate(chartState);
+    const reloaded = await settled(page);
     const resetButton = page.getByRole("button", { name: "Vrati primer na početne iznose" });
     const resetVisible = await resetButton.isVisible();
     await resetButton.click();
     await sleep(400);
-    const reset = await page.evaluate(chartState);
+    const reset = await settled(page);
     add("stored-state-survives-reload-and-reset",
       "1440x900, /: switched the second draft on and stepped the window back twice, reloaded the page, then pressed \"Vrati primer\".",
       { changed, stored, reloaded, resetVisible, reset, start },
@@ -196,13 +204,13 @@ try {
     // The page must not pan: scrollY may move a few pixels only, when a tile note appears above the
     // chart and scroll anchoring follows it (the chart's own top then moves with the layout).
     const where = () => page.evaluate(() => ({ scrollY: Math.round(scrollY), chartTop: Math.round(document.querySelector(".chart").getBoundingClientRect().top) }));
-    const s0 = { ...(await page.evaluate(chartState)), ...(await where()) };
+    const s0 = { ...(await settled(page)), ...(await where()) };
     const wx = win.x + win.width / 2;
     const wy = win.y + win.height / 2;
     await swipe(wx, wy, wx - 90, wy, 12);
-    const s1 = { ...(await page.evaluate(chartState)), ...(await where()) };
+    const s1 = { ...(await settled(page)), ...(await where()) };
     await swipe(wx, wy, wx + 4, wy - 260);
-    const s2 = { ...(await page.evaluate(chartState)), ...(await where()) };
+    const s2 = { ...(await settled(page)), ...(await where()) };
     add("touch-drag-window",
       "390x844 touch (CDP touch events): dragged the 365-day window 90 px left.",
       { before: s0.valuetext, after: s1.valuetext, scrollBefore: s0.scrollY, scrollAfter: s1.scrollY, chartTopBefore: s0.chartTop, chartTopAfter: s1.chartTop },
@@ -229,6 +237,56 @@ try {
     add("reduced-motion-no-glide",
       "prefers-reduced-motion: reduce, 1440x900, /: read the transition durations of the window band, the window, a meter and a column.",
       durations, durations.every((d) => d.duration.split(",").every((v) => parseFloat(v) <= 0.0001)));
+    // Nothing waits below the screen either: every marked piece is simply there.
+    await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+    await sleep(300);
+    const still = await page.evaluate(() => ({
+      pieces: document.querySelectorAll("[data-seen]").length,
+      waiting: document.querySelectorAll('[data-seen="wait"]').length,
+      arrived: document.querySelectorAll('[data-seen="in"]').length,
+      tiles: [...document.querySelectorAll(".tile__num")].map((el) => el.textContent),
+    }));
+    stillTiles = still.tiles;
+    add("reduced-motion-nothing-waits",
+      "prefers-reduced-motion: reduce, 1440x900, /: jumped to the bottom and counted the marked pieces still waiting to arrive.",
+      still, still.pieces === 6 && still.waiting === 0 && still.arrived === 0);
+    await page.close();
+    await context.close();
+  }
+
+  // 5b. Motion allowed: the first screen's count ends on the right figures, the pieces further down
+  // wait below the screen and arrive when scrolled to, and the head takes its ground once the page moves.
+  {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await fresh(context, "/", "motion");
+    const atTop = await page.evaluate(() => ({
+      tiles: [...document.querySelectorAll(".tile__num")].map((el) => el.textContent),
+      scrolled: document.documentElement.hasAttribute("data-scrolled"),
+      running: document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations !== Infinity).length,
+      seen: [...document.querySelectorAll("[data-seen]")].map((el) => `${el.className.split(" ")[0]}:${el.getAttribute("data-seen")}`),
+    }));
+    const arrivals = [];
+    for (const sel of [".sheet", ".limits__pair", ".kpo", ".rate", ".plans__cards", ".closing__panel"]) {
+      await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), sel);
+      await sleep(1900);
+      arrivals.push(await page.evaluate((s) => {
+        const el = document.querySelector(s);
+        const parts = [el, ...el.querySelectorAll(".span i, tbody tr, .rate__sum > *, .rate__counts li, .plan, :scope > *")];
+        return {
+          sel: s,
+          seen: el.getAttribute("data-seen"),
+          hidden: parts.filter((part) => parseFloat(getComputedStyle(part).opacity) < 0.99).length,
+          scrolled: document.documentElement.hasAttribute("data-scrolled"),
+        };
+      }, sel));
+    }
+    add("motion-intro-and-arrivals",
+      "1440x900, /, motion allowed: after the intro read the two figures and the pieces' marks; then scrolled each marked piece to the middle of the screen, waited 1.9 s, and read its mark and the opacity of its parts.",
+      { atTop, stillTiles, arrivals },
+      atTop.tiles.join() === stillTiles.join() && !atTop.scrolled && atTop.running === 0 &&
+        atTop.seen.length === 6 && atTop.seen.every((mark) => mark.endsWith(":wait")) &&
+        arrivals.every((a) => a.seen === "in" && a.hidden === 0 && a.scrolled));
+    await csp(page, "motion");
     await page.close();
     await context.close();
   }
@@ -250,12 +308,13 @@ try {
       plans: document.querySelectorAll(".plan").length,
       questions: document.querySelectorAll(".faq__item").length,
       contactForm: Boolean(document.querySelector("form.contact")),
-      closing: Boolean(document.querySelector(".closing__panel a.btn--accent")),
+      closing: Boolean(document.querySelector(".closing__panel a.btn--ink")),
+      waiting: document.querySelectorAll('[data-seen="wait"]').length,
     }));
     add("no-javascript-home",
       "JavaScript disabled, 1440x900: loaded / and read the server HTML.",
       home,
-      home.h1 && home.tiles.length === 2 && home.columns === 24 && home.bars > 10 && home.slider && home.drafts === 3 && home.signUpHref && home.invoiceLink && home.plans === 2 && home.questions > 0 && home.contactForm && home.closing);
+      home.h1 && home.tiles.length === 2 && home.columns === 24 && home.bars > 10 && home.slider && home.drafts === 3 && home.signUpHref && home.invoiceLink && home.plans === 2 && home.questions > 0 && home.contactForm && home.closing && home.waiting === 0);
     await page.goto(base + "/kalkulator", { waitUntil: "load" });
     const jsButtonsHidden = await page.evaluate(() => [...document.querySelectorAll(".calc__buttons .js-only")].every((el) => !el.getBoundingClientRect().width));
     await page.locator('input[name="d0"]').fill("2026-03-10");
@@ -301,11 +360,11 @@ try {
     await page.getByRole("button", { name: "Učitaj primer" }).click();
     await sleep(500);
     const loaded = await page.evaluate(() => ({ day: document.querySelector("#calc-do").value, tiles: [...document.querySelectorAll(".tile__num")].map((el) => el.textContent), rows: document.querySelectorAll(".calc__row").length }));
-    const chartBefore = await page.evaluate(chartState);
+    const chartBefore = await settled(page);
     await page.getByRole("button", { name: "Pomeri okvir mesec unazad" }).click();
     await sleep(400);
     const stepped = await page.evaluate(() => ({ day: document.querySelector("#calc-do").value, rolling: document.querySelectorAll(".calc__block-title")[1]?.textContent }));
-    const chartAfter = await page.evaluate(chartState);
+    const chartAfter = await settled(page);
     add("calculator-example-and-window",
       "1440x900, /kalkulator: pressed \"Učitaj primer\", then stepped the window one month back.",
       { loaded, stepped, valuenowBefore: chartBefore.valuenow, valuenowAfter: chartAfter.valuenow, rightEdgeAfter: chartAfter.rightEdgeMonths },
