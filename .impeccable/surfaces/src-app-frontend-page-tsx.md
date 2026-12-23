@@ -32,10 +32,14 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 - From the shader portal: one oversized reading per screen against small labels. The limit numerals are the only large thing in a viewport.
 - From the raku vessel: asymmetry as law. No centred symmetric sections.
 
-## Deviations accepted by the coordinator
-- Individual invoice amounts are not printed beside the marks: a frame is about 60 px wide, so each frame prints its total; an invoice's own amount appears in the frame when its mark is hovered or focused, in the inline editor and in the mark's accessible name.
-- The mark for invoices to foreign companies is labelled "STRANA FIRMA", not "EUR": the 8.000.000 RSD rule depends on the client, not on the currency.
-- Orange is about a fifth of the landing's first viewport on desktop, not a third.
+## Adaptations awaiting the owner's acceptance
+Where the build departs from the contract above. The coordinator has reviewed each; the owner has not yet accepted them.
+- The hook sits above the readings, not left of them: the two readings need the full width to be the largest type on the screen (117 px numerals at 1440 px, 70 px at 390 px); beside the hook they would have half the width and shrink to about the hook's size.
+- The rail sits mid-viewport, under the readings, on the landing page and the calculator, and as a compact working strip at one height (the same marks, bracket, flag and readings, in small type) at the top of every other page. The contract puts the readings above the rail, so the rail cannot be the top of those two pages; a full-height rail at the top of a pricing, guide or legal page would push that page's own content below the fold.
+- Individual invoice amounts are not printed beside the marks: a frame is about 60 px wide (52 to 60 px on desktop, 56 px on phones), so each frame prints its total; an invoice's own amount appears in the frame when its mark is hovered or focused, in the inline editor and in the mark's accessible name.
+- The mark for invoices to foreign companies is labelled "STRANA FIRMA", not "EUR": the 8.000.000 RSD rule depends on the client, not on the currency, and an invoice in euros to a domestic client counts.
+- Orange covers about an eighth of the landing's first viewport, not a third: measured on the review captures, 12 % at 1440x900, 13 % at 1280x800 and 12 % at 390x844 (the action field and the film's orange). To reach a third at 1440x900 about 270,000 more pixels would have to turn orange, and only the readings band (about a quarter of the screen) is large enough: the largest type would turn black on orange, the orange film would merge with the field directly above it and stop reading as a strip, and the action field would no longer be the one orange plate beside the hook. Nothing cheaper gets close: extending the action field to the top edge adds about four points and breaks its alignment with the hook window, so it was not done.
+- On phones there is no right third: the primary action is a compact black plate on a slim orange field directly under the hook, so it is in the first screen at 390x844 and 320x640 with the strip; the full field further down keeps only its note and the calculator link, so one solid plate shows per screenful.
 
 ## Unresolved
 - Real app screens need a demo account with invented data; none exist yet. The invoice sample is the app's own "Minimal" template rendered with invented data and labelled "primer" (`src/assets/primer/faktura-minimal.webp`, provenance in its `.json` sidecar).
