@@ -1169,14 +1169,15 @@
   top: -1px;
 }
 
-/* Phones: the first reading starts beside the label instead of wrapping under it. */
+/* Phones: the readings stack in four aligned lines; the label moves to the last line, left of the
+   calculator link, directly above the strip it names. */
 @media (max-width: 699px) {
-  .inner-rail__readings {
-    column-gap: 10px;
+  .inner-rail__tag {
+    order: 3;
   }
 
-  .inner-rail__reading {
-    flex: 1 1 12rem;
+  .inner-rail__cue {
+    order: 4;
   }
 }
 

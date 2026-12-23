@@ -196,9 +196,10 @@
     font-size: 0.75rem;
   }
 
-  /* The opening already carries the plate; lower down the field keeps only its note and the
+  /* The opening already carries the plate and its note; lower down the field keeps only the
      calculator link, so each screenful has one solid action. */
-  .stage__action .action--plate {
+  .stage__action .action--plate,
+  .stage__action .action-field__note {
     display: none;
   }
 }
@@ -277,9 +278,16 @@
   padding: 10px calc(100% / 12);
 }
 
-/* The slim field carries only the plate; the line under it stays in the full field further down. */
+/* The line that qualifies the plate stays with it in the same field: beside it where the phone
+   is wide enough, under it otherwise (at 390 px and below). */
 .quick-action__note {
-  display: none;
+  flex: 1 1 5.5rem;
+  min-width: 5.5rem;
+  max-width: 9rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  line-height: 1.2;
 }
 
 @media (min-width: 700px) {
@@ -1249,8 +1257,10 @@
     margin-top: 4px;
   }
 
+  /* The note goes under the plate here; the field closes up to pay for its line. */
   .quick-action {
-    padding-block: 6px;
+    row-gap: 2px;
+    padding-block: 4px;
   }
 
   .quick-action .action--compact {
