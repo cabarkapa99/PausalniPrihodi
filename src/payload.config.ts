@@ -22,6 +22,7 @@ import { SiteSettings } from "./globals/SiteSettings.ts";
 import { SocialProof } from "./globals/SocialProof.ts";
 import { TrustSection } from "./globals/TrustSection.ts";
 import { assertSafeDatabaseUrl } from "./lib/db-guard.ts";
+import { migrations } from "./migrations/index.ts";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(dirname, "..");
@@ -91,10 +92,16 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
+  // Development changes the schema automatically (push, local database only: see the guard above).
+  // Production never pushes; it runs the migrations in src/migrations when the server starts.
+  // After the schema is final: `scripts/dev-local.sh npm run payload migrate:create <name>`, then
+  // read docs/DEPLOY.md before deploying.
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL || "",
     },
+    migrationDir: path.resolve(dirname, "migrations"),
+    prodMigrations: migrations,
   }),
   secret: payloadSecret,
 });
