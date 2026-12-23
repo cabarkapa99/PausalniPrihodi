@@ -1,376 +1,430 @@
 ---
 name: Paušalni Prihodi
-description: Traka. The year as one strip of film; invoices are marks on its frames and the limits are read off it.
+description: A calm light page. Ink on off-white paper, white cards, and orange kept for the 365-day window.
 colors:
-  orange: "#ff6113"
-  black: "#000"
-  white: "#fff"
-  ink-soft-on-black: "rgb(255 255 255 / 0.72)"
-  ink-soft-on-white: "rgb(0 0 0 / 0.68)"
-  ink-soft-on-orange: "rgb(0 0 0 / 0.78)"
-  rule-on-white: "rgb(0 0 0 / 0.18)"
+  paper: "#f6f6f3"
+  surface: "#ffffff"
+  tint: "#eeeee9"
+  ink: "#15171a"
+  ink-2: "#4a4f57"
+  ink-3: "#646a73"
+  line: "#e3e3dd"
+  line-strong: "#cfcfc7"
+  accent: "#f2541b"
+  accent-ink: "#b8400f"
+  accent-soft: "#ffe8dc"
+  accent-softer: "#fff4ee"
 typography:
   display:
-    fontFamily: "Sofia Sans Extra Condensed, Arial Narrow, sans-serif"
-    fontSize: "min(calc((100cqi - 0.5px) / var(--em)), var(--fit-max, 7rem))"
+    fontFamily: "Sofia Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2.5rem, 1.2rem + 4.2vw, 4.25rem)"
     fontWeight: 800
-    lineHeight: 0.92
-    letterSpacing: "-0.005em"
+    lineHeight: 1.04
+    letterSpacing: "-0.022em"
   headline:
-    fontFamily: "Sofia Sans Extra Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(2rem, 2.6vw + 1rem, 3.5rem)"
+    fontFamily: "Sofia Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(1.9rem, 1.2rem + 2.2vw, 2.75rem)"
+    fontWeight: 800
+    lineHeight: 1.08
+    letterSpacing: "-0.022em"
+  title:
+    fontFamily: "Sofia Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.375rem"
+    fontWeight: 750
+    lineHeight: 1.2
+    letterSpacing: "-0.012em"
+  figure-limit:
+    fontFamily: "Sofia Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(3rem, 1rem + 6.2vw, 5.75rem)"
     fontWeight: 800
     lineHeight: 0.95
-    letterSpacing: "-0.005em"
-  title:
-    fontFamily: "Sofia Sans Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(1.375rem, 0.8vw + 1.1rem, 1.75rem)"
-    fontWeight: 750
-    lineHeight: 1.15
-    letterSpacing: "-0.005em"
-  numeral:
-    fontFamily: "Sofia Sans Extra Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(1.125rem, 5cqi, 1.625rem)"
-    fontWeight: 700
-    lineHeight: 1
-    fontFeature: "'tnum' 1, 'lnum' 1"
-  numeral-reading:
-    fontFamily: "Sofia Sans Extra Condensed, Arial Narrow, sans-serif"
-    fontSize: "min(calc(100cqi / 3.78), 9rem, 13vh)"
+    letterSpacing: "-0.035em"
+  figure-tile:
+    fontFamily: "Sofia Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(1.9rem, 1.1rem + 2vw, 2.5rem)"
     fontWeight: 800
-    lineHeight: 0.86
-    letterSpacing: "-0.01em"
-    fontFeature: "'tnum' 1, 'lnum' 1"
+    lineHeight: 1.1
+    letterSpacing: "-0.025em"
+  figure-price:
+    fontFamily: "Sofia Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "3rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.03em"
+  lead:
+    fontFamily: "Sofia Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem)"
+    fontWeight: 400
+    lineHeight: 1.6
   body:
-    fontFamily: "Sofia Sans, Arial, sans-serif"
-    fontSize: "clamp(1rem, 0.25vw + 0.95rem, 1.125rem)"
+    fontFamily: "Sofia Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
   prose:
-    fontFamily: "Sofia Sans, Arial, sans-serif"
-    fontSize: "clamp(1.0625rem, 0.2vw + 1rem, 1.1875rem)"
+    fontFamily: "Sofia Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.65
-  label:
-    fontFamily: "Sofia Sans Condensed, Arial Narrow, sans-serif"
+    lineHeight: 1.7
+  secondary:
+    fontFamily: "Sofia Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  note:
+    fontFamily: "Sofia Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  caption:
+    fontFamily: "Sofia Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.35
+  button:
+    fontFamily: "Sofia Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.0625rem"
     fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "0.06em"
-  label-small:
-    fontFamily: "Sofia Sans Condensed, Arial Narrow, sans-serif"
-    fontSize: "0.6875rem"
-    fontWeight: 750
-    lineHeight: 1.2
-    letterSpacing: "0.08em"
-  label-tag:
-    fontFamily: "Sofia Sans Condensed, Arial Narrow, sans-serif"
-    fontSize: "0.6875rem"
-    fontWeight: 800
-    lineHeight: 1.3
-    letterSpacing: "0.08em"
-  label-note:
-    fontFamily: "Sofia Sans Condensed, Arial Narrow, sans-serif"
-    fontSize: "0.8125rem"
+    lineHeight: 1
+  field-label:
+    fontFamily: "Sofia Sans, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.9375rem"
     fontWeight: 650
     lineHeight: 1.3
-    letterSpacing: "0.02em"
-  action:
-    fontFamily: "Sofia Sans Extra Condensed, Arial Narrow, sans-serif"
-    fontSize: "clamp(1.25rem, 0.6vw + 1rem, 1.5rem)"
-    fontWeight: 800
+  label-narrow:
+    fontFamily: "Sofia Sans Condensed, Arial Narrow, Arial, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 600
     lineHeight: 1
-    letterSpacing: "0.01em"
-  cue:
-    fontFamily: "Sofia Sans Condensed, Arial Narrow, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 700
-    letterSpacing: "0.06em"
 rounded:
-  film: "2px"
-  input: "6px"
-  window-small: "8px"
-  window: "12px"
+  sheet: "6px"
+  control: "10px"
+  panel: "20px"
+  full: "999px"
 spacing:
-  inset: "3px"
-  space-1: "8px"
-  phone-gap: "10px"
-  space-2: "16px"
-  space-3: "24px"
-  space-4: "40px"
-  space-5: "clamp(56px, 6vw, 96px)"
-  space-6: "clamp(80px, 9vw, 144px)"
-  pad: "clamp(16px, 1.6vw + 8px, 32px)"
+  gutter: "clamp(20px, 4vw, 40px)"
+  wrap: "1200px"
+  sec: "clamp(72px, 9vw, 128px)"
 components:
-  window:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.black}"
-    rounded: "{rounded.window}"
-    padding: "{spacing.pad}"
-  window-small:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.black}"
-    rounded: "{rounded.window-small}"
-    padding: "12px 14px"
-  field-orange:
-    backgroundColor: "{colors.orange}"
-    textColor: "{colors.black}"
-    rounded: "{rounded.film}"
-  action-plate:
-    backgroundColor: "{colors.black}"
-    textColor: "{colors.white}"
-    typography: "{typography.action}"
-    rounded: "{rounded.window}"
-    padding: "12px 20px 12px 22px"
-    height: "58px"
-  action-plate-hover:
-    backgroundColor: "{colors.black}"
-    textColor: "{colors.orange}"
-  action-outline:
-    backgroundColor: "transparent"
-    textColor: "{colors.black}"
-    typography: "{typography.action}"
-    rounded: "{rounded.window}"
-    padding: "8px 18px 8px 20px"
-    height: "48px"
-  action-outline-hover:
-    backgroundColor: "{colors.black}"
-    textColor: "{colors.white}"
-  cue:
-    textColor: "{colors.white}"
-    typography: "{typography.cue}"
-    height: "44px"
-  tool:
-    backgroundColor: "transparent"
-    textColor: "{colors.white}"
-    typography: "{typography.label}"
-    rounded: "{rounded.window-small}"
-    padding: "6px 12px"
-    height: "36px"
+  button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "#ffffff"
+    typography: "{typography.button}"
+    rounded: "{rounded.control}"
+    padding: "0 22px"
+    height: "50px"
+  button-primary-hover:
+    backgroundColor: "#2b2f36"
+    textColor: "#ffffff"
+  button-accent:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.control}"
+    padding: "0 22px"
+    height: "50px"
+  button-accent-hover:
+    backgroundColor: "#ff6a33"
+    textColor: "{colors.ink}"
+  button-quiet:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.control}"
+    padding: "0 22px"
+    height: "50px"
+  button-small:
+    rounded: "{rounded.control}"
+    padding: "0 16px"
+    height: "40px"
   input:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.black}"
-    rounded: "{rounded.input}"
-    padding: "8px 10px"
-    height: "44px"
-  tag:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.black}"
-    typography: "{typography.label-tag}"
-    rounded: "{rounded.film}"
-    padding: "2px 7px 1px"
-  mark-issued:
-    backgroundColor: "{colors.orange}"
-    textColor: "{colors.black}"
-    rounded: "{rounded.film}"
-    height: "16px"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.control}"
+    padding: "10px 12px"
+    height: "46px"
+  chip:
+    backgroundColor: "{colors.tint}"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.full}"
+    padding: "0 10px"
+    height: "24px"
+  draft-toggle:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    padding: "0 14px 0 10px"
+    height: "38px"
+  draft-toggle-pressed:
+    backgroundColor: "{colors.accent-softer}"
+    textColor: "{colors.ink}"
+  panel:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.panel}"
+    padding: "clamp(24px, 3.4vw, 44px)"
+  panel-tint:
+    backgroundColor: "{colors.tint}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.panel}"
+    padding: "clamp(24px, 3.4vw, 44px)"
+  example-card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.panel}"
+    padding: "clamp(18px, 2.4vw, 28px)"
+  plan-card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.panel}"
+    padding: "28px"
+  closing-panel:
+    backgroundColor: "{colors.ink}"
+    textColor: "#ffffff"
+    rounded: "28px"
+    padding: "clamp(32px, 5.5vw, 72px)"
+  sheet:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.sheet}"
+  tooltip:
+    backgroundColor: "{colors.ink}"
+    textColor: "#ffffff"
+    typography: "{typography.caption}"
+    rounded: "{rounded.control}"
+    padding: "10px 12px"
 ---
 
 # Design System: Paušalni Prihodi
 
 ## Overview
 
-**Creative North Star: "Traka: the year as one strip of film"**
+**Creative North Star: "The Calm Ledger"**
 
-A paušalac's year is drawn as one strip of film on a cutting bench. Months are frames, invoices are pieces of tape stuck on frames, and the two legal limits are numbers read off the strip. The whole system is built from what lies on such a bench: black ground, orange film with coarse grain, white windows punched through to hold copy, pins, tape, flags and grease-pencil marks. There is one ink and one type family, so rank comes from width (how many frame cells a thing spans) and from the fitted size of its type, never from a second colour or a decorative effect.
+The marketing site of Paušalni Prihodi is one light theme: dark ink on off-white paper, white cards, a slightly darker tint for bands, and a single orange accent. It is meant to read as a clear product page that a freelancer would trust with their taxes. One thing is shown and not described: a year of invoices, month by month, and what it adds up to against the two legal limits. Everything around that example is quiet: sentence-case headings, hairlines, generous space, and cards only where they hold something real.
 
-The system is dense and flat. Nothing floats, glows, blurs or fades in. What moves is physical: the bracket slides along the film and settles on a frame edge, a hung draft swings once and comes to rest, a new mark drops onto its frame. Status is drawn, not tinted: a cross, a notch, a punched corner, a flag, a pin. The mood is calm and exact, in keeping with a product that reduces worry about tax limits and never sells with fear.
+The site is light only. There is no dark mode: the stylesheets contain no `prefers-color-scheme` rule and no second set of tokens.
 
-This record was written from the build at commit 3babb63 (marketing site: landing, pricing, calculator, guides, legal pages, 404); the build was brought in line with it at 58116df (one orange constant, corner, hairline, headline and label tokens). The web application's working screens will take over this identity later, so the record separates what is the system from what belongs to the marketing site.
-
-**Durable system (carries to every surface, including the app's working screens):**
-- The palette and its contrast rules (Colors).
-- Sofia Sans in three widths and the fitting rule (Typography).
-- The frame-cell grid, with text on black one cell in (Layout).
-- White windows, orange fields and the black plate action (Components).
-- The vocabulary of marks and what each one means (Components, "Marks").
-- The motion grammar: scrub and settle, swing once and damp, nothing fades in (Components, "Motion").
-- State is a mark, never a hue (Colors, named rule).
-
-**Marketing site only (Persuade surface; do not carry into working screens):**
-- The 24-frame example strip with invented invoices in the first viewport, and its "PRIMER" tags. A working screen shows the user's own data and needs no such tag.
-- The size of the limit numerals (117 px at 1440 px wide, 70 px at 390 px). They are that large to make the point of the page. On a working screen the readings keep their structure and tabular figures at a size that suits the task.
-- The hook window, the orange action field beside it, the compact strip repeated at the top of every inner page, the perforated band between landing sections, and the per-section column placements of the landing page.
+This record was written from the shipped code on branch `redesign/calm` at commit `557ac83` (`src/styles/*.css`, `src/app/fonts.ts`, `src/components/`). It covers the landing page, pricing, the calculator, guides, legal pages and the 404. An earlier design called "Traka" (black pages, grainy orange, condensed capitals, a film strip) was rejected by the owner and its code was removed; nothing in this file comes from it.
 
 **Key Characteristics:**
-- One ink: orange, with true black and white. No greys, no second accent.
-- White appears only as windows that hold running copy, inputs and small tags.
-- One family in three widths; display type is fitted to the width of its container.
-- The grid is frame cells: 12 on phones and tablets, 24 from 1100 px.
-- No cards, no shadows for depth, no gradients, no blur.
-- Status is carried by drawn marks with a text name beside them.
-- Motion has mass: it settles and damps; it never fades.
+- One light theme: ink on paper, white surfaces, one tint.
+- Orange is an accent that belongs to the 365-day window. It never fills a section.
+- One family, Sofia Sans, at regular width and in sentence case. The condensed width is for tiny chart and table labels only.
+- Three corner radii by role: 10 px controls, 20 px panels, 6 px paper sheets; chips are fully round.
+- Flat: 1 px hairlines group things; only two shadows exist, on the example card and the invoice sheet.
+- Motion is feedback only and is switched off by reduced motion.
 
 ## Colors
 
-One ink on black: tape-flag orange with coarse film grain, true black, and white only where the film is punched through.
+A neutral, slightly warm grey scale carries the whole page; orange appears in small amounts and means one thing.
 
 ### Primary
-- **Tape-Flag Orange** (`orange`): the film of the strip, flat fields that carry an action or a result, the tape marks, the flag, small labels and frame lines on black, focus rings on black, text selection, the scrollbar thumb. As a surface it always carries its dark grain and black type. As type it is used only on black.
+- **Window Orange** (`accent`): the moving 365-day window. It is the band and its grip on the month chart, the key square beside "365 dana" and "Bilo kojih 365 dana", the meter of the 365-day tile, the 8.000.000 figure and its twelve cells in the limits section. A draft (an invoice not yet issued, switched on in the example) is drawn as an orange hatch and its switch turns orange when on, because a draft is a "what would this do to the window" question. Outside data, orange has three interface uses: the focus ring, the one button on the dark closing panel, and the 2 px underline of the current page in the head.
+- **Accent Ink** (`accent-ink`): the dark orange that is safe for text (5.1:1 on paper, 5.6:1 on white). It marks a problem or an overrun: form errors, the border of an invalid input, the tile figure when a limit is exceeded. It is also the hover colour of a question in the accordion and of a guide title in the list.
+- **Accent Soft** and **Accent Softer** (`accent-soft`, `accent-softer`): the fill of the window band (a vertical fade from the first to the second), the note inside a tile when a limit is near or exceeded, the pressed draft switch, and the text selection colour.
 
 ### Neutral
-- **Bench Black** (`black`): the ground of every page (with light grain), frame windows on the film, the solid action plate, all type on orange and on white, borders of inputs and outline actions.
-- **Punched White** (`white`): windows that hold running copy, inputs, small tags, the bracket and the pin rod, primary type on black.
-- **Soft ink on black** (`ink-soft-on-black`): secondary text on black (captions, periods, notes). White at 72 %, about 10:1 on black.
-- **Soft ink on white** (`ink-soft-on-white`): secondary text inside windows (hints, meta, placeholders). Black at 68 %, about 7.8:1 on white.
-- **Soft ink on orange** (`ink-soft-on-orange`): secondary text inside an orange field, which `.soft` takes there. Black at 78 %, about 5.5:1 on orange.
-- **Rule on white** (`rule-on-white`): hairlines between rows inside a window. Strong separators are 2 px solid black (on white or orange) or 2 px solid white (on black).
+- **Paper** (`paper`): the page background, and the header row of small tables.
+- **Surface** (`surface`): cards, panels, inputs, quiet buttons, the invoice sheet.
+- **Tint** (`tint`): full-width bands (`.sec--tint`), the tinted panel, chips, meter tracks, the empty cells of the limits diagram, block quotes and inline code in reading pages, the account box beside a text.
+- **Ink** (`ink`): text, primary buttons, the calendar-year meter and key square, domestic-client columns, the closing panel, the tooltip.
+- **Ink 2** (`ink-2`): secondary text: leads, body copy inside panels, head links at rest, footer text.
+- **Ink 3** (`ink-3`): the quietest text: notes, hints, captions, meta lines, placeholders, the second line of the hero heading.
+- **Line** (`line`): card borders and dividers inside cards.
+- **Line Strong** (`line-strong`): borders of controls, and the rules of lists that sit directly on paper (questions, guides, facts, notes).
+
+### Literals in the CSS that are not tokens
+These are used once or twice and have no custom property. They are recorded so nobody mistakes them for new tokens: `#2b2f36` (primary button hover), `#ff6a33` (accent button hover), `#a9aca4` (input border on hover, link underline in reading pages), `#a3a8b1` (foreign-company segment of a column), `#ffb391` (the light stripe of the draft hatch), and on the dark closing panel and tooltip `#c9ccd2`, `#d4d7dc` (soft text) and `#5a5f68` (link underline). White text on ink is written as `#fff`.
 
 ### Named Rules
-**The One Ink Rule.** Orange is the only hue. Anything that seems to need a second colour (a warning, a success, a category) gets a mark, a weight or a border style instead.
+**The One Orange Rule.** Orange means the 365-day window. In data, ink is the calendar year and orange is the 365 days; nothing else is orange. A new status, category or highlight does not get orange, and no other hue is added for it.
 
-**The State Is a Mark Rule.** State is never shown by hue alone. Paid, issued, foreign client, draft, today, not yet available, near the limit, over the limit, invalid, disabled: each has a drawn mark or a line style, and each has its name in text or in an accessible name. Where a colour does change with state (the top rule of a reading turns orange when the limit is exceeded), a mark changes with it and carries the meaning.
+**The Small Orange Rule.** Orange is a band outline, a meter, a key square, one figure, one button on the dark panel. It is never the background of a section, a card or a page.
 
-**The Pairing Rule.** Only these pairings carry text: white on black (21:1), orange on black (7.0:1), black on orange (7.0:1), black on white (21:1), and the three soft inks on their own ground. White on orange and orange on white are both 3.0:1 and never carry text; orange on white is allowed for a mark such as a tape bullet. Text on orange is black: solid, or the soft ink on orange (black at 78 %, 5.5:1).
-
-**The Flat Field Rule.** Orange is a flat, grained surface with hard edges. It is never a gradient, a glow, a tint or a transparent overlay. On the landing page's first viewport it measures about an eighth of the screen (12 % to 14 % across the four first-viewport captures); further down, whole sections may be orange.
-
-**The Focus Rule.** Focus is a 3 px solid outline at 3 px offset: orange on black, black on white and on orange, white on a mark that sits on the film. The ring follows the element's own corners; focus never changes an element's shape.
+**The Ink Does The Work Rule.** The primary action on paper is an ink button. The orange button exists only on the ink closing panel, where an ink button would disappear.
 
 ## Typography
 
-**Display Font:** Sofia Sans Extra Condensed (with Arial Narrow, sans-serif)
-**Body Font:** Sofia Sans (with Arial, sans-serif)
-**Label Font:** Sofia Sans Condensed (with Arial Narrow, sans-serif)
+**Display and Body Font:** Sofia Sans (with Helvetica Neue, Arial, sans-serif), variable weight, loaded as `--font-text` and used as `--font-sans`.
+**Label Font:** Sofia Sans Condensed (with Arial Narrow, Arial, sans-serif), loaded as `--font-label` and used as `--font-narrow`.
 
-**Character:** One family (Lettersoup's Sofia Sans, drawn with the Balkan languages in mind) in three widths. Extra Condensed in capitals for headings, numerals and actions; Condensed in spaced capitals for labels, links and small controls; the regular width for running text. Served from the site itself with `latin-ext` for š, č, ć, đ, ž.
+**Character:** One family for everything a person reads, at its regular width and in sentence case. Headings are heavy and slightly tightened; body text is 17 px with a 1.6 line height. Both widths are downloaded at build time by `next/font` and served from the site itself, with the `latin` and `latin-ext` subsets and `display: swap`.
 
 ### Hierarchy
-- **Display** (800, fitted, line-height 0.92, capitals): headings set on a piece of film or in a window. The size is the container's width divided by the text's width in ems, capped by `--fit-max` (3.5 rem for section headings, 4 to 4.5 rem for the widest ones, 2.75 rem on phones, 1.75 rem below 380 px; section headings may wrap and never go below 1.5 rem).
-- **Headline** (800, clamp 2 rem to 3.5 rem, line-height 0.95): page titles that are not fitted (calculator, 404, plan names, guide and legal titles). Capitals, except titles of Read pages, which stay in sentence case.
-- **Title** (Condensed 750, clamp 1.375 rem to 1.75 rem, line-height 1.15): headings inside running text.
-- **Numeral** (Extra Condensed 700 to 800, tabular lining figures): every amount. The "used" figure of a reading is 1.125 to 1.625 rem; a frame total is 0.8125 rem; a price is clamp 3.5 rem to 6 rem.
-- **Numeral, reading** (800, `min(100cqi / 3.78, 9rem, 13vh)`, line-height 0.86): the two "left of the limit" figures. Marketing site only at this size.
-- **Body** (400, clamp 1 rem to 1.125 rem, line-height 1.6): running copy in windows and on black. Measure 36 em or 44 to 66 ch.
-- **Prose** (400, clamp 1.0625 rem to 1.1875 rem, line-height 1.65): guides and legal text, about 70 characters a line (35 em).
-- **Label** (Condensed 700, 0.06 em, capitals; 0.75 to 1.0625 rem, set where it sits): names of readings, fields, rows and groups, and controls set as labels (navigation, cues, tools, the drag cue).
-- **Label, small** (Condensed 750, 0.6875 rem, 0.08 em, capitals): edge print on the film (months, the year span). This is the smallest text size in the system. The year in January's edge keeps 0.01 em so it fits beside the month in a 52 px frame.
-- **Tag** (Condensed 800, 0.08 em, capitals, 0.6875 to 0.75 rem): text on a tag stuck onto something (PRIMER, DANAS, NACRT).
-- **Note** (Condensed 650, 0.02 em, sentence case): remarks in the label face (periods, meta lines, the note beside the plate, the editing cue). A disclosure summary takes the label weight with this tracking.
+- **Display** (800, `clamp(2.5rem, 1.2rem + 4.2vw, 4.25rem)`, 1.04, -0.022em): the page heading of the landing page, pricing, the calculator, the guides index and the 404. In the hero the second line is set in Ink 3.
+- **Headline** (800, `clamp(1.9rem, 1.2rem + 2.2vw, 2.75rem)`, 1.08): section headings, and the title of a reading page.
+- **Title** (750, 1.375rem, 1.2, -0.012em): headings inside panels and cards, second-level headings in reading pages (there at 1.25 line height), plan names on the pricing page. Panel titles on the home page scale up to `clamp(1.5rem, 1.1rem + 1.2vw, 1.875rem)`.
+- **Figures** (800, tabular figures requested through `.num`): the two limits `clamp(3rem, 1rem + 6.2vw, 5.75rem)`; the figure in a limit tile `clamp(1.9rem, 1.1rem + 2vw, 2.5rem)`; a plan price 3rem; the conversion example `clamp(1.25rem, 1rem + 1.1vw, 1.625rem)` at 650.
+- **Lead** (400, `clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem)`, Ink 2, at most 62ch): the paragraph under a heading.
+- **Body** (400, 1.0625rem, 1.6): running copy. Reading pages use the same size at 1.7 and a 68ch column.
+- **Steps below body**, each with a job: 1.125rem (a question in the accordion, third-level headings in reading pages), 1rem (head links, tile names, row titles), 0.9375rem (secondary text, field labels, tables, small buttons, the footer), 0.875rem (notes, hints, meta lines), 0.8125rem (captions, chips, the tooltip, the example table), 0.75rem (chart labels).
+- **Narrow label** (Sofia Sans Condensed, 500 to 600, 0.75rem or 0.8125rem, line height 1): the amount scale beside the chart, the value above a column, the month letters under the chart, and the header cells of the example KPO table.
+
+Weights in use: 400 for text, 600 and 650 for labels and small emphasis, 700 for buttons, links and names, 750 for titles, 800 for headings and figures. 500 appears only in narrow labels and a few quiet tags.
 
 ### Named Rules
-**The Fitted Type Rule.** A display line is as large as its container allows, up to a cap. The text's width in ems is computed on the server from the font's advance widths (`src/lib/fit.ts`, with 3 % slack) and the browser divides the container's inline size by it. Nothing is measured in the browser and nothing shifts on load. Rank therefore follows span: a heading in a twelve-cell window is larger than one in a six-cell window.
+**The Sentence Case Rule.** Nothing is set in capitals. The stylesheets contain no `text-transform` and no positive letter spacing; headings and figures are tightened (-0.012em to -0.035em), everything else is untracked.
 
-**The Tabular Figures Rule.** Every number is set in tabular lining figures, with a full stop as the thousands separator (1.456.160), so figures hold their columns while the readings change.
+**The Narrow Is For Labels Rule.** Sofia Sans Condensed is allowed in four places, all at 0.8125rem or smaller: the chart's amount scale, column values, month labels, and the header of the example KPO table. It is never used for a heading, a button, a figure or a sentence.
 
-**The One Large Thing Rule.** Section headings are capped well below the largest numerals on the same screen. One thing per screen is very large; everything else is a label next to it.
+**The Second Line In Grey Rule.** Emphasis inside a heading is a change of grey (Ink to Ink 3), not a colour, an italic or a size change.
 
 ## Layout
 
-The grid is the strip. A page is divided into frame cells: 12 columns up to 1099 px and 24 from 1100 px, where one cell is one month frame of the strip. There are no gutters; every child of the grid has a 3 px inline margin (half a frame line), so neighbouring blocks are separated by one 6 px frame line.
+The page is a single centred column: `width: min(100% - 2 * gutter, 1200px)`, with a gutter of `clamp(20px, 4vw, 40px)`.
 
-- **Placement.** Text on black starts one cell in and ends one cell before the edge (columns 2 to -2). Orange fields may run to the screen edge on purpose. The strip always spans the full width.
-- **Rank by span.** Blocks are placed by cell counts (a window of 12 cells beside an orange field of 8, a reading window of 14 beside a side field of 8). Sections are asymmetric: no block is centred, and neighbouring sections do not repeat a placement.
-- **Breakpoints.** 700 px (two columns of readings, side-by-side placement begins) and 1100 px (24 cells, the strip fits the screen). Below 380 px the opening tightens so hook, action, readings and strip still fit one screen.
-- **Phones.** White windows span all 12 cells with a 10 px gap to the screen edge and keep their rounded corners; orange fields run edge to edge with square corners; text on black keeps its one-cell inset. The strip shows fewer frames at the same frame width (56 px minimum) and scrolls sideways; vertical swipes on it still scroll the page.
-- **Rhythm.** Steps of 8, 16, 24 and 40 px inside and between blocks; 56 to 96 px between sections; 80 to 144 px before a full-width orange section. Window padding is 16 to 32 px, and up to 72 px in a reading window.
-- **Density.** Working regions (the strip, the readings, the calculator rows) are tight, with 4 to 14 px between related items. Reading regions are loose. Sticky side fields hold their place 24 px from the top from 1100 px.
-- **Touch targets.** 44 px minimum for links and inputs, 48 px for actions, 58 px for the plate. Small tools are 36 px and the bracket's step buttons 26 by 24 px.
+Sections are spaced by one value, `--sec` = `clamp(72px, 9vw, 128px)`, as top and bottom padding. Two sections in a row on the same background drop the top padding of the second, so the distance between them is one `--sec`, not two. A tinted band (`.sec--tint`) runs the full width of the window and keeps both paddings. The footer starts one `--sec` below the last block.
+
+Inside a section the layout is two columns of unequal width (for example 1.1 to 1, 1 to 0.86, 0.8 to 1.2, 1.15 to 0.85), with a column gap of `clamp(32px, 6vw, 88px)`. Sections whose right side is a list or a form (questions, the comparison table, contact) put the heading in a narrow left column (0.5 to 1). Cards that sit side by side are 16 px to 24 px apart. A lead sits 16 px to 20 px under its heading; a "more" link 28 px under the text it follows.
+
+Each grid collapses to one column on its own, where its content stops fitting: between 760 px and 1080 px depending on the block (10 media breakpoints in all, from 420 px to 1080 px). The example card responds to its own width with container queries (620 px, 860 px, 1060 px), so it behaves the same on the home page and in the calculator. On phones the head drops to 64 px, hides the product name beside the mark and the small account button, and keeps the three links and the sign-in link in one row; there is no menu button.
+
+Text measures: lead 62ch, notes and answers 66ch, reading pages 68ch with a side column of 240 px to 300 px for the contents and the account box.
 
 ## Elevation & Depth
 
-Flat. There are no drop shadows, no blur and no layered tints. Depth is material: a window is a hole punched to white, the film lies on the black bench, a tag is taped on top, a draft hangs from a pin. Stacking is shown by overlap and by a hard edge.
+The system is flat. Grouping is done with background (paper, surface, tint), with 1 px hairlines and with space. Cards have a 1 px Line border and no shadow, with two exceptions.
 
 ### Shadow Vocabulary
-`box-shadow` is used only as a zero-offset ring, never as a shadow:
-- **Selected mark** (`box-shadow: 0 0 0 2px #fff`): the invoice whose amount is being shown.
-- **Edge against the film** (`box-shadow: 0 0 0 1.5px #000` or `0 0 0 2px #000`): the bracket's posts and the inline editor, so white stays readable over orange.
-- **Frame under the pointer** (`box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55)`): an editable frame lifts its edge.
+- **Card** (`--shadow-card`: `0 1px 2px rgb(21 23 26 / 0.04), 0 16px 40px -16px rgb(21 23 26 / 0.14)`): the example card, and the Pro plan card.
+- **Sheet** (`--shadow-sheet`: `0 1px 2px rgb(21 23 26 / 0.06), 0 24px 48px -20px rgb(21 23 26 / 0.22)`): the invoice sample, which is a sheet of paper lying on the band. It lifts 4 px on hover.
+
+### Hairlines
+- **Line**, 1 px: the border of every card and panel, and dividers inside a card (between the two tiles, above the legend, between form rows).
+- **Line Strong**, 1 px: the border of inputs, quiet buttons, step buttons and the draft switch; the rules of lists on paper (questions, guides, facts, explanation notes); the base line of the chart; the underline of a "more" link.
+- **Ink**, 1 px: used sparingly to pick one thing out: the border of the Pro plan card, the rule under the comparison table's header, the rule under the current year below the chart.
+- **Dashed**: grid lines of the chart (Line) and the "today" marker (Ink 2).
 
 ### Named Rules
-**The No Shadow Rule.** If something needs to stand out from what is under it, give it a hard ring in the opposite of its ground, or move it. Never an offset, blurred or coloured shadow.
+**The Flat Paper Rule.** A new surface gets a 1 px Line border and no shadow. The two shadows are reserved for the example card (and the Pro plan) and the paper sheet.
+
+**The Cards Hold Something Rule.** A card is used where it holds a real object: the example, a plan, a form, a table or a sample. Copy and lists sit directly on paper between hairlines.
 
 ## Shapes
 
-Two families of corner, taken from film. Windows are rounded (12 px; 8 px for small windows, tools, the editor, the bracket's bar and steps, and the monogram). Film, its frames and marks, orange fields and tags are nearly square (2 px). Inputs keep 6 px on purpose: a field you write in sits inside a window, and a corner smaller than the window's reads as a slot in it, not as a second window. There are no pills and no circles except the head of a pin.
+Corners follow the role of the element, not its size.
 
-Recurring silhouettes:
-- **Perforation:** a small rounded rectangle (8 by 6 units, corner 1.6) repeated along an edge. Black when punched through film or an orange field, orange when it stands alone on black (the leader band at the head and foot of a page, the band between sections, the rule inside long text).
-- **Punched corner:** the top right corner cut at 45 degrees (12 px on a frame, 22 px on a reading, 28 px on the 404 window).
-- **Notch:** a triangular bite out of the left edge of a tape band.
-- **Fold:** the flag's top right corner turned down.
+- **Controls, 10 px** (`--r-control`): buttons, inputs, the chart's step buttons, the skip link, block quotes and table frames in reading pages. Small items inside a card use the same value: the note inside a tile, the tooltip, the top corners of the window band.
+- **Panels, 20 px** (`--r-panel`): the example card, plan cards, panels, the form cards, the "in preparation" box, the account box beside a text.
+- **Paper sheets, 6 px** (`--r-sheet`): the invoice sample only.
+- **Full** (999 px or 50%): chips, the draft switch and its round box, meters, the grip on the window, the round arrow of a guide row.
 
-Borders are solid and structural: 2 px black around inputs and outline actions, 1.5 px in the current text colour around tools, 2 px rules above readings and lists. Dashed and dotted borders are reserved for state (invalid, drop target, disabled).
+Three literal values sit outside the tokens. A box nested inside a 20 px panel uses 14 px (the frame around the two tiles, the account box inside the calculator's result card). The closing panel uses 28 px. The brand mark uses 9 px. Tiny data shapes use 2 px to 4 px (key squares, column tops, diagram cells, inline code).
+
+Icons are four inline SVG marks drawn with a 2 px round stroke in the current colour: arrow, chevron, tick and dash.
 
 ## Components
 
 ### Buttons
-Physical and blunt: capitals in Extra Condensed 800, with an arrow that moves 4 px on hover.
-- **Plate (primary):** solid black, white text, 12 px corners, 58 px high (48 px in its compact form on phones). Used only for opening an account, and only on an orange field. Hover and press: the text turns orange. One plate per screenful.
-- **Outline (secondary):** 2 px black border, black text, 12 px corners, 48 px high (44 px small). Black on orange and on white; on the black ground it turns white (white border and text, hover fills white with black text), so no ground produces black on black. Hover and press: fills black with white text. Disabled: 70 % opacity with a progress cursor.
-- **Cue (tertiary):** a link set as a label: Condensed 700, 0.9375 rem, capitals, 2 px underline at 0.3 em, a small chevron, 44 px high. Takes the text colour of its ground.
-- **Tool:** small bench control (reset, remove, return): label type, 1.5 px border in the current colour, 8 px corners, 36 px high. Hover inverts to the opposite of its ground.
+- **Shape:** 10 px corners, 50 px tall, 22 px side padding, 700 weight at 1.0625rem, an optional 16 px arrow after the label. The small size is 40 px tall with 16 px padding and 0.9375rem text.
+- **Primary:** ink background, white text. Hover lightens the background to `#2b2f36`. This is the action "Otvori besplatan nalog" and the submit buttons.
+- **Accent:** orange background, ink text (5.2:1); hover `#ff6a33`. Only on the closing panel.
+- **Quiet:** white background, 1 px Line Strong border, ink text; the border turns ink on hover. Secondary actions and the calculator's helper buttons.
+- **States:** the arrow moves 3 px right on hover; the button moves 1 px down when pressed; disabled is 60% opacity.
 
-### Tags
-- **Style:** a small solid rectangle (2 px corners) with tag type in the opposite colour: white with black text on black ground, black with white or orange text on white, orange with black text on the strip. Tags name things (example data, today's date, a draft guide). The tape band on a reading (the percentage used, from 80 %) is tilted 1.5 degrees and the "PRIMER" tag on the invoice sample 2 degrees, as if stuck on by hand; nothing else is rotated.
+### Links
+- **"More" link:** 700 weight, no underline, a 1 px Line Strong bottom border 2 px under the text and a 14 px arrow. On hover the border turns ink and the arrow moves 3 px. On the closing panel the border is `#5a5f68` and turns white.
+- **Links in running text:** underlined, 1 px thick, 0.2em under the baseline, in the text colour. In reading pages the underline is grey and turns ink on hover.
+- **Footer and side navigation links:** no underline at rest; ink and underlined on hover.
 
-### Cards / Containers
-There are no cards. There are three surfaces:
-- **Window:** white, black text, 12 px corners, padding 16 to 32 px. Holds running copy, forms, lists and the invoice sample. Small windows (8 px corners, 12 by 14 px padding) hold a single note or a question.
-- **Orange field:** flat grained orange, black text, 2 px corners or bleeding to the edge. Holds an action, a result, a comparison table or a title. It ends where its content ends.
-- **Splice:** a heading on a piece of film: an orange field with a row of black perforations along its top and bottom edges and fitted display type.
-Inside a window, groups are separated by a 2 px black rule and rows by a hairline; rows are a ledger (a label column on the left, text on the right), not tiles. Lists use a small tape band or a pin as the bullet.
+### Inputs
+- **Style:** white, 1 px Line Strong border, 10 px corners, at least 46 px tall, 10 px by 12 px padding. Placeholders in Ink 3. A text area starts at 132 px. A select has its own 12 px chevron and no native arrow.
+- **Hover:** the border darkens to `#a9aca4`.
+- **Focus:** 2 px orange outline at 1 px offset and an ink border. Date inputs get the same ring through `:focus-within`.
+- **Invalid:** an Accent Ink border, with the message under the row in Accent Ink at 0.875rem and 600 weight.
+- **Labels:** above the field, 0.9375rem at 650; hints below in Ink 3 at 0.875rem. Checkboxes are 18 px and use ink as their accent colour.
 
-### Inputs / Fields
-- **Style:** white, 2 px black border, 6 px corners, 44 to 46 px high. Amounts are typed in Extra Condensed 700 at 1.25 rem with tabular figures; text, dates and selects in the body or label face at 1 rem. The label sits above in label type.
-- **Focus:** the 3 px black outline at 3 px offset; the caret is black.
-- **Invalid:** the border becomes dashed and the message appears below in weight 600 to 650, with a notch bullet in a list of errors. A failed send is underlined with a wavy line. No red.
-- **Disabled:** dotted border and soft ink.
-- **Checkbox:** 22 px square, 2 px black border, 6 px corners; checked is solid black with a white tick.
-- **Disclosure:** a small window whose summary is Condensed 700 with a chevron that turns over in 200 ms.
+### Chips
+- **Style:** 24 px tall, fully round, tint background, Ink 2 text at 0.8125rem and 650. Not interactive.
+- **Use:** a chip states a fact about what follows: "Primer" on the example card, "Nacrt" on an unpublished guide. It is not a label above a heading.
 
-### Navigation
-- **Head:** the "pp." monogram in a 44 px white window, then links in label type (Condensed 700, 0.06 em, capitals), each preceded by a 2 px by 16 px orange frame line. Hover turns the link orange. The current page carries the folded flag above it. Height 56, 60 and 64 px at the three widths. A band of orange perforations (the leader) runs above the head and above the footer.
-- **Footer:** on black; brand, support address, legal links and notes placed on the cells, in body and label type with soft ink for notes.
-- **Read pages:** a white reading window of 14 cells with a sticky orange side field of 8 cells that holds the contents, related pages and the action. The current entry is underlined 3 px.
+### Head
+- 72 px tall (64 px on phones), on paper, not sticky. The brand is a 36 px white square with a 1 px border and the monogram, followed by the name at 800. Three links at 1rem and 600 in Ink 2 that turn ink on hover; the current page is ink with a 2 px orange line under it. On the right, the sign-in link and a small primary button.
+- A skip link ("Preskoči na sadržaj") is the first element and appears on focus.
 
-### The strip (signature)
-Orange grained film across the full width, with four black perforations per frame along both edges. Each frame is a black window (2 px corners) that prints its month above in edge print, its total in white numerals, and its invoices as marks stacked below. The year is printed in the upper edge of each January. An orange three-sided span under the film marks the current calendar year.
-- **Bracket:** a white gate over twelve frames (the 365-day period): a white bar on top with its name, its dates, two step buttons and a grip, and two white posts with a black edge. It is dragged by its bar, stepped by keyboard and by its buttons, and reports its period as text.
-- **Readings:** one per limit: a 2 px white rule, the name with the limit in orange label type, the amount used, then the amount left as the large figure with its period below in soft ink. From 80 % a tape band with the percentage sits across the top rule; over 100 % the rule turns orange and its corner is punched.
-- **Drafts:** pieces of orange film with their own perforations and a white window for the amount, hung by pins from a white rod below the strip. Dragging one onto a frame, or pressing Enter on it, issues it.
-- **Editing:** an editable frame shows an inner ring under the pointer; the mark in focus is ringed white and the frame's total becomes that invoice's amount, underlined; the editor is a small white window attached under the frame.
-- **Compact form:** the same strip at one fixed, lower height with the two readings as one line of small type above it. Same marks, same bracket, same behaviour.
+### Foot
+- One `--sec` below the content, a 1 px Line rule on top, 48 px and 40 px padding, 0.9375rem in Ink 2. Four columns (brand, site links, legal links, notes) that become two below 900 px. Column heads are ink at 700. The notes (operator, payments, copyright) are Ink 3 at 0.875rem.
 
-### Marks
-Drawn once (`src/components/site/Marks.tsx`), stroke weight 2 units, always accompanied by their name in text or in an accessible name.
-- **Tape band** (solid orange strip): an issued invoice, payment awaited. Also the bullet of a feature list.
-- **Grease-pencil cross** (hand-drawn black X on the band): paid.
-- **Edge notch** (bite out of the band's left end): an invoice to a foreign company, which does not count toward the 8.000.000 limit.
-- **Pin** (white round head on a short stem): a draft, set aside; also an item that is planned and not yet there.
-- **Folded flag** (orange, corner turned down): you are here. Today on the strip, where the bracket was left, and the current page in the head.
-- **Punched corner** (top right corner cut off): not available. A future month, a limit that has been exceeded, a page that does not exist.
-- **Chevron, arrow, return:** direction only (step, go, put back). They carry no status.
+### Example card: tiles and month chart
+The signature component, used on the home page and above the calculator.
+
+- **Card:** white, 20 px corners, 1 px border, the card shadow, padding `clamp(18px, 2.4vw, 28px)`. On the home page its head holds the "Primer" chip, a title in Ink 2 and a hint in Ink 3; once the visitor changes anything the hint is replaced by a text button that restores the example.
+- **Tiles:** two limits side by side in one frame (1 px border, 14 px corners, a hairline between them; stacked when the card is under 620 px). Each tile has a 10 px key square and its name (ink for the calendar year, orange for the 365 days), the limit on the right in Ink 3, the amount left as the tile figure in ink with its unit beside it, an 8 px round meter on a tint track (ink or orange), and a line with the amount used, the percentage and the period. Near a limit or over it, a note on Accent Softer appears inside the tile; over the limit the figure turns Accent Ink and shows the overrun.
+- **Month chart:** 24 months as columns on a plot `clamp(170px, 20vw, 216px)` tall with two dashed grid lines and an amount scale in narrow labels. A column is at most 30 px wide with 4 px top corners and stacks three kinds of invoice with a 1.5 px gap: domestic clients in ink, foreign companies in grey (`#a3a8b1`), drafts as an orange hatch. From 1060 px of card width each column carries its total above it.
+- **The 365-day window:** a band over the columns, filled with a fade from Accent Soft to Accent Softer and outlined in 1.5 px orange on the top and both sides, with a small orange grip pill at the top. It can be dragged, moved one stop at a time with two 34 px step buttons above the chart, or moved with the keyboard. It only rests on fixed stops.
+- **Around the plot:** a dashed "danas" marker, month letters in narrow labels (future months in Line Strong), the two years under them with an ink rule under the current one, and a dark tooltip with a month's breakdown on pointer hover.
+- **Under the chart:** a legend with 10 px swatches and, on the home page, the draft switches: 38 px round pills with a round tick box, which turn Accent Softer with an orange border and an orange ticked box when on.
+
+### Limits diagram
+In the limits section each of the two limits is a large figure (ink for 6.000.000, orange for 8.000.000) above a row of 24 small cells. The calendar year fills the last twelve in ink and stands still; the 365 days fill twelve in orange and slide by five cells and back over 7 seconds.
+
+### Plan cards
+- White, 20 px corners, 1 px Line border, 28 px padding. The Pro card has an ink border and the card shadow; that is the only difference between the two.
+- Content in order: name (1.0625rem, 700), price (3rem, 800) with its period in Ink 2 and alternatives in Ink 3, one sentence, a hairline, a list of rows each led by a 16 px tick or dash (rows that are not included are Ink 3), and a full-width button at the bottom.
+- On the pricing page the cards are larger (padding up to 40 px, the name in the Title style, the button under the price) and share their rows through a subgrid so prices and buttons line up.
+
+### Panels
+- **Panel:** white, 1 px Line border, 20 px corners, padding `clamp(24px, 3.4vw, 44px)`. Holds a title, text, an optional "more" link and a figure at the bottom (the example KPO table, the conversion example), each captioned as an example.
+- **Tinted panel:** the same without a border, on tint. Used beside a white panel to tell the two apart.
+- **"In preparation" box:** a white panel with a list whose items are led by an 11 px dashed circle, meaning not available yet.
+
+### FAQ accordion
+- Native `details` elements between 1 px Line Strong rules. The question is 1.125rem at 700 with 20 px of padding above and below and a 14 px chevron on the right that turns when open. The question turns Accent Ink on hover. The answer is Ink 2, at most 66ch.
+
+### Closing panel
+- The one dark surface: an ink panel inside the page column with 28 px corners and padding `clamp(32px, 5.5vw, 72px)`. White heading, soft grey text (`#c9ccd2`, 11:1), the orange button and a "more" link. It is a panel, never a full-width band.
+
+### Reading pages
+- Guides and legal pages. The title is in the Headline style, at most 24ch, with a lead and a meta line (date, draft chip) above a hairline.
+- Below it, the text at 68ch on the left and a side column on the right: the contents or the related pages as a list behind a 1 px left rule, and a tint box with a small primary button. Under 1000 px the side column comes in reading order: contents first, the action after the text.
+- Text: 1.0625rem at 1.7. Second-level headings 1.375rem at 750, third 1.125rem, fourth 1rem. Lists with Ink 3 markers. Block quotes are tint boxes with 10 px corners. Tables sit in a white frame with a 1 px Line Strong border, a paper header row and hairlines between cells; they scroll sideways when too wide. Sources are a numbered list above a hairline.
+
+### Calculator form
+- Under the page heading, the example card without its head shows the visitor's own figures. Below it, two white cards: the form (wider) and the result, which stays in view while the form scrolls (sticky at 20 px) and moves under the form below 1080 px.
+- The form has two global fields, then one row per invoice separated by hairlines. A row has a title (1rem, 750) and four fields in a line (date, amount, currency, rate), then the client select, a checkbox and a text button to remove the row. On phones the fields go two to a line.
+- Buttons under the rows: three small quiet buttons on the left, the small primary submit on the right.
+- The result card lists blocks separated by hairlines (title 1rem at 750, text 0.9375rem in Ink 2) and ends with a tint box (14 px corners) holding the primary action.
 
 ### Motion
-- **Scrub and settle.** The bracket follows the pointer, keeps its velocity on release, and settles on the nearest frame edge with a slightly under-damped spring (one small overshoot, then exact rest). The readings update while it moves.
-- **Swing once and damp.** A hung item swings from its pin and comes to rest (about 1.15 s, amplitude falling from 8 degrees to nothing). A new mark drops onto its frame with a small tilt and settles (about 0.5 s).
-- **State changes are quick and plain.** Colour swaps in 120 to 140 ms ease-out; small transforms in 160 to 200 ms on `cubic-bezier(0.2, 0.8, 0.2, 1)`.
-- **Nothing fades in.** No entrance animation on load or on scroll, no opacity transitions, no parallax.
-- **Reduced motion.** The bracket moves stop by stop while dragged and does not glide after release; all animations and transitions are cut to nothing.
+- One easing for everything: `cubic-bezier(0.2, 0.8, 0.2, 1)`.
+- Feedback only. Colour and border changes take 0.15 s to 0.18 s; a press moves 1 px in 0.12 s; arrows move 3 px; the accordion chevron turns in 0.2 s.
+- Data eases to its new value: the window slides to its stop in 0.28 s (0.12 s while it is being dragged), columns change height in 0.35 s, meters in 0.45 s.
+- The one looping animation is the limits diagram (7 s, back and forth). It is declared only inside `prefers-reduced-motion: no-preference`.
+- Nothing fades or slides in on load or on scroll.
+- Reduced motion: every animation and transition is cut to 0.01 ms and smooth scrolling is turned off.
+
+### Accessibility as built
+- **Focus:** every focusable element shows a 2 px orange outline at 3 px offset. Inputs use a 1 px offset and an ink border. The window on the chart uses an ink outline, because it sits on orange. Orange against paper is 3.2:1 and against white 3.5:1.
+- **Contrast of the greys:** Ink 3 is 5.0:1 on paper, 5.4:1 on white and 4.7:1 on tint. Ink 2 is 7.6:1 on paper and 7.1:1 on tint. Ink is 16.6:1 on paper.
+- **Orange as text:** plain orange is used for text in one place, the 8.000.000 figure, which is at least 48 px and 800 weight (3.2:1, large text). Smaller orange text uses Accent Ink.
+- **Meaning never rests on colour alone:** each tile names its limit in text; each column has a hidden sentence with its month, count and total; drafts are hatched as well as orange; rows that are not included have a dash and grey text.
+- **The window is a slider:** `role="slider"` with its period as the value text. Arrow keys move one stop, Page Up and Page Down three, Home and End go to the ends; the two step buttons do the same by pointer. The new readings are announced through a polite live region once the window has settled.
+- **Targets:** buttons 50 px (small 40 px), inputs 46 px, the draft switch 38 px, the chart's step buttons 34 px, the remove button 44 px.
+- **Without JavaScript:** all content, the example card with its figures, and the plans are in the HTML. The accordion is native and works. The calculator form is a GET form that the server answers; the buttons that need scripting are hidden and a sentence explains what the submit button does. The contact form needs scripting and shows the e-mail address in its place. On the example card the window, the step buttons and the draft switches are drawn but do not respond.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** build every surface from the three inks: black ground with light grain, orange film and fields with dark grain, white windows.
-- **Do** place blocks on frame cells (12, or 24 from 1100 px), with text on black one cell in, and let a block's rank come from how many cells it spans.
-- **Do** fit display type to its container with the server-side width from `src/lib/fit.ts` and a `--fit-max` cap, and keep section headings below the largest numerals on the screen.
-- **Do** set every amount in Extra Condensed tabular lining figures with full stops between thousands.
-- **Do** show state with a mark from the vocabulary (tape band, cross, notch, pin, flag, punched corner) or a line style (dashed for invalid, dotted for disabled), and put its name in text beside it or in its accessible name.
-- **Do** keep the plate (solid black on orange) for the single most important action on a screen, and use the outline, the cue or the tool for everything else.
-- **Do** keep running text in a white window or on black, at 35 em or 44 to 66 ch.
-- **Do** give every interactive element the 3 px outline focus in the opposite of its ground, and targets of 44 px or more for links and inputs.
-- **Do** make movement physical: follow the pointer, settle on a frame edge, swing once and stop; and give each movement a stepped equivalent for keyboard and reduced motion.
-- **Do** label invented figures as examples wherever they are shown.
+- **Do** keep the page light: ink on paper, white cards with a 1 px Line border, tint for bands.
+- **Do** use ink for the primary action and keep orange for the 365-day window, focus, and the one button on the closing panel.
+- **Do** pair ink with the calendar year and orange with the 365 days wherever the two limits appear together.
+- **Do** set everything in Sofia Sans at regular width and in sentence case; make a heading heavier or larger, not wider or louder.
+- **Do** pick a corner by role: 10 px for a control, 20 px for a panel, 6 px for a sheet of paper, fully round for a chip; 14 px for a box nested in a panel.
+- **Do** group with hairlines and space, and use a card only where it holds something real.
+- **Do** space sections with `--sec` and keep the page inside the 1200 px column.
+- **Do** request tabular figures (`.num`) for every amount and date, and write amounts with full stops between thousands (1.456.160).
+- **Do** label invented figures as examples (the "Primer" chip, the captions under samples).
+- **Do** keep motion to feedback, and check each new transition with reduced motion on.
 
 ### Don't:
-- **Don't** add a hue. No red for errors, green for paid, grey for disabled, blue for links.
-- **Don't** use orange as a gradient, a glow, a tint or a transparent overlay, and don't put white text on orange or orange text on white.
-- **Don't** use drop shadows, blur, glass or layered tints to show depth; use a hard ring or an overlap.
-- **Don't** build card grids or tiles; use a window with ruled ledger rows, or a list on pins or tape.
-- **Don't** centre a section or repeat the same placement in neighbouring sections.
+- **Don't** build a black or dark page or a dark full-width band. The only dark surface is the closing panel.
+- **Don't** add texture: no grain, noise, paper effects or patterned backgrounds. The draft hatch is a data mark, not decoration.
+- **Don't** use orange as a large field: no orange section, card, banner or hero background.
+- **Don't** set type in capitals or in a condensed display face. Sofia Sans Condensed stays at 0.8125rem and below, in chart and table labels.
+- **Don't** put a small decorative label (an eyebrow or kicker) above a heading. A chip is only for a fact such as "Primer" or "Nacrt".
+- **Don't** add a dark mode by inverting tokens; the site is light only until one is designed.
+- **Don't** add a second accent hue, or use orange for a new meaning such as "new", "recommended" or "sale".
+- **Don't** add shadows to ordinary cards, and don't use blur, glass or glows.
 - **Don't** fade or slide content in on scroll or on load.
-- **Don't** put black text directly on the black ground; the outline action turns white there.
-- **Don't** set text smaller than 0.6875 rem (11 px), and keep that size for edge print and tags.
-- **Don't** use a mark for a second meaning: the cross means paid, not "close"; the flag means "you are here", not "new".
-- **Don't** carry the marketing site's example strip, its "PRIMER" tags or its headline-sized limit numerals into working screens.
+- **Don't** put orange text smaller than a large figure on a light background; use Accent Ink.

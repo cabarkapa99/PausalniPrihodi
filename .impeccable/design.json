@@ -4,390 +4,551 @@
   "title": "Design System: Paušalni Prihodi",
   "extensions": {
     "colorMeta": {
-      "orange": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f6f6f3",
+        "tonalRamp": [
+          "#15171a",
+          "#2b2f36",
+          "#4a4f57",
+          "#646a73",
+          "#a3a8b1",
+          "#cfcfc7",
+          "#e3e3dd",
+          "#f6f6f3"
+        ],
+        "note": "The strip is the build's own neutrals from dark to light, tokens and literals together; it is shown for the panel and is not a generated scale."
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#15171a",
+          "#2b2f36",
+          "#4a4f57",
+          "#646a73",
+          "#a3a8b1",
+          "#cfcfc7",
+          "#e3e3dd",
+          "#f6f6f3"
+        ],
+        "note": "The strip is the build's own neutrals from dark to light, tokens and literals together; it is shown for the panel and is not a generated scale."
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Tint",
+        "canonical": "#eeeee9",
+        "tonalRamp": [
+          "#15171a",
+          "#2b2f36",
+          "#4a4f57",
+          "#646a73",
+          "#a3a8b1",
+          "#cfcfc7",
+          "#e3e3dd",
+          "#f6f6f3"
+        ],
+        "note": "The strip is the build's own neutrals from dark to light, tokens and literals together; it is shown for the panel and is not a generated scale."
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#15171a",
+        "tonalRamp": [
+          "#15171a",
+          "#2b2f36",
+          "#4a4f57",
+          "#646a73",
+          "#a3a8b1",
+          "#cfcfc7",
+          "#e3e3dd",
+          "#f6f6f3"
+        ],
+        "note": "The strip is the build's own neutrals from dark to light, tokens and literals together; it is shown for the panel and is not a generated scale."
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#4a4f57",
+        "tonalRamp": [
+          "#15171a",
+          "#2b2f36",
+          "#4a4f57",
+          "#646a73",
+          "#a3a8b1",
+          "#cfcfc7",
+          "#e3e3dd",
+          "#f6f6f3"
+        ],
+        "note": "Secondary text. 7.6:1 on paper, 7.1:1 on tint."
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#646a73",
+        "tonalRamp": [
+          "#15171a",
+          "#2b2f36",
+          "#4a4f57",
+          "#646a73",
+          "#a3a8b1",
+          "#cfcfc7",
+          "#e3e3dd",
+          "#f6f6f3"
+        ],
+        "note": "Quietest text. 5.0:1 on paper, 5.4:1 on white, 4.7:1 on tint."
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#e3e3dd",
+        "tonalRamp": [
+          "#15171a",
+          "#2b2f36",
+          "#4a4f57",
+          "#646a73",
+          "#a3a8b1",
+          "#cfcfc7",
+          "#e3e3dd",
+          "#f6f6f3"
+        ],
+        "note": "Card borders and dividers inside cards."
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "#cfcfc7",
+        "tonalRamp": [
+          "#15171a",
+          "#2b2f36",
+          "#4a4f57",
+          "#646a73",
+          "#a3a8b1",
+          "#cfcfc7",
+          "#e3e3dd",
+          "#f6f6f3"
+        ],
+        "note": "Control borders and rules of lists on paper."
+      },
+      "accent": {
         "role": "primary",
-        "displayName": "Tape-Flag Orange",
-        "canonical": "#ff6113",
+        "displayName": "Window Orange",
+        "canonical": "#f2541b",
         "tonalRamp": [
-          "#2b0d00",
-          "#5c1e00",
-          "#8f3000",
-          "#c44400",
-          "#ff6113",
-          "#ff8a50",
-          "#ffb590",
-          "#ffe1d1"
+          "#3d1403",
+          "#7a2b0a",
+          "#b8400f",
+          "#f2541b",
+          "#ff6a33",
+          "#ffb391",
+          "#ffe8dc",
+          "#fff4ee"
         ],
-        "note": "The ramp is synthesized for the panel only. The system uses the one value; no tint or shade of orange exists in the build."
+        "note": "The strip is the build's own oranges from dark to light (the first two steps are synthesized for the panel only). The system uses accent, accent-ink, accent-soft and accent-softer."
       },
-      "black": {
-        "role": "neutral",
-        "displayName": "Bench Black",
-        "canonical": "#000",
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Accent Ink",
+        "canonical": "#b8400f",
         "tonalRamp": [
-          "#000000",
-          "#1f1f1f",
-          "#3d3d3d",
-          "#5c5c5c",
-          "#8a8a8a",
-          "#b8b8b8",
-          "#dedede",
-          "#ffffff"
+          "#3d1403",
+          "#7a2b0a",
+          "#b8400f",
+          "#f2541b",
+          "#ff6a33",
+          "#ffb391",
+          "#ffe8dc",
+          "#fff4ee"
         ],
-        "note": "Ramp synthesized for the panel only. The build has no greys."
+        "note": "Text-safe dark orange: 5.1:1 on paper, 5.6:1 on white. Errors, overruns, and hover on question and guide titles."
       },
-      "white": {
-        "role": "neutral",
-        "displayName": "Punched White",
-        "canonical": "#fff",
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Accent Soft",
+        "canonical": "#ffe8dc",
         "tonalRamp": [
-          "#000000",
-          "#1f1f1f",
-          "#3d3d3d",
-          "#5c5c5c",
-          "#8a8a8a",
-          "#b8b8b8",
-          "#dedede",
-          "#ffffff"
+          "#3d1403",
+          "#7a2b0a",
+          "#b8400f",
+          "#f2541b",
+          "#ff6a33",
+          "#ffb391",
+          "#ffe8dc",
+          "#fff4ee"
         ],
-        "note": "Ramp synthesized for the panel only."
+        "note": "Top of the window band's fade; text selection."
       },
-      "ink-soft-on-black": {
-        "role": "neutral",
-        "displayName": "Soft ink on black",
-        "canonical": "rgb(255 255 255 / 0.72)",
+      "accent-softer": {
+        "role": "primary",
+        "displayName": "Accent Softer",
+        "canonical": "#fff4ee",
         "tonalRamp": [
-          "#000000",
-          "#1f1f1f",
-          "#3d3d3d",
-          "#5c5c5c",
-          "#8a8a8a",
-          "#b8b8b8",
-          "#dedede",
-          "#ffffff"
-        ]
-      },
-      "ink-soft-on-white": {
-        "role": "neutral",
-        "displayName": "Soft ink on white",
-        "canonical": "rgb(0 0 0 / 0.68)",
-        "tonalRamp": [
-          "#000000",
-          "#1f1f1f",
-          "#3d3d3d",
-          "#5c5c5c",
-          "#8a8a8a",
-          "#b8b8b8",
-          "#dedede",
-          "#ffffff"
-        ]
-      },
-      "ink-soft-on-orange": {
-        "role": "neutral",
-        "displayName": "Soft ink on orange",
-        "canonical": "rgb(0 0 0 / 0.78)",
-        "tonalRamp": [
-          "#000000",
-          "#1f1f1f",
-          "#3d3d3d",
-          "#5c5c5c",
-          "#8a8a8a",
-          "#b8b8b8",
-          "#dedede",
-          "#ffffff"
+          "#3d1403",
+          "#7a2b0a",
+          "#b8400f",
+          "#f2541b",
+          "#ff6a33",
+          "#ffb391",
+          "#ffe8dc",
+          "#fff4ee"
         ],
-        "note": "Secondary text inside an orange field (.soft there): black at 78 %, about 5.5:1 on orange."
-      },
-      "rule-on-white": {
-        "role": "neutral",
-        "displayName": "Rule on white",
-        "canonical": "rgb(0 0 0 / 0.18)",
-        "tonalRamp": [
-          "#000000",
-          "#1f1f1f",
-          "#3d3d3d",
-          "#5c5c5c",
-          "#8a8a8a",
-          "#b8b8b8",
-          "#dedede",
-          "#ffffff"
-        ]
+        "note": "Bottom of the window band's fade; tile notes; pressed draft switch."
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Display, fitted",
-        "purpose": "Headings on film or in a window; size is the container width divided by the text's width in ems (src/lib/fit.ts), capped by --fit-max. Durable."
+        "displayName": "Display",
+        "purpose": "Page headings (.h1). In the hero the second line is Ink 3."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Page titles that are not fitted. Durable."
+        "purpose": "Section headings and reading-page titles (.h2)."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Headings inside running text. Durable."
+        "purpose": "Headings inside panels and cards (.h3), second-level headings in reading pages, plan names on the pricing page."
       },
-      "numeral": {
-        "displayName": "Numeral",
-        "purpose": "Every amount, in tabular lining figures. Durable."
+      "figure-limit": {
+        "displayName": "Figure, limit",
+        "purpose": "The two legal limits in the limits section; ink for the year, orange for the 365 days."
       },
-      "numeral-reading": {
-        "displayName": "Numeral, reading",
-        "purpose": "The two 'left of the limit' figures. This size belongs to the marketing site only."
+      "figure-tile": {
+        "displayName": "Figure, tile",
+        "purpose": "The amount left in a limit tile."
+      },
+      "figure-price": {
+        "displayName": "Figure, price",
+        "purpose": "A plan's price."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The paragraph under a heading, Ink 2, at most 62ch."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running copy in windows and on black."
+        "purpose": "Running copy."
       },
       "prose": {
         "displayName": "Prose",
-        "purpose": "Guides and legal text, about 70 characters a line."
+        "purpose": "Guides and legal text in a 68ch column."
       },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Names of readings, fields, rows and groups, and controls set as labels (navigation, cues, tools)."
+      "secondary": {
+        "displayName": "Secondary",
+        "purpose": "Secondary text, tables, the footer, plan rows."
       },
-      "label-small": {
-        "displayName": "Label, small",
-        "purpose": "Edge print on the film. The smallest size in the system."
-      },
-      "label-tag": {
-        "displayName": "Tag",
-        "purpose": "Text on a tag stuck onto something (PRIMER, DANAS, NACRT)."
-      },
-      "label-note": {
+      "note": {
         "displayName": "Note",
-        "purpose": "Sentence-case remarks in the label face: periods, meta lines, the note beside the plate."
+        "purpose": "Notes, hints and meta lines, mostly Ink 3."
       },
-      "action": {
-        "displayName": "Action",
-        "purpose": "Plate and outline actions."
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Captions, chips, the tooltip, the example table."
       },
-      "cue": {
-        "displayName": "Cue",
-        "purpose": "Quiet links set as labels."
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels; 0.9375rem in the small size."
+      },
+      "field-label": {
+        "displayName": "Field label",
+        "purpose": "Labels above form fields."
+      },
+      "label-narrow": {
+        "displayName": "Narrow label",
+        "purpose": "Sofia Sans Condensed, only for the chart's amount scale, column values, month labels (0.8125rem, 500) and the example KPO table's header."
       }
     },
     "shadows": [
       {
-        "name": "ring-selected-mark",
-        "value": "0 0 0 2px #fff",
-        "purpose": "The invoice whose amount is being shown."
+        "name": "shadow-card",
+        "value": "0 1px 2px rgb(21 23 26 / 0.04), 0 16px 40px -16px rgb(21 23 26 / 0.14)",
+        "purpose": "The example card and the Pro plan card."
       },
       {
-        "name": "ring-edge-on-film",
-        "value": "0 0 0 2px #000",
-        "purpose": "The inline editor over the film; the bracket's posts use 1.5px."
-      },
-      {
-        "name": "ring-frame-hover",
-        "value": "inset 0 0 0 1px rgb(255 255 255 / 0.55)",
-        "purpose": "An editable frame under the pointer."
+        "name": "shadow-sheet",
+        "value": "0 1px 2px rgb(21 23 26 / 0.06), 0 24px 48px -20px rgb(21 23 26 / 0.22)",
+        "purpose": "The invoice sample, a sheet of paper on the band."
       }
     ],
     "motion": [
       {
-        "name": "bracket-settle",
-        "value": "spring: stiffness 320, damping ratio 0.78; release target = position + velocity * 0.18 s, snapped to the nearest stop",
-        "purpose": "Scrub and settle: the bracket keeps its velocity and rests exactly on a frame edge (src/components/rail/Strip.tsx)."
-      },
-      {
-        "name": "swing",
-        "value": "1150ms cubic-bezier(0.25, 0.7, 0.3, 1); rotate 0, 8, -5.5, 3, -1.2, 0 deg",
-        "purpose": "A hung draft swings once from its pin and damps."
-      },
-      {
-        "name": "mark-settle",
-        "value": "520ms cubic-bezier(0.2, 0.8, 0.2, 1); translateY(-10px) rotate(-6deg) to rest",
-        "purpose": "A new mark drops onto its frame."
-      },
-      {
-        "name": "ease-bench",
+        "name": "ease",
         "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
-        "purpose": "Small transforms: arrows, chevrons, marks; 160 to 200ms."
+        "purpose": "The one easing, for every transition and for the limits diagram."
       },
       {
-        "name": "swap",
-        "value": "120ms to 140ms ease-out",
-        "purpose": "Background and text colour swaps on hover and press."
+        "name": "press",
+        "value": "0.12s; translateY(1px)",
+        "purpose": "Buttons, step buttons and draft switches when pressed."
+      },
+      {
+        "name": "state",
+        "value": "0.15s to 0.18s",
+        "purpose": "Colour and border changes on hover; the arrow of a button or link moving 3px."
+      },
+      {
+        "name": "chevron",
+        "value": "0.2s",
+        "purpose": "The accordion chevron turning."
+      },
+      {
+        "name": "window-slide",
+        "value": "0.28s; 0.12s while dragging",
+        "purpose": "The 365-day window moving to its stop (left and width)."
+      },
+      {
+        "name": "sheet-lift",
+        "value": "0.3s; translateY(-4px)",
+        "purpose": "The invoice sample on hover."
+      },
+      {
+        "name": "column",
+        "value": "0.35s",
+        "purpose": "A column of the chart changing height."
+      },
+      {
+        "name": "meter",
+        "value": "0.45s",
+        "purpose": "A tile's meter changing value (scaleX)."
+      },
+      {
+        "name": "limits-diagram",
+        "value": "7s, infinite, alternate",
+        "purpose": "The 365 days sliding by five cells in the limits section; declared only under prefers-reduced-motion: no-preference."
       },
       {
         "name": "reduced-motion",
-        "value": "all animation and transition durations 0.01ms; bracket steps stop by stop, no glide",
+        "value": "all animation and transition durations 0.01ms; scroll-behavior auto",
         "purpose": "prefers-reduced-motion: reduce."
       }
     ],
     "breakpoints": [
       {
-        "name": "narrow-phone",
-        "value": "max 379px"
+        "name": "media-420",
+        "value": "max 420px",
+        "note": "Example KPO table: headers may wrap."
       },
       {
-        "name": "tablet",
-        "value": "700px"
+        "name": "media-520",
+        "value": "max 520px",
+        "note": "Facts and contact fields go to one column."
       },
       {
-        "name": "desktop",
-        "value": "1100px"
+        "name": "media-620",
+        "value": "max 620px",
+        "note": "Plan cards, comparison table, guide rows and calculator fields stack."
+      },
+      {
+        "name": "media-760",
+        "value": "max 760px",
+        "note": "Phone head (64px, no name, no account button); limits, pricing plans, notes and the 404 go to one column."
+      },
+      {
+        "name": "media-860",
+        "value": "max 860px",
+        "note": "Panels, questions, comparison and contact go to one column."
+      },
+      {
+        "name": "media-900",
+        "value": "max 900px",
+        "note": "Hero, SEF section; the footer goes to two columns."
+      },
+      {
+        "name": "media-960",
+        "value": "max 960px",
+        "note": "Invoice section goes to one column."
+      },
+      {
+        "name": "media-1000",
+        "value": "max 1000px",
+        "note": "Reading pages: the side column joins the text in reading order."
+      },
+      {
+        "name": "media-1020",
+        "value": "max 1020px",
+        "note": "Plans section goes to one column."
+      },
+      {
+        "name": "media-1080",
+        "value": "max 1080px",
+        "note": "Calculator: the result moves under the form."
+      },
+      {
+        "name": "container-demo-620",
+        "value": "max 620px (container)",
+        "note": "Example card: tiles stack, every third month label shown."
+      },
+      {
+        "name": "container-demo-860",
+        "value": "max 860px (container)",
+        "note": "Example card: amount scale and hint hidden."
+      },
+      {
+        "name": "container-demo-1060",
+        "value": "min 1060px (container)",
+        "note": "Example card: totals shown above columns."
       }
     ]
   },
   "components": [
     {
-      "name": "Plate (primary action)",
+      "name": "Primary button",
       "kind": "button",
-      "refersTo": "action-plate",
-      "description": "Solid black plate on an orange field. Only for opening an account; one per screenful.",
-      "html": "<div class=\"ds-field\"><a class=\"ds-plate\" href=\"#\">Otvori besplatan nalog <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a></div>",
-      "css": ".ds-field{background:var(--orange, #ff6113);padding:20px 24px;border-radius:2px;display:inline-block;} .ds-plate{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:800;line-height:1;letter-spacing:0.01em;text-transform:uppercase;text-decoration:none;border-radius:12px;cursor:pointer;transition:background-color 140ms ease-out,color 140ms ease-out;min-height:58px;padding:12px 20px 12px 22px;border:0;background:var(--black, #000);color:var(--white, #fff);font-size:clamp(1.5rem,0.9vw + 1rem,2rem);white-space:nowrap;} .ds-plate svg{width:0.85em;height:0.85em;flex:none;transition:transform 180ms cubic-bezier(0.2,0.8,0.2,1);} .ds-plate:hover,.ds-plate:active{color:var(--orange, #ff6113);} .ds-plate:hover svg{transform:translateX(4px);} .ds-plate:focus-visible{outline:3px solid var(--black, #000);outline-offset:3px;}"
+      "refersTo": "button-primary",
+      "description": "Ink button for the main action on paper (open an account, submit). The small size is 40px tall.",
+      "html": "<div class='ds-paper-a'><a class='ds-btn-primary' href='#'>Otvori besplatan nalog <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a><a class='ds-btn-primary ds-btn-small' href='#'>Otvori nalog</a></div>",
+      "css": ".ds-paper-a{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:24px;background:var(--paper, #f6f6f3);} .ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:1px solid transparent;border-radius:var(--r-control, 10px);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-weight:700;font-size:1.0625rem;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.12s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-primary svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-primary:hover svg{transform:translateX(3px);} .ds-btn-primary:active{transform:translateY(1px);} .ds-btn-primary:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;} .ds-btn-primary{background:var(--ink, #15171a);color:#fff;} .ds-btn-primary:hover{background:#2b2f36;} .ds-btn-small{min-height:40px;padding:0 16px;font-size:0.9375rem;}"
     },
     {
-      "name": "Outline action",
+      "name": "Quiet button and more link",
       "kind": "button",
-      "refersTo": "action-outline",
-      "description": "Secondary action: black on orange or white; on the black ground it turns white.",
-      "html": "<div class=\"ds-field-b\"><a class=\"ds-outline\" href=\"#\">Pređi na Pro <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a></div>",
-      "css": ".ds-field-b{background:var(--orange, #ff6113);padding:20px 24px;border-radius:2px;display:inline-block;} .ds-outline{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:800;line-height:1;letter-spacing:0.01em;text-transform:uppercase;text-decoration:none;border-radius:12px;cursor:pointer;transition:background-color 140ms ease-out,color 140ms ease-out;min-height:48px;padding:8px 18px 8px 20px;border:2px solid var(--black, #000);color:var(--black, #000);font-size:clamp(1.25rem,0.6vw + 1rem,1.5rem);} .ds-outline svg{width:0.85em;height:0.85em;flex:none;transition:transform 180ms cubic-bezier(0.2,0.8,0.2,1);} .ds-outline:hover,.ds-outline:active{background:var(--black, #000);color:var(--white, #fff);} .ds-outline:hover svg{transform:translateX(4px);} .ds-outline:focus-visible{outline:3px solid var(--black, #000);outline-offset:3px;}"
+      "refersTo": "button-quiet",
+      "description": "Secondary action as a white bordered button, and the quiet text link with a hairline under it.",
+      "html": "<div class='ds-paper-b'><a class='ds-btn-quiet' href='#'>Pogledaj cene <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a><a class='ds-more' href='#'>Izračunaj svoj limit <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a></div>",
+      "css": ".ds-paper-b{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:24px;background:var(--paper, #f6f6f3);color:var(--ink, #15171a);} .ds-btn-quiet{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:1px solid transparent;border-radius:var(--r-control, 10px);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-weight:700;font-size:1.0625rem;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.12s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-quiet svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-quiet:hover svg{transform:translateX(3px);} .ds-btn-quiet:active{transform:translateY(1px);} .ds-btn-quiet:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;} .ds-btn-quiet{background:var(--surface, #fff);border-color:var(--line-strong, #cfcfc7);color:var(--ink, #15171a);} .ds-btn-quiet:hover{border-color:var(--ink, #15171a);} .ds-more{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-size:1.0625rem;font-weight:700;color:inherit;text-decoration:none;border-bottom:1px solid var(--line-strong, #cfcfc7);padding-bottom:2px;transition:border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-more svg{width:14px;height:14px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-more:hover{border-color:var(--ink, #15171a);} .ds-more:hover svg{transform:translateX(3px);} .ds-more:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;border-radius:4px;}"
     },
     {
-      "name": "Cue and tool",
-      "kind": "button",
-      "refersTo": "cue",
-      "description": "A quiet link set as a label, and the small bench control (reset, remove, return).",
-      "html": "<div class=\"ds-bench\"><a class=\"ds-cue\" href=\"#\">Izračunaj svoj limit <svg viewBox='0 0 12 12' fill='none' aria-hidden='true'><path d='M4 2l4 4-4 4' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a><button class=\"ds-tool\" type=\"button\">Vrati primer</button></div>",
-      "css": ".ds-bench{background:var(--black, #000);color:var(--white, #fff);padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:24px;} .ds-cue{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;font-family:var(--font-label, 'Sofia Sans Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:0.9375rem;letter-spacing:0.06em;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:0.3em;} .ds-cue svg{width:14px;height:14px;} .ds-tool{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;background:none;color:inherit;border:1.5px solid currentColor;border-radius:8px;font-family:var(--font-label, 'Sofia Sans Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:0.8125rem;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:background-color 120ms ease-out,color 120ms ease-out;} .ds-tool:hover{background:var(--white, #fff);border-color:var(--white, #fff);color:var(--black, #000);} .ds-cue:focus-visible,.ds-tool:focus-visible{outline:3px solid var(--orange, #ff6113);outline-offset:3px;}"
-    },
-    {
-      "name": "Window",
-      "kind": "card",
-      "refersTo": "window",
-      "description": "White punched window for running copy; ledger rows inside, no cards.",
-      "html": "<div class=\"ds-ground\"><div class=\"ds-window\"><p class=\"ds-window-lead\">Sve što vam treba za fakture i limite.</p><ul class=\"ds-window-list\"><li>KPO knjiga: izvoz u PDF i CSV</li><li>NBS IPS QR kod na fakturama u dinarima</li></ul></div></div>",
-      "css": ".ds-ground{background:var(--black, #000);padding:24px;} .ds-window{background:var(--white, #fff);color:var(--black, #000);border-radius:12px;padding:clamp(16px,1.6vw + 8px,32px);max-width:36em;font-family:var(--font-text, 'Sofia Sans'), Arial, sans-serif;font-size:1rem;line-height:1.6;} .ds-window-lead{margin:0;font-weight:600;} .ds-window-list{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:2px solid var(--black, #000);display:grid;gap:8px;} .ds-window-list li{position:relative;padding-left:30px;line-height:1.45;} .ds-window-list li::before{content:'';position:absolute;left:0;top:0.45em;width:22px;height:6px;border-radius:1.5px;background:var(--orange, #ff6113);}"
-    },
-    {
-      "name": "Splice (heading on film)",
+      "name": "Closing panel with the accent button",
       "kind": "custom",
-      "refersTo": "field-orange",
-      "description": "A section heading on a piece of the strip: orange field, black perforations, fitted display type.",
-      "html": "<div class=\"ds-ground-s\"><div class=\"ds-splice\"><h2>Dva limita</h2></div></div>",
-      "css": ".ds-ground-s{background:var(--black, #000);padding:24px;} .ds-splice{position:relative;display:inline-block;min-width:260px;padding:20px 22px 18px;border-radius:2px;background:var(--orange, #ff6113);color:var(--black, #000);} .ds-splice::before,.ds-splice::after{content:'';position:absolute;left:0;right:0;height:9px;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='9' viewBox='0 0 15 9'%3E%3Crect x='3.5' y='1.5' width='8' height='6' rx='1.6' fill='%23000'/%3E%3C/svg%3E\");background-size:15px 9px;background-repeat:repeat-x;} .ds-splice::before{top:2px;} .ds-splice::after{bottom:2px;} .ds-splice h2{margin:0;font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:800;font-size:3.5rem;line-height:0.95;letter-spacing:-0.005em;text-transform:uppercase;}"
+      "refersTo": "closing-panel",
+      "description": "The one dark surface, and the only place the orange button is used.",
+      "html": "<div class='ds-closing'><div><h2>Izdajte prvu fakturu</h2><p>Besplatan nalog otvarate bez platne kartice. Pro možete uključiti kasnije, iz aplikacije.</p></div><a class='ds-btn-accent' href='#'>Otvori besplatan nalog <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a></div>",
+      "css": ".ds-closing{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 48px;padding:clamp(32px, 5.5vw, 72px);border-radius:28px;background:var(--ink, #15171a);color:#fff;font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-closing h2{margin:0;font-size:clamp(1.9rem, 1.2rem + 2.2vw, 2.75rem);font-weight:800;letter-spacing:-0.022em;line-height:1.08;} .ds-closing p{margin:14px 0 0;max-width:44ch;color:#c9ccd2;font-size:1.0625rem;line-height:1.6;} .ds-btn-accent{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:1px solid transparent;border-radius:var(--r-control, 10px);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-weight:700;font-size:1.0625rem;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.12s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-accent svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-accent:hover svg{transform:translateX(3px);} .ds-btn-accent:active{transform:translateY(1px);} .ds-btn-accent:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;} .ds-btn-accent{background:var(--accent, #f2541b);color:var(--ink, #15171a);} .ds-btn-accent:hover{background:#ff6a33;}"
     },
     {
       "name": "Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "Amount field inside a window. Invalid is a dashed border, never red.",
-      "html": "<div class=\"ds-ground-i\"><div class=\"ds-form\"><label class=\"ds-label\" for=\"ds-a\">Iznos</label><input class=\"ds-input\" id=\"ds-a\" inputmode=\"decimal\" value=\"250.000\"><label class=\"ds-label\" for=\"ds-b\">Iznos (neispravan)</label><input class=\"ds-input\" id=\"ds-b\" aria-invalid=\"true\" value=\"25o.000\"></div></div>",
-      "css": ".ds-ground-i{background:var(--black, #000);padding:24px;} .ds-form{display:grid;gap:6px;max-width:15.5rem;padding:12px;border-radius:8px;background:var(--white, #fff);color:var(--black, #000);} .ds-label{font-family:var(--font-label, 'Sofia Sans Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;} .ds-input{width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--black, #000);border-radius:6px;background:var(--white, #fff);color:var(--black, #000);font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums;caret-color:var(--black, #000);} .ds-input[aria-invalid='true']{border-style:dashed;} .ds-input:focus-visible{outline:3px solid var(--black, #000);outline-offset:3px;}"
+      "description": "Text field with its label and hint; invalid is an Accent Ink border with a message.",
+      "html": "<div class='ds-form'><div><label class='ds-label' for='ds-a'>Iznos</label><input class='ds-input' id='ds-a' inputmode='decimal' placeholder='250.000'><p class='ds-hint'>U valuti fakture.</p></div><div><label class='ds-label' for='ds-b'>Kurs prema dinaru</label><input class='ds-input' id='ds-b' aria-invalid='true' value='117,2o'><p class='ds-error'>Upišite kurs kao broj.</p></div></div>",
+      "css": ".ds-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;max-width:520px;padding:24px;border:1px solid var(--line, #e3e3dd);border-radius:var(--r-panel, 20px);background:var(--surface, #fff);color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-label{display:block;margin-bottom:6px;font-size:0.9375rem;font-weight:650;line-height:1.3;} .ds-input{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1px solid var(--line-strong, #cfcfc7);border-radius:var(--r-control, 10px);background:var(--surface, #fff);color:var(--ink, #15171a);font:inherit;font-size:1.0625rem;transition:border-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-input::placeholder{color:var(--ink-3, #646a73);} .ds-input:hover{border-color:#a9aca4;} .ds-input:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:1px;border-color:var(--ink, #15171a);} .ds-input[aria-invalid='true']{border-color:var(--accent-ink, #b8400f);} .ds-hint{margin:6px 0 0;color:var(--ink-3, #646a73);font-size:0.875rem;line-height:1.45;} .ds-error{margin:6px 0 0;color:var(--accent-ink, #b8400f);font-size:0.875rem;font-weight:600;line-height:1.45;}"
+    },
+    {
+      "name": "Chip and draft switch",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "The chip states a fact (example, draft). The draft switch is the round toggle under the chart; orange when on.",
+      "html": "<div class='ds-chips'><span class='ds-chip'>Primer</span><button class='ds-toggle' type='button' aria-pressed='false' onclick=\"this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')\"><span class='ds-toggle-box'></span>250.000</button><button class='ds-toggle' type='button' aria-pressed='true' onclick=\"this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')\"><span class='ds-toggle-box'></span>210.960 <span class='ds-toggle-tag'>strana firma</span></button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:24px;background:var(--surface, #fff);color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--tint, #eeeee9);color:var(--ink-2, #4a4f57);font-size:0.8125rem;font-weight:650;line-height:1;} .ds-toggle{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px 0 10px;border:1px solid var(--line-strong, #cfcfc7);border-radius:999px;background:var(--surface, #fff);color:inherit;font:inherit;font-size:0.9375rem;font-weight:650;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.12s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-toggle:hover{border-color:var(--ink, #15171a);} .ds-toggle:active{transform:translateY(1px);} .ds-toggle:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;} .ds-toggle-box{position:relative;width:18px;height:18px;box-sizing:border-box;border:1.5px solid var(--line-strong, #cfcfc7);border-radius:50%;transition:background-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-toggle-box::after{content:'';position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-toggle[aria-pressed='true']{border-color:var(--accent, #f2541b);background:var(--accent-softer, #fff4ee);} .ds-toggle[aria-pressed='true'] .ds-toggle-box{border-color:var(--accent, #f2541b);background:var(--accent, #f2541b);} .ds-toggle[aria-pressed='true'] .ds-toggle-box::after{transform:rotate(45deg) scale(1);} .ds-toggle-tag{color:var(--ink-3, #646a73);font-size:0.8125rem;font-weight:500;}"
     },
     {
       "name": "Head navigation",
       "kind": "nav",
-      "refersTo": "label",
-      "description": "Monogram window and links set like frame labels, each behind an orange frame line.",
-      "html": "<nav class=\"ds-head\"><span class=\"ds-monogram\">pp.</span><a href=\"#\">Cene</a><a href=\"#\">Kalkulator</a><a href=\"#\">Vodiči</a><a href=\"#\">Prijava</a></nav>",
-      "css": ".ds-head{display:flex;align-items:center;gap:20px;height:64px;padding:0 24px;background:var(--black, #000);color:var(--white, #fff);} .ds-monogram{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:var(--white, #fff);color:var(--black, #000);font-family:var(--font-text, 'Sofia Sans'), Arial, sans-serif;font-weight:800;font-size:1.125rem;} .ds-head a{position:relative;display:flex;align-items:center;height:100%;padding-inline:16px;color:inherit;font-family:var(--font-label, 'Sofia Sans Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:0.9375rem;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;} .ds-head a::before{content:'';position:absolute;left:0;top:50%;width:2px;height:16px;margin-top:-8px;background:var(--orange, #ff6113);} .ds-head a:hover{color:var(--orange, #ff6113);} .ds-head a:focus-visible{outline:3px solid var(--orange, #ff6113);outline-offset:3px;}"
+      "refersTo": "button-small",
+      "description": "Brand mark and name, three links (the current page has a 2px orange line), sign-in and a small primary button.",
+      "html": "<nav class='ds-head'><a class='ds-brand' href='#'><span class='ds-brand-mark'>pp.</span>Paušalni Prihodi</a><span class='ds-head-links'><a class='ds-head-link' href='#'>Cene</a><a class='ds-head-link' href='#' aria-current='page'>Kalkulator</a><a class='ds-head-link' href='#'>Vodiči</a></span><a class='ds-head-link' href='#'>Prijava</a><a class='ds-head-cta' href='#'>Otvori nalog</a></nav>",
+      "css": ".ds-head{display:flex;align-items:center;gap:clamp(12px, 3vw, 36px);min-height:72px;padding:0 24px;background:var(--paper, #f6f6f3);color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.0625rem;letter-spacing:-0.01em;color:inherit;text-decoration:none;white-space:nowrap;} .ds-brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--surface, #fff);border:1px solid var(--line, #e3e3dd);font-size:0.8125rem;font-weight:800;} .ds-head-links{display:flex;align-items:center;gap:clamp(14px, 2.4vw, 30px);margin-right:auto;} .ds-head-link{position:relative;display:inline-block;padding:8px 0;color:var(--ink-2, #4a4f57);font-weight:600;font-size:1rem;text-decoration:none;transition:color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-head-link:hover,.ds-head-link[aria-current='page']{color:var(--ink, #15171a);} .ds-head-link[aria-current='page']::after{content:'';position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--accent, #f2541b);} .ds-head-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:var(--r-control, 10px);background:var(--ink, #15171a);color:#fff;font-weight:700;font-size:0.9375rem;line-height:1;text-decoration:none;white-space:nowrap;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-head-cta:hover{background:#2b2f36;} .ds-head-link:focus-visible,.ds-head-cta:focus-visible,.ds-brand:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;border-radius:4px;}"
     },
     {
-      "name": "Frame with marks",
-      "kind": "custom",
-      "refersTo": "mark-issued",
-      "description": "One month frame of the strip: edge print, total, a paid invoice (cross), an issued one (band) and one to a foreign company (notch).",
-      "html": "<div class=\"ds-film\"><div class=\"ds-frame\"><span class=\"ds-edge\">MAJ</span><div class=\"ds-frame-window\"><span class=\"ds-total\">750.960</span><span class=\"ds-mark\"><svg class='ds-cross' viewBox='0 0 14 14' fill='none' aria-hidden='true'><path d='M2.2 2.6c2.8 2.6 6.1 6.1 9.5 9.1M11.9 2.1C9.1 5 5.8 8.4 2.3 11.8' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></span><span class=\"ds-mark\"></span><span class=\"ds-mark ds-mark-foreign\"></span></div></div></div>",
-      "css": ".ds-film{display:inline-block;background:var(--orange, #ff6113);padding:0 6px;} .ds-frame{position:relative;width:60px;padding:22px 3px 18px;} .ds-edge{position:absolute;left:5px;top:11px;font-family:var(--font-label, 'Sofia Sans Condensed'), 'Arial Narrow', sans-serif;font-weight:750;font-size:0.6875rem;line-height:1;letter-spacing:0.08em;color:var(--black, #000);} .ds-frame-window{display:flex;flex-direction:column;gap:4px;height:76px;padding:6px 4px 4px;border-radius:2px;background:var(--black, #000);} .ds-total{font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:0.8125rem;line-height:1;color:var(--white, #fff);font-variant-numeric:tabular-nums;} .ds-mark{position:relative;display:block;height:16px;border-radius:1.5px;background:var(--orange, #ff6113);color:var(--black, #000);} .ds-mark-foreign{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,6px 50%);} .ds-cross{position:absolute;top:2px;left:50%;width:12px;height:12px;margin-left:-6px;}"
+      "name": "Limit tiles",
+      "kind": "card",
+      "refersTo": "example-card",
+      "description": "The two limits in one frame inside the example card: ink for the calendar year, orange for the 365 days.",
+      "html": "<div class='ds-demo'><div class='ds-tiles'><section class='ds-tile'><div class='ds-tile-head'><h3 class='ds-tile-name'><span class='ds-key'></span>Godina 2026</h3><span class='ds-tile-cap'>limit 6.000.000 RSD</span></div><p class='ds-tile-left'><span class='ds-tile-num'>1.456.160</span><span class='ds-tile-unit'>RSD preostalo</span></p><div class='ds-meter'><span style='--v:0.757'></span></div><p class='ds-tile-meta'><span>Iskorišćeno 4.543.840 · 75%</span><span>1. 1. – 31. 12. 2026.</span></p></section><section class='ds-tile ds-tile-rolling'><div class='ds-tile-head'><h3 class='ds-tile-name'><span class='ds-key'></span>Bilo kojih 365 dana</h3><span class='ds-tile-cap'>limit 8.000.000 RSD</span></div><p class='ds-tile-left'><span class='ds-tile-num'>4.300.000</span><span class='ds-tile-unit'>RSD preostalo</span></p><div class='ds-meter'><span style='--v:0.4625'></span></div><p class='ds-tile-meta'><span>Iskorišćeno 3.700.000 · 46%</span><span>24. 12. 2025. – 23. 12. 2026.</span></p></section></div></div>",
+      "css": ".ds-demo{padding:clamp(18px, 2.4vw, 28px);border:1px solid var(--line, #e3e3dd);border-radius:var(--r-panel, 20px);background:var(--surface, #fff);box-shadow:var(--shadow-card, 0 1px 2px rgb(21 23 26 / 0.04), 0 16px 40px -16px rgb(21 23 26 / 0.14));color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-tiles{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line, #e3e3dd);border-radius:14px;} .ds-tile{min-width:0;padding:clamp(14px, 1.6vw, 18px) clamp(14px, 2.2vw, 26px);} .ds-tile + .ds-tile{border-left:1px solid var(--line, #e3e3dd);} .ds-tile-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;} .ds-tile-name{display:flex;align-items:center;gap:8px;margin:0;font-size:1rem;font-weight:700;line-height:1.3;} .ds-key{flex:none;width:10px;height:10px;border-radius:3px;background:var(--ink, #15171a);} .ds-tile-rolling .ds-key{background:var(--accent, #f2541b);} .ds-tile-cap{color:var(--ink-3, #646a73);font-size:0.875rem;white-space:nowrap;} .ds-tile-left{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:6px 0 0;} .ds-tile-num{font-size:clamp(1.9rem, 1.1rem + 2vw, 2.5rem);font-weight:800;letter-spacing:-0.025em;line-height:1.1;font-variant-numeric:tabular-nums;} .ds-tile-unit{color:var(--ink-2, #4a4f57);font-size:0.9375rem;font-weight:600;} .ds-meter{height:8px;margin-top:12px;border-radius:999px;background:var(--tint, #eeeee9);overflow:hidden;} .ds-meter span{display:block;height:100%;border-radius:inherit;background:var(--ink, #15171a);transform-origin:left center;transform:scaleX(var(--v, 0));transition:transform 0.45s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-tile-rolling .ds-meter span{background:var(--accent, #f2541b);} .ds-tile-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin:10px 0 0;color:var(--ink-2, #4a4f57);font-size:0.875rem;line-height:1.4;font-variant-numeric:tabular-nums;} .ds-tile-meta span:last-child{color:var(--ink-3, #646a73);}"
     },
     {
-      "name": "Reading",
+      "name": "Month chart with the 365-day window",
       "kind": "custom",
-      "refersTo": "numeral-reading",
-      "description": "One limit read off the strip: name, limit, used, and the amount left as the large figure. Shown at the marketing site's size.",
-      "html": "<div class=\"ds-ground-r\"><div class=\"ds-reading\"><div class=\"ds-reading-head\"><span class=\"ds-reading-name\">GODINA 2026</span><span class=\"ds-reading-limit\">LIMIT 6.000.000</span></div><div class=\"ds-reading-used\"><span>ISKORIŠĆENO</span><b>4.543.840</b></div><span class=\"ds-reading-left\">PREOSTALO RSD</span><span class=\"ds-reading-big\">1.456.160</span></div></div>",
-      "css": ".ds-ground-r{background:var(--black, #000);color:var(--white, #fff);padding:24px;} .ds-reading{container-type:inline-size;max-width:420px;padding-top:8px;border-top:2px solid var(--white, #fff);} .ds-reading-head,.ds-reading-used{display:flex;align-items:baseline;justify-content:space-between;gap:10px;} .ds-reading-name{font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:800;font-size:1.375rem;letter-spacing:0.02em;line-height:1;} .ds-reading-limit,.ds-reading-left{color:var(--orange, #ff6113);font-family:var(--font-label, 'Sofia Sans Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:0.06em;} .ds-reading-used{margin-top:6px;padding-bottom:4px;border-bottom:1px solid rgb(255 255 255 / 0.28);font-family:var(--font-label, 'Sofia Sans Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:0.8125rem;letter-spacing:0.06em;} .ds-reading-used b{font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:1.625rem;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums lining-nums;} .ds-reading-left{display:block;margin-top:6px;font-size:0.8125rem;} .ds-reading-big{display:block;font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:800;font-variant-numeric:tabular-nums lining-nums;font-size:min(calc(100cqi / 3.78),9rem);line-height:0.86;letter-spacing:-0.01em;white-space:nowrap;}"
+      "refersTo": "tooltip",
+      "description": "A still, eight-month cut of the 24-month chart: stacked columns (domestic in ink, foreign companies in grey, a draft hatched orange) under the orange window band with its grip.",
+      "html": "<div class='ds-chart'><div class='ds-chart-area'><div class='ds-band'><span class='ds-grip'><i></i><i></i><i></i></span></div><div class='ds-cols'><div class='ds-col'><span class='ds-bar' style='height:62%'><i class='ds-seg ds-seg-domestic'></i></span></div><div class='ds-col'><span class='ds-bar' style='height:88%'><i class='ds-seg ds-seg-foreign' style='flex-grow:1'></i><i class='ds-seg ds-seg-domestic' style='flex-grow:3'></i></span></div><div class='ds-col'><span class='ds-bar' style='height:70%'><i class='ds-seg ds-seg-domestic'></i></span></div><div class='ds-col'><span class='ds-bar' style='height:48%'><i class='ds-seg ds-seg-domestic'></i></span></div><div class='ds-col'><span class='ds-bar' style='height:76%'><i class='ds-seg ds-seg-foreign' style='flex-grow:1'></i><i class='ds-seg ds-seg-domestic' style='flex-grow:2'></i></span></div><div class='ds-col'><span class='ds-bar' style='height:20%'><i class='ds-seg ds-seg-foreign'></i></span></div><div class='ds-col'><span class='ds-bar' style='height:12%'><i class='ds-seg ds-seg-domestic'></i></span></div><div class='ds-col'><span class='ds-bar' style='height:56%'><i class='ds-seg ds-seg-draft' style='flex-grow:2'></i><i class='ds-seg ds-seg-domestic' style='flex-grow:1'></i></span></div></div></div><div class='ds-months'><span>maj</span><span>jun</span><span>jul</span><span>avg</span><span>sep</span><span>okt</span><span>nov</span><span>dec</span></div></div>",
+      "css": ".ds-chart{max-width:520px;padding:20px 24px;border:1px solid var(--line, #e3e3dd);border-radius:var(--r-panel, 20px);background:var(--surface, #fff);color:var(--ink, #15171a);} .ds-chart-area{position:relative;height:214px;border-bottom:1px solid var(--line-strong, #cfcfc7);} .ds-band{position:absolute;top:0;bottom:0;left:37.5%;width:62.5%;border-radius:10px 10px 0 0;background:linear-gradient(to bottom, var(--accent-soft, #ffe8dc), var(--accent-softer, #fff4ee));box-shadow:inset 1.5px 0 0 var(--accent, #f2541b), inset -1.5px 0 0 var(--accent, #f2541b), inset 0 1.5px 0 var(--accent, #f2541b);} .ds-grip{position:absolute;top:8px;left:50%;display:flex;gap:3px;padding:5px 9px;border-radius:999px;background:var(--accent, #f2541b);transform:translateX(-50%);transition:transform 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-band:hover .ds-grip{transform:translateX(-50%) scale(1.12);} .ds-grip i{width:2px;height:10px;border-radius:1px;background:#fff;} .ds-cols{position:absolute;inset:34px 0 0 0;display:grid;grid-template-columns:repeat(8, minmax(0, 1fr));pointer-events:none;} .ds-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;} .ds-bar{display:flex;flex:none;flex-direction:column;width:min(62%, 30px);border-radius:4px 4px 0 0;overflow:hidden;} .ds-seg{display:block;flex:1 1 0;min-height:2px;} .ds-seg + .ds-seg{margin-top:1.5px;} .ds-seg-domestic{background:var(--ink, #15171a);} .ds-seg-foreign{background:#a3a8b1;} .ds-seg-draft{background:repeating-linear-gradient(135deg, var(--accent, #f2541b) 0 3px, #ffb391 3px 6px);} .ds-months{display:grid;grid-template-columns:repeat(8, minmax(0, 1fr));margin-top:8px;color:var(--ink-2, #4a4f57);font-family:var(--font-narrow, 'Sofia Sans Condensed', 'Arial Narrow', Arial, sans-serif);font-size:0.8125rem;font-weight:500;line-height:1;text-align:center;}"
+    },
+    {
+      "name": "Plan card",
+      "kind": "card",
+      "refersTo": "plan-card",
+      "description": "A plan: name, price, one sentence, rows with a tick or a dash, the action at the bottom. Rows that are not included get a dash and Ink 3 text. The Pro card differs only by an ink border and the card shadow.",
+      "html": "<article class='ds-plan ds-plan-pro'><h3 class='ds-plan-name'>Pro</h3><p class='ds-plan-price'><span class='ds-plan-amount'>3 €</span><span class='ds-plan-per'>mesečno</span></p><p class='ds-plan-text'>Za one koji fakturišu iste klijente svakog meseca ili im treba SEF XML.</p><ul class='ds-plan-rows'><li><svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3 8.5l3.2 3.2L13 5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg><span>Fakture i klijenti<em>Bez ograničenja</em></span></li><li><svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3 8.5l3.2 3.2L13 5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg><span>Ponavljajuće fakture<em>Da, mesečno</em></span></li><li><svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3 8.5l3.2 3.2L13 5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg><span>SEF XML izvoz</span></li></ul><a class='ds-plan-btn' href='#'>Pogledaj cene <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a></article>",
+      "css": ".ds-plan{display:flex;flex-direction:column;align-items:flex-start;max-width:340px;padding:28px;border:1px solid var(--line, #e3e3dd);border-radius:var(--r-panel, 20px);background:var(--surface, #fff);color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-plan-pro{border-color:var(--ink, #15171a);box-shadow:var(--shadow-card, 0 1px 2px rgb(21 23 26 / 0.04), 0 16px 40px -16px rgb(21 23 26 / 0.14));} .ds-plan-name{margin:0;font-size:1.0625rem;font-weight:700;} .ds-plan-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:10px 0 0;} .ds-plan-amount{font-size:3rem;font-weight:800;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums;} .ds-plan-per{color:var(--ink-2, #4a4f57);font-weight:600;} .ds-plan-text{margin:8px 0 0;color:var(--ink-2, #4a4f57);font-size:0.9375rem;line-height:1.45;} .ds-plan-rows{list-style:none;width:100%;margin:18px 0 24px;padding:18px 0 0;border-top:1px solid var(--line, #e3e3dd);font-size:0.9375rem;line-height:1.4;} .ds-plan-rows li{display:flex;gap:10px;padding:5px 0;} .ds-plan-rows svg{flex:none;width:16px;height:16px;margin-top:3px;} .ds-plan-rows em{display:block;color:var(--ink-3, #646a73);font-style:normal;} .ds-plan-rows .ds-off{color:var(--ink-3, #646a73);} .ds-plan-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;min-height:50px;padding:0 22px;border:1px solid var(--line-strong, #cfcfc7);border-radius:var(--r-control, 10px);background:var(--surface, #fff);color:var(--ink, #15171a);font-weight:700;font-size:1.0625rem;line-height:1;text-decoration:none;transition:border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.12s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-plan-btn svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-plan-btn:hover{border-color:var(--ink, #15171a);} .ds-plan-btn:hover svg{transform:translateX(3px);} .ds-plan-btn:active{transform:translateY(1px);} .ds-plan-btn:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;}"
+    },
+    {
+      "name": "Question (FAQ accordion)",
+      "kind": "custom",
+      "refersTo": "body",
+      "description": "Native details between Line Strong rules; the chevron turns when open, the question turns Accent Ink on hover.",
+      "html": "<div class='ds-faq'><details class='ds-faq-item' open><summary><span>Kako aplikacija računa limite?</span><svg viewBox='0 0 12 12' fill='none' aria-hidden='true'><path d='M4 2l4 4-4 4' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></summary><div class='ds-faq-answer'>Sabira fakture po datumu izdavanja, za kalendarsku godinu i za 365 dana.</div></details><details class='ds-faq-item'><summary><span>Koliko košta aplikacija?</span><svg viewBox='0 0 12 12' fill='none' aria-hidden='true'><path d='M4 2l4 4-4 4' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></summary><div class='ds-faq-answer'>Besplatan plan je 0 €. Pro je 3 € mesečno ili 29 € godišnje.</div></details></div>",
+      "css": ".ds-faq{max-width:640px;padding:0 24px;background:var(--paper, #f6f6f3);color:var(--ink, #15171a);border-top:1px solid var(--line-strong, #cfcfc7);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-faq-item{border-bottom:1px solid var(--line-strong, #cfcfc7);} .ds-faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;font-size:1.125rem;font-weight:700;line-height:1.3;list-style:none;cursor:pointer;} .ds-faq-item summary::-webkit-details-marker{display:none;} .ds-faq-item summary:hover{color:var(--accent-ink, #b8400f);} .ds-faq-item summary:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;border-radius:4px;} .ds-faq-item svg{flex:none;width:14px;height:14px;transform:rotate(90deg);transition:transform 0.2s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-faq-item[open] svg{transform:rotate(-90deg);} .ds-faq-answer{max-width:66ch;padding-bottom:24px;color:var(--ink-2, #4a4f57);font-size:1.0625rem;line-height:1.6;}"
     }
   ],
   "narrative": {
-    "northStar": "Traka: the year as one strip of film",
-    "overview": "A paušalac's year is drawn as one strip of film on a cutting bench. Months are frames, invoices are pieces of tape stuck on frames, and the two legal limits are numbers read off the strip. The whole system is built from what lies on such a bench: black ground, orange film with coarse grain, white windows punched through to hold copy, pins, tape, flags and grease-pencil marks. There is one ink and one type family, so rank comes from width (how many frame cells a thing spans) and from the fitted size of its type, never from a second colour or a decorative effect.\n\nThe system is dense and flat. Nothing floats, glows, blurs or fades in. What moves is physical: the bracket slides along the film and settles on a frame edge, a hung draft swings once and comes to rest, a new mark drops onto its frame. Status is drawn, not tinted: a cross, a notch, a punched corner, a flag, a pin. The mood is calm and exact, in keeping with a product that reduces worry about tax limits and never sells with fear.\n\nThis record was written from the build at commit 3babb63 (marketing site: landing, pricing, calculator, guides, legal pages, 404); the build was brought in line with it at 58116df (one orange constant, corner, hairline, headline and label tokens). The web application's working screens will take over this identity later, so the record separates what is the system from what belongs to the marketing site.",
+    "northStar": "The Calm Ledger",
+    "overview": "The marketing site of Paušalni Prihodi is one light theme: dark ink on off-white paper, white cards, a slightly darker tint for bands, and a single orange accent. It is meant to read as a clear product page that a freelancer would trust with their taxes. One thing is shown and not described: a year of invoices, month by month, and what it adds up to against the two legal limits. Everything around that example is quiet: sentence-case headings, hairlines, generous space, and cards only where they hold something real.\n\nThe site is light only. There is no dark mode: the stylesheets contain no `prefers-color-scheme` rule and no second set of tokens.\n\nThis record was written from the shipped code on branch `redesign/calm` at commit `557ac83` (`src/styles/*.css`, `src/app/fonts.ts`, `src/components/`). It covers the landing page, pricing, the calculator, guides, legal pages and the 404.",
     "keyCharacteristics": [
-      "One ink: orange, with true black and white. No greys, no second accent.",
-      "White appears only as windows that hold running copy, inputs and small tags.",
-      "One family in three widths; display type is fitted to the width of its container.",
-      "The grid is frame cells: 12 on phones and tablets, 24 from 1100 px.",
-      "No cards, no shadows for depth, no gradients, no blur.",
-      "Status is carried by drawn marks with a text name beside them.",
-      "Motion has mass: it settles and damps; it never fades."
+      "One light theme: ink on paper, white surfaces, one tint.",
+      "Orange is an accent that belongs to the 365-day window. It never fills a section.",
+      "One family, Sofia Sans, at regular width and in sentence case. The condensed width is for tiny chart and table labels only.",
+      "Three corner radii by role: 10 px controls, 20 px panels, 6 px paper sheets; chips are fully round.",
+      "Flat: 1 px hairlines group things; only two shadows exist, on the example card and the invoice sheet.",
+      "Motion is feedback only and is switched off by reduced motion."
     ],
     "rules": [
       {
-        "name": "The One Ink Rule",
-        "body": "Orange is the only hue. Anything that seems to need a second colour (a warning, a success, a category) gets a mark, a weight or a border style instead.",
+        "name": "The One Orange Rule",
+        "body": "Orange means the 365-day window. In data, ink is the calendar year and orange is the 365 days; nothing else is orange. A new status, category or highlight does not get orange, and no other hue is added for it.",
         "section": "colors"
       },
       {
-        "name": "The State Is a Mark Rule",
-        "body": "State is never shown by hue alone. Paid, issued, foreign client, draft, today, not yet available, near the limit, over the limit, invalid, disabled: each has a drawn mark or a line style, and each has its name in text or in an accessible name. Where a colour does change with state (the top rule of a reading turns orange when the limit is exceeded), a mark changes with it and carries the meaning.",
+        "name": "The Small Orange Rule",
+        "body": "Orange is a band outline, a meter, a key square, one figure, one button on the dark panel. It is never the background of a section, a card or a page.",
         "section": "colors"
       },
       {
-        "name": "The Pairing Rule",
-        "body": "Only these pairings carry text: white on black (21:1), orange on black (7.0:1), black on orange (7.0:1), black on white (21:1), and the three soft inks on their own ground. White on orange and orange on white are both 3.0:1 and never carry text; orange on white is allowed for a mark such as a tape bullet. Text on orange is black: solid, or the soft ink on orange (black at 78 %, 5.5:1).",
+        "name": "The Ink Does The Work Rule",
+        "body": "The primary action on paper is an ink button. The orange button exists only on the ink closing panel, where an ink button would disappear.",
         "section": "colors"
       },
       {
-        "name": "The Flat Field Rule",
-        "body": "Orange is a flat, grained surface with hard edges. It is never a gradient, a glow, a tint or a transparent overlay. On the landing page's first viewport it measures about an eighth of the screen (12 % to 14 % across the four first-viewport captures); further down, whole sections may be orange.",
-        "section": "colors"
-      },
-      {
-        "name": "The Focus Rule",
-        "body": "Focus is a 3 px solid outline at 3 px offset: orange on black, black on white and on orange, white on a mark that sits on the film. The ring follows the element's own corners; focus never changes an element's shape.",
-        "section": "colors"
-      },
-      {
-        "name": "The Fitted Type Rule",
-        "body": "A display line is as large as its container allows, up to a cap. The text's width in ems is computed on the server from the font's advance widths (`src/lib/fit.ts`, with 3 % slack) and the browser divides the container's inline size by it. Nothing is measured in the browser and nothing shifts on load. Rank therefore follows span: a heading in a twelve-cell window is larger than one in a six-cell window.",
+        "name": "The Sentence Case Rule",
+        "body": "Nothing is set in capitals. The stylesheets contain no `text-transform` and no positive letter spacing; headings and figures are tightened (-0.012em to -0.035em), everything else is untracked.",
         "section": "typography"
       },
       {
-        "name": "The Tabular Figures Rule",
-        "body": "Every number is set in tabular lining figures, with a full stop as the thousands separator (1.456.160), so figures hold their columns while the readings change.",
+        "name": "The Narrow Is For Labels Rule",
+        "body": "Sofia Sans Condensed is allowed in four places, all at 0.8125rem or smaller: the chart's amount scale, column values, month labels, and the header of the example KPO table. It is never used for a heading, a button, a figure or a sentence.",
         "section": "typography"
       },
       {
-        "name": "The One Large Thing Rule",
-        "body": "Section headings are capped well below the largest numerals on the same screen. One thing per screen is very large; everything else is a label next to it.",
+        "name": "The Second Line In Grey Rule",
+        "body": "Emphasis inside a heading is a change of grey (Ink to Ink 3), not a colour, an italic or a size change.",
         "section": "typography"
       },
       {
-        "name": "The No Shadow Rule",
-        "body": "If something needs to stand out from what is under it, give it a hard ring in the opposite of its ground, or move it. Never an offset, blurred or coloured shadow.",
+        "name": "The Flat Paper Rule",
+        "body": "A new surface gets a 1 px Line border and no shadow. The two shadows are reserved for the example card (and the Pro plan) and the paper sheet.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Cards Hold Something Rule",
+        "body": "A card is used where it holds a real object: the example, a plan, a form, a table or a sample. Copy and lists sit directly on paper between hairlines.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do build every surface from the three inks: black ground with light grain, orange film and fields with dark grain, white windows.",
-      "Do place blocks on frame cells (12, or 24 from 1100 px), with text on black one cell in, and let a block's rank come from how many cells it spans.",
-      "Do fit display type to its container with the server-side width from `src/lib/fit.ts` and a `--fit-max` cap, and keep section headings below the largest numerals on the screen.",
-      "Do set every amount in Extra Condensed tabular lining figures with full stops between thousands.",
-      "Do show state with a mark from the vocabulary (tape band, cross, notch, pin, flag, punched corner) or a line style (dashed for invalid, dotted for disabled), and put its name in text beside it or in its accessible name.",
-      "Do keep the plate (solid black on orange) for the single most important action on a screen, and use the outline, the cue or the tool for everything else.",
-      "Do keep running text in a white window or on black, at 35 em or 44 to 66 ch.",
-      "Do give every interactive element the 3 px outline focus in the opposite of its ground, and targets of 44 px or more for links and inputs.",
-      "Do make movement physical: follow the pointer, settle on a frame edge, swing once and stop; and give each movement a stepped equivalent for keyboard and reduced motion.",
-      "Do label invented figures as examples wherever they are shown."
+      "Do keep the page light: ink on paper, white cards with a 1 px Line border, tint for bands.",
+      "Do use ink for the primary action and keep orange for the 365-day window, focus, and the one button on the closing panel.",
+      "Do pair ink with the calendar year and orange with the 365 days wherever the two limits appear together.",
+      "Do set everything in Sofia Sans at regular width and in sentence case; make a heading heavier or larger, not wider or louder.",
+      "Do pick a corner by role: 10 px for a control, 20 px for a panel, 6 px for a sheet of paper, fully round for a chip; 14 px for a box nested in a panel.",
+      "Do group with hairlines and space, and use a card only where it holds something real.",
+      "Do space sections with `--sec` and keep the page inside the 1200 px column.",
+      "Do request tabular figures (`.num`) for every amount and date, and write amounts with full stops between thousands (1.456.160).",
+      "Do label invented figures as examples (the \"Primer\" chip, the captions under samples).",
+      "Do keep motion to feedback, and check each new transition with reduced motion on."
     ],
     "donts": [
-      "Don't add a hue. No red for errors, green for paid, grey for disabled, blue for links.",
-      "Don't use orange as a gradient, a glow, a tint or a transparent overlay, and don't put white text on orange or orange text on white.",
-      "Don't use drop shadows, blur, glass or layered tints to show depth; use a hard ring or an overlap.",
-      "Don't build card grids or tiles; use a window with ruled ledger rows, or a list on pins or tape.",
-      "Don't centre a section or repeat the same placement in neighbouring sections.",
+      "Don't build a black or dark page or a dark full-width band. The only dark surface is the closing panel.",
+      "Don't add texture: no grain, noise, paper effects or patterned backgrounds. The draft hatch is a data mark, not decoration.",
+      "Don't use orange as a large field: no orange section, card, banner or hero background.",
+      "Don't set type in capitals or in a condensed display face. Sofia Sans Condensed stays at 0.8125rem and below, in chart and table labels.",
+      "Don't put a small decorative label (an eyebrow or kicker) above a heading. A chip is only for a fact such as \"Primer\" or \"Nacrt\".",
+      "Don't add a dark mode by inverting tokens; the site is light only until one is designed.",
+      "Don't add a second accent hue, or use orange for a new meaning such as \"new\", \"recommended\" or \"sale\".",
+      "Don't add shadows to ordinary cards, and don't use blur, glass or glows.",
       "Don't fade or slide content in on scroll or on load.",
-      "Don't put black text directly on the black ground; the outline action turns white there.",
-      "Don't set text smaller than 0.6875 rem (11 px), and keep that size for edge print and tags.",
-      "Don't use a mark for a second meaning: the cross means paid, not \"close\"; the flag means \"you are here\", not \"new\".",
-      "Don't carry the marketing site's example strip, its \"PRIMER\" tags or its headline-sized limit numerals into working screens."
+      "Don't put orange text smaller than a large figure on a light background; use Accent Ink."
     ]
   }
 }
