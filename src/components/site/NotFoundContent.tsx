@@ -1,36 +1,43 @@
 import Link from "next/link";
 
+import { CompactStrip } from "@/components/rail/CompactStrip";
+import { Head } from "@/components/site/Head";
+import { ArrowMark, ChevronMark } from "@/components/site/Marks";
 import { appLinks } from "@/lib/content";
+import { belgradeDate } from "@/lib/limits";
 import { APP_URL } from "@/lib/site";
 
-/** The 404 page's content: used for unknown URLs and for pages that call notFound(). */
+/**
+ * The 404 page's content: used for unknown URLs and for pages that call notFound(). A frame with
+ * its corner punched: not available. It reads no CMS content, so it renders without a database.
+ */
 export function NotFoundContent() {
   const links = appLinks({ appUrl: APP_URL });
   return (
-    <main className="container py-24">
-      <div className="mx-auto max-w-xl rounded-2xl border bg-card p-10 text-center">
-        <p className="text-sm font-medium text-primary">404</p>
-        <h1 className="mt-2 text-3xl font-bold text-foreground">
-          Stranica nije pronađena
-        </h1>
-        <p className="mt-4 text-muted-foreground">
-          Link koji ste otvorili nije validan ili je sadržaj premešten.
-        </p>
-        <div className="mt-8 flex justify-center gap-3">
-          <Link
-            href="/"
-            className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Nazad na početnu
-          </Link>
-          <a
-            href={links.signUp}
-            className="rounded-md border border-border bg-background px-4 py-2 font-medium text-foreground/85 transition-colors hover:bg-secondary"
-          >
-            Otvori aplikaciju
-          </a>
-        </div>
+    <>
+      <Head place="other" />
+      <div className="page-strip">
+        <CompactStrip referenceDate={belgradeDate(new Date())} />
       </div>
-    </main>
+      <main id="sadrzaj" className="lost bench">
+        <div className="lost__code-wrap" aria-hidden="true">
+          <p className="lost__code">404</p>
+        </div>
+        <div className="window lost__frame">
+          <h1>Stranica nije pronađena</h1>
+          <p className="text">Link koji ste otvorili nije validan ili je sadržaj premešten.</p>
+          <div className="lost__actions">
+            <Link className="action action--small action--ink" href="/">
+              Nazad na početnu
+              <ArrowMark />
+            </Link>
+            <a className="cue" href={links.signUp}>
+              Otvori aplikaciju
+              <ChevronMark />
+            </a>
+          </div>
+        </div>
+      </main>
+    </>
   );
 }

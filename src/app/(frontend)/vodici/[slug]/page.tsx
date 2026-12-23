@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { RichText } from "@payloadcms/richtext-lexical/react";
-import type { SerializedEditorState, SerializedLexicalNode } from "lexical";
 
-import { Footer } from "@/components/footer";
-import { Navbar } from "@/components/navbar";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getGuide, getSite, listGuides } from "@/lib/content";
-import { formatCalendarDate } from "@/lib/dates";
+import { ReadPage } from "@/components/site/ReadPage";
+import { getGuide, listGuides } from "@/lib/content";
 import { absoluteUrl, SITE_URL } from "@/lib/site";
-
-// One guide. Content only: the redesign gives this page its look.
 
 export const revalidate = 43200;
 
 // Only the guides known at build time have pages; any other slug is an unknown URL and gets the
-// prerendered 404 (app/global-not-found.tsx). A guide created only in the CMS appears after the
-// next deployment; editing an existing guide shows up on save.
+// prerendered 404 (app/global-not-found.tsx). Unpublished guides exist only where drafts are shown
+// (development, or SHOW_DRAFTS=1).
 export const dynamicParams = false;
 
 type Params = { params: Promise<{ slug: string }> };
@@ -47,7 +41,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function GuidePage({ params }: Params) {
   const { slug } = await params;
-  const [site, guide] = await Promise.all([getSite(), getGuide(slug)]);
+  const guide = await getGuide(slug);
   if (!guide) notFound();
 
   const articleJsonLd = {
@@ -62,38 +56,18 @@ export default async function GuidePage({ params }: Params) {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
       <JsonLd data={articleJsonLd} />
-      <Navbar siteName={site.siteName} appUrl={site.appUrl} />
-      <main className="container py-12">
-        <article>
-          <h1>{guide.title}</h1>
-          {guide.summary ? <p>{guide.summary}</p> : null}
-          <p>
-            Poslednja izmena:{" "}
-            <time dateTime={guide.lastModified}>{formatCalendarDate(guide.lastModified)}</time>
-            {guide.published ? null : " · nacrt (vidljiv samo u razvoju)"}
-          </p>
-          <div className="prose max-w-none">
-            <RichText data={guide.body as SerializedEditorState<SerializedLexicalNode>} />
-          </div>
-          {guide.sources.length > 0 ? (
-            <section aria-labelledby="guide-sources">
-              <h2 id="guide-sources">Izvori</h2>
-              <ul>
-                {guide.sources.map((source) => (
-                  <li key={source.url}>
-                    <a href={source.url} rel="noopener noreferrer">
-                      {source.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-        </article>
-      </main>
-      <Footer siteName={site.siteName} />
-    </div>
+      <ReadPage
+        place="vodici"
+        title={guide.title}
+        summary={guide.summary}
+        lastModified={guide.lastModified}
+        draft={!guide.published}
+        body={guide.body}
+        sources={guide.sources}
+        contents
+      />
+    </>
   );
 }

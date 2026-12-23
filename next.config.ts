@@ -54,7 +54,7 @@ const nextConfig: NextConfig = {
   // Markdown in src/content is read from disk at runtime (guides and legal pages); make sure the
   // standalone output carries it.
   outputFileTracingIncludes: {
-    "/**": ["./src/content/**/*.md"],
+    "/**": ["./src/content/**/*.md", "./src/assets/fonts/*.ttf"],
   },
   images: {
     remotePatterns: [

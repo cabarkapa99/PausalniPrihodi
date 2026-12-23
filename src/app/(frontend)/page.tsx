@@ -1,163 +1,101 @@
-import type { Metadata } from "next"
+import type { Metadata } from "next";
 
-import logo from "@/assets/logos/logo.png"
-import { AppPreview } from "@/components/app-preview"
-import { BentoGrid } from "@/components/bento-grid"
-import { Contact } from "@/components/contact"
-import { FAQ } from "@/components/faq"
-import { FeatureDeepDive } from "@/components/feature-deep-dive"
-import { FinalCTA } from "@/components/final-cta"
-import { Footer } from "@/components/footer"
-import { Hero } from "@/components/hero"
-import { SectionReveal } from "@/components/landing/section-reveal"
-import { Navbar } from "@/components/navbar"
-import { Pricing } from "@/components/pricing"
-import { JsonLd } from "@/components/seo/JsonLd"
+import logo from "@/assets/logos/logo.png";
 import {
-  appLinks,
-  formatPeriod,
-  formatPrice,
-  getFaq,
-  getLanding,
-  getPricing,
-  getSite,
-  paragraphs,
-  sectionByKey,
-} from "@/lib/content"
-import {
-  faqPageJsonLd,
-  organizationJsonLd,
-  softwareApplicationJsonLd,
-  websiteJsonLd,
-} from "@/lib/jsonld"
-import { absoluteUrl } from "@/lib/site"
+  ActionField,
+  ClosingSection,
+  ContactSection,
+  FaqSection,
+  ForeignSection,
+  HookWindow,
+  InvoiceSection,
+  KpoSection,
+  LimitsSection,
+  PlannedSection,
+  PlansSection,
+  SefSection,
+} from "@/components/landing/Sections";
+import { ExampleRail } from "@/components/rail/ExampleRail";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { Footer } from "@/components/site/Footer";
+import { Head } from "@/components/site/Head";
+import { appLinks, getFaq, getLanding, getPricing, getSite, linkablePath, sectionByKey } from "@/lib/content";
+import { faqPageJsonLd, organizationJsonLd, softwareApplicationJsonLd, websiteJsonLd } from "@/lib/jsonld";
+import { belgradeDate } from "@/lib/limits";
+import { absoluteUrl } from "@/lib/site";
 
-export const revalidate = 43200
+export const revalidate = 43200;
 
-const homeCanonical = absoluteUrl("/")
+const homeCanonical = absoluteUrl("/");
 
 export async function generateMetadata(): Promise<Metadata> {
-  const site = await getSite()
-  const ogImageUrl = site.ogImageUrl ? absoluteUrl(site.ogImageUrl) : null
-
+  const [site, landing] = await Promise.all([getSite(), getLanding()]);
   return {
     title: { absolute: site.metaTitle },
     description: site.metaDescription,
     alternates: { canonical: homeCanonical },
     openGraph: {
-      title: site.metaTitle,
-      description: site.metaDescription,
+      title: landing.shareTitle,
+      description: landing.shareDescription,
       url: homeCanonical,
       siteName: site.siteName,
       locale: "sr_RS",
       type: "website",
-      images: ogImageUrl ? [{ url: ogImageUrl }] : [],
     },
     twitter: {
-      card: ogImageUrl ? "summary_large_image" : "summary",
-      title: site.metaTitle,
-      description: site.metaDescription,
-      images: ogImageUrl ? [ogImageUrl] : [],
+      card: "summary_large_image",
+      title: landing.shareTitle,
+      description: landing.shareDescription,
     },
-  }
+  };
 }
 
-// Icons for the current feature grid, by position. The redesign replaces this component.
-const FEATURE_ICONS = ["FileText", "Gauge", "Repeat", "QrCode", "Globe", "Users"]
+/** A section's link when its target may be shown (a guide only once it is published). */
+const sectionLink = async (href: string) => (href && (await linkablePath(href)) ? href : null);
 
 export default async function Home() {
-  const [site, landing, pricing, faq] = await Promise.all([
-    getSite(),
-    getLanding(),
-    getPricing(),
-    getFaq(),
-  ])
-  const links = appLinks(site)
-  const features = sectionByKey(landing, "funkcije")
-  const contact = sectionByKey(landing, "kontakt")
-  const closing = sectionByKey(landing, "zavrsni-poziv")
-  const appPreview = sectionByKey(landing, "faktura")
+  const [site, landing, pricing, faq] = await Promise.all([getSite(), getLanding(), getPricing(), getFaq()]);
+  const links = appLinks(site);
+  // The page is rendered on the server with the server's date; the strip applies the browser's own
+  // date after it loads.
+  const referenceDate = belgradeDate(new Date());
+  const section = (key: string) => sectionByKey(landing, key);
+  const [limitsLink, kpoLink, sefLink, plansLink, overHref] = await Promise.all([
+    sectionLink(section("limiti").linkHref),
+    sectionLink(section("kpo").linkHref),
+    sectionLink(section("sef").linkHref),
+    sectionLink(section("planovi").linkHref),
+    sectionLink("/vodici/limiti-za-pausalce"),
+  ]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
       <JsonLd data={organizationJsonLd(site, absoluteUrl(logo.src))} />
       <JsonLd data={websiteJsonLd(site)} />
       <JsonLd data={softwareApplicationJsonLd(site, pricing)} />
       <JsonLd data={faqPageJsonLd(faq)} />
-      <Navbar siteName={site.siteName} appUrl={site.appUrl} />
-      <main>
-        <Hero
-          heading={landing.hook}
-          subheading={landing.supportingLine}
-          primaryCtaText={landing.primaryActionLabel}
-          primaryCtaUrl={links.signUp}
-          secondaryCtaText={landing.secondaryActionLabel}
-          secondaryCtaUrl="/kalkulator"
-        />
-        <SectionReveal delayMs={50}>
-          <BentoGrid
-            heading={features.title}
-            items={features.items.map((item, index) => ({
-              iconName: FEATURE_ICONS[index % FEATURE_ICONS.length],
-              title: item.title,
-              description: item.text,
-            }))}
+      <Head place="home" appUrl={site.appUrl} />
+      <main id="sadrzaj">
+        <section className="stage bench" aria-labelledby="udarna">
+          <ExampleRail
+            referenceDate={referenceDate}
+            overHref={overHref}
+            hook={<HookWindow landing={landing} />}
+            action={<ActionField landing={landing} signUp={links.signUp} />}
           />
-        </SectionReveal>
-        <SectionReveal delayMs={90}>
-          <AppPreview
-            eyebrow="Primer"
-            heading={appPreview.title}
-            description={paragraphs(appPreview.body).join(" ")}
-            appUrl={site.appUrl}
-            ctaText={landing.primaryActionLabel}
-            ctaUrl={links.signUp}
-          />
-        </SectionReveal>
-        <SectionReveal delayMs={110}>
-          <FeatureDeepDive />
-        </SectionReveal>
-        <SectionReveal delayMs={150}>
-          <Pricing
-            heading={pricing.heading}
-            subheading={pricing.intro}
-            plans={pricing.plans.map((plan) => {
-              const [first, ...rest] = plan.prices
-              return {
-                name: plan.name,
-                price: first ? formatPrice(first) : "",
-                period: first
-                  ? [`/${formatPeriod(first)}`, ...rest.map((line) => `ili ${formatPrice(line)} ${formatPeriod(line)}`)].join(" ")
-                  : "",
-                features: plan.features.map((value) => ({ value })),
-                ctaText: plan.actionLabel,
-                ctaUrl: links.signUp,
-              }
-            })}
-          />
-        </SectionReveal>
-        <SectionReveal delayMs={170}>
-          <FAQ heading={faq.heading} items={faq.items} />
-        </SectionReveal>
-        <SectionReveal delayMs={190}>
-          <FinalCTA
-            heading={closing.title}
-            subheading={paragraphs(closing.body).join(" ")}
-            primaryCtaText={landing.primaryActionLabel}
-            primaryCtaUrl={links.signUp}
-            secondaryCtaText={landing.signInLabel}
-            secondaryCtaUrl={links.signIn}
-          />
-        </SectionReveal>
-        <SectionReveal delayMs={230}>
-          <Contact
-            heading={contact.title}
-            subheading={paragraphs(contact.body).join(" ")}
-            email={site.contactEmail}
-          />
-        </SectionReveal>
+        </section>
+        <InvoiceSection section={section("faktura")} referenceDate={referenceDate} />
+        <LimitsSection section={section("limiti")} link={limitsLink} />
+        <KpoSection section={section("kpo")} link={kpoLink} />
+        <ForeignSection section={section("inostrani")} />
+        <PlansSection section={section("planovi")} link={plansLink} pricing={pricing} />
+        <SefSection section={section("sef")} link={sefLink} />
+        <PlannedSection section={section("u-pripremi")} />
+        <FaqSection faq={faq} />
+        <ContactSection section={section("kontakt")} email={site.contactEmail} />
+        <ClosingSection section={section("zavrsni-poziv")} landing={landing} signUp={links.signUp} />
       </main>
-      <Footer siteName={site.siteName} />
-    </div>
-  )
+      <Footer site={site} />
+    </>
+  );
 }

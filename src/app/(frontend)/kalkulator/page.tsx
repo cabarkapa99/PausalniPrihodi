@@ -1,79 +1,85 @@
 import type { Metadata } from "next";
+import { unstable_cache } from "next/cache";
 
-import { Footer } from "@/components/footer";
-import { Navbar } from "@/components/navbar";
-import { getCalculator, getSite, paragraphs } from "@/lib/content";
-import { LIMIT_CALENDAR_YEAR_RSD, LIMIT_ROLLING_365_RSD } from "@/lib/limits";
+import { Calculator } from "@/components/calculator/Calculator";
+import { Footer } from "@/components/site/Footer";
+import { Head } from "@/components/site/Head";
+import { Paragraphs } from "@/components/site/InlineText";
+import { appLinks, getCalculator, getLanding, getSite, linkablePath } from "@/lib/content";
+import { parseCalculatorQuery } from "@/lib/calculator";
+import { belgradeDate } from "@/lib/limits";
 import { absoluteUrl } from "@/lib/site";
 
-// The limit calculator. For now the explanation and a form shell that works without JavaScript
-// (it only reloads the page); the redesign adds the interactive calculator on top of
-// src/lib/limits.ts.
+// The limit calculator. It calculates in the browser; without JavaScript the same form is sent here
+// as a GET and calculated on the server with the same functions (src/lib/calculator.ts), so this
+// route renders per request. Its CMS copy is cached for 12 hours (and refreshed on save), so a
+// visit does not read the database.
 
-export const revalidate = 43200;
-
-const ROWS = 3;
+const content = unstable_cache(
+  async () => {
+    const [site, landing, calculator, overLinkable] = await Promise.all([
+      getSite(),
+      getLanding(),
+      getCalculator(),
+      linkablePath("/vodici/limiti-za-pausalce"),
+    ]);
+    return { site, landing, calculator, overHref: overLinkable ? "/vodici/limiti-za-pausalce" : null };
+  },
+  ["kalkulator-content"],
+  { revalidate: 43200, tags: ["cms"] },
+);
 
 export async function generateMetadata(): Promise<Metadata> {
-  const calculator = await getCalculator();
+  const { calculator } = await content();
   const canonical = absoluteUrl("/kalkulator");
   return {
-    title: calculator.heading,
-    description: calculator.intro,
+    title: { absolute: calculator.metaTitle },
+    description: calculator.metaDescription,
     alternates: { canonical },
-    openGraph: { title: calculator.heading, description: calculator.intro, url: canonical },
+    openGraph: { title: calculator.metaTitle, description: calculator.metaDescription, url: canonical },
   };
 }
 
-const rsd = (amount: number) => `${amount.toLocaleString("sr-Latn-RS")} RSD`;
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-export default async function CalculatorPage() {
-  const [site, calculator] = await Promise.all([getSite(), getCalculator()]);
-  const { labels } = calculator;
+export default async function CalculatorPage({ searchParams }: Props) {
+  const [{ site, landing, calculator, overHref }, query] = await Promise.all([content(), searchParams]);
+  const parsed = parseCalculatorQuery(query);
+  const links = appLinks(site);
+  const today = belgradeDate(new Date());
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar siteName={site.siteName} appUrl={site.appUrl} />
-      <main className="container py-12">
-        <h1>{calculator.heading}</h1>
-        {paragraphs(calculator.intro).map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-
-        <form method="get" action="/kalkulator" aria-describedby="calculator-noscript">
-          <fieldset>
-            <legend>
-              {labels.calendarYearTotal}: {rsd(LIMIT_CALENDAR_YEAR_RSD)} · {labels.rollingTotal}:{" "}
-              {rsd(LIMIT_ROLLING_365_RSD)}
-            </legend>
-            {Array.from({ length: ROWS }, (_, index) => (
-              <div key={index}>
-                <label htmlFor={`date-${index}`}>{labels.entryDate}</label>
-                <input id={`date-${index}`} name="date" type="date" />
-                <label htmlFor={`amount-${index}`}>{labels.entryAmount}</label>
-                <input id={`amount-${index}`} name="amount" type="number" min={0} step={1} inputMode="numeric" />
+    <>
+      <Head place="kalkulator" appUrl={site.appUrl} />
+      <main id="sadrzaj">
+        <Calculator
+          content={calculator}
+          primaryActionLabel={landing.primaryActionLabel}
+          primaryActionNote={landing.primaryActionNote}
+          signUp={links.signUp}
+          overHref={overHref}
+          referenceDate={today}
+          initialRows={parsed.rows}
+          initialYear={parsed.year}
+          initialReferenceDay={parsed.referenceDay}
+          fromQuery={parsed.submitted}
+        />
+        <section className="method bench" aria-labelledby="kako-racuna">
+          <h2 id="kako-racuna" className="method__title display">
+            {calculator.methodTitle}
+          </h2>
+          <div className="method__blocks">
+            {calculator.explanation.map((block) => (
+              <div key={block.title} className="window method__block text">
+                <h3 className="label">{block.title}</h3>
+                <Paragraphs text={block.body} />
               </div>
             ))}
-          </fieldset>
-          <button type="submit">{labels.calculate}</button>
-          <output htmlFor={Array.from({ length: ROWS }, (_, index) => `amount-${index}`).join(" ")} aria-live="polite" />
-        </form>
-        <noscript>
-          <p id="calculator-noscript">{calculator.noscript}</p>
-        </noscript>
-
-        {calculator.explanation.map((block) => (
-          <section key={block.title}>
-            <h2>{block.title}</h2>
-            {paragraphs(block.body).map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </section>
-        ))}
-
-        <p>{calculator.disclaimer}</p>
+          </div>
+          <p className="method__disclaimer">{calculator.disclaimer}</p>
+        </section>
       </main>
-      <Footer siteName={site.siteName} />
-    </div>
+      <Footer site={site} />
+    </>
   );
 }

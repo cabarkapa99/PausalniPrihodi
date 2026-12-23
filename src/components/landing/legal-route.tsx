@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-import { LegalPage } from "@/components/landing/LegalPage";
+import { ReadPage } from "@/components/site/ReadPage";
+import { legalPages, legalSlugs } from "@/content/legal";
 import type { LegalSlug } from "@/content/types";
 import { getLegalPage } from "@/lib/content";
 import { absoluteUrl } from "@/lib/site";
@@ -20,5 +21,20 @@ export async function legalPageMetadata(slug: LegalSlug): Promise<Metadata> {
 
 export async function LegalRoute({ slug }: { slug: LegalSlug }) {
   const page = await getLegalPage(slug);
-  return <LegalPage title={page.title} lastModified={page.lastModified} content={page.body} />;
+  return (
+    <ReadPage
+      place="other"
+      title={page.title}
+      lastModified={page.lastModified}
+      body={page.body}
+      related={{
+        title: "Pravne strane",
+        links: legalSlugs.map((other) => ({
+          href: `/${other}`,
+          label: legalPages[other].title,
+          current: other === slug,
+        })),
+      }}
+    />
+  );
 }

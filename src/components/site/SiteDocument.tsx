@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { inter, spaceGrotesk } from "@/app/fonts";
+import { fontVariables } from "@/app/fonts";
 
 /**
  * The site's <html> and <body>. Used by the site layout and by app/global-not-found.tsx, which
@@ -8,10 +8,8 @@ import { inter, spaceGrotesk } from "@/app/fonts";
  */
 export function SiteDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="sr-Latn">
-      <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased`}>
-        {children}
-      </body>
+    <html lang="sr-Latn" className={fontVariables}>
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,0 +1,488 @@
+/* Traka: the year as one strip of film. One ink: tape-flag orange with coarse grain, true black,
+   and white only as punched windows. One family, Sofia Sans, in three widths. */
+
+:root {
+  --black: #000;
+  --orange: #ff6113;
+  --white: #fff;
+
+  /* Secondary text, tinted from the foreground of its ground. */
+  --ink-soft-on-black: rgb(255 255 255 / 0.72);
+  --ink-soft-on-white: rgb(0 0 0 / 0.68);
+
+  /* --font-display, --font-label and --font-text come from next/font (src/app/fonts.ts). */
+
+  /* The bench grid: frame cells. 6 on phones, 12 on tablets, 24 on desktops. */
+  --cols: 6;
+  --inset: 3px; /* half a frame line: windows sit inside the frame lines */
+  --frame-min: 56px;
+  --pad: clamp(16px, 1.6vw + 8px, 32px);
+  --r-perf: 3px;
+  --r-window: 12px;
+  --r-window-small: 8px;
+  --head-h: 56px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: clamp(56px, 6vw, 96px);
+  --space-6: clamp(80px, 9vw, 144px);
+
+  /* Coarse film grain, drawn once per tile by the browser. Light specks for black, dark specks
+     for orange. */
+  --grain-on-black: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.5 -0.9'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-on-orange: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.66' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 -1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  color-scheme: dark;
+  accent-color: var(--orange);
+  caret-color: var(--orange);
+}
+
+@media (min-width: 700px) {
+  :root {
+    --cols: 12;
+    --head-h: 60px;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --cols: 24;
+    --head-h: 64px;
+  }
+}
+
+/* --------------------------------------------------------------------------------------------- */
+/* Reset */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--orange) var(--black);
+  scroll-padding-top: var(--space-3);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--black);
+  background-image: var(--grain-on-black);
+  color: var(--white);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-kerning: normal;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/* --------------------------------------------------------------------------------------------- */
+/* Browser surfaces */
+
+::selection {
+  background: var(--orange);
+  color: var(--black);
+}
+
+.window ::selection,
+.window::selection {
+  background: var(--black);
+  color: var(--orange);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--orange);
+  border: 3px solid var(--black);
+  border-radius: 6px;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus, var(--orange));
+  outline-offset: 3px;
+  border-radius: var(--focus-radius, 4px);
+}
+
+.window,
+.field--white {
+  --focus: var(--black);
+}
+
+.field--orange {
+  --focus: var(--black);
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-skip-ink: auto;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+::placeholder {
+  color: var(--ink-soft-on-white);
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------------------------- */
+/* Helpers */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-2);
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--r-window-small);
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-label);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip:focus-visible {
+  top: var(--space-1);
+  --focus: var(--orange);
+}
+
+/* --------------------------------------------------------------------------------------------- */
+/* Type */
+
+.label {
+  font-family: var(--font-label);
+  font-weight: 650;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.label--small {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  white-space: nowrap;
+}
+
+.text {
+  font-family: var(--font-text);
+  font-size: clamp(1rem, 0.25vw + 0.95rem, 1.125rem);
+  line-height: 1.6;
+}
+
+.text p + p {
+  margin-top: 0.8em;
+}
+
+.soft {
+  color: var(--ink-soft-on-black);
+}
+
+.window .soft {
+  color: var(--ink-soft-on-white);
+}
+
+/* Type fitted to its window: --em is the text's width in ems, measured from the font's advance
+   widths on the server (src/lib/fit.ts). The window is the container. */
+.fit {
+  container-type: inline-size;
+}
+
+.fit__line {
+  display: block;
+  white-space: nowrap;
+  font-size: min(calc((100cqi - 0.5px) / var(--em, 12)), var(--fit-max, 7rem));
+}
+
+/* --------------------------------------------------------------------------------------------- */
+/* Windows: white, punched, rounded like film perforations. They hold running copy. */
+
+.window {
+  background: var(--white);
+  color: var(--black);
+  border-radius: var(--r-window);
+  padding: var(--pad);
+}
+
+.window--small {
+  border-radius: var(--r-window-small);
+  padding: 12px 14px;
+}
+
+.window a {
+  text-decoration-color: var(--black);
+}
+
+/* Orange fields: flat, grained, own about a third of a screen. Black type only. */
+.field--orange {
+  background-color: var(--orange);
+  background-image: var(--grain-on-orange);
+  color: var(--black);
+}
+
+.field--orange a {
+  text-decoration-color: var(--black);
+}
+
+/* --------------------------------------------------------------------------------------------- */
+/* The bench grid */
+
+.bench {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  padding-inline: 0;
+}
+
+.bench > * {
+  min-width: 0;
+  margin-inline: var(--inset);
+}
+
+/* --------------------------------------------------------------------------------------------- */
+/* Actions */
+
+.action {
+  --focus: var(--black);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 10px 22px 10px 24px;
+  border: 3px solid var(--black);
+  border-radius: var(--r-window);
+  color: var(--black);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1.2vw + 1rem, 2.125rem);
+  line-height: 1;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color 140ms ease-out,
+    color 140ms ease-out;
+}
+
+.action svg {
+  width: 0.9em;
+  height: 0.9em;
+  flex: none;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .action:hover {
+    background: var(--black);
+    color: var(--orange);
+  }
+
+  .action:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+.action:active {
+  background: var(--black);
+  color: var(--orange);
+}
+
+/* On black: an orange action with black type. */
+.action--on-black {
+  --focus: var(--orange);
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+@media (hover: hover) {
+  .action--on-black:hover {
+    background: var(--black);
+    color: var(--orange);
+  }
+}
+
+.action--small {
+  min-height: 44px;
+  font-size: 1.25rem;
+  padding: 8px 16px;
+  border-width: 2px;
+}
+
+/* A quiet link set like a frame label. */
+.cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.cue svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* A small button in the bench's vocabulary (reset, remove, unpin). */
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--r-window-small);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out;
+}
+
+@media (hover: hover) {
+  .tool:hover {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--black);
+  }
+
+  .window .tool:hover,
+  .field--orange .tool:hover {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--white);
+  }
+}
+
+.tool svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* --------------------------------------------------------------------------------------------- */
+/* Leader: a band of perforations along an edge, as at the head of a reel. */
+
+.leader {
+  height: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='14' viewBox='0 0 15 14'%3E%3Crect x='4' y='4' width='7' height='6' rx='1.6' fill='%23ff6113'/%3E%3C/svg%3E");
+  background-size: 15px 14px;
+  background-repeat: repeat-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 
-import { Footer } from "@/components/footer";
-import { Navbar } from "@/components/navbar";
-import { getSite, listGuides } from "@/lib/content";
+import { CompactStrip } from "@/components/rail/CompactStrip";
+import { Footer } from "@/components/site/Footer";
+import { Head } from "@/components/site/Head";
+import { ArrowMark, ChevronMark, PinMark } from "@/components/site/Marks";
+import { Splice } from "@/components/site/Splice";
+import { appLinks, getLanding, getSite, listGuides } from "@/lib/content";
 import { formatCalendarDate } from "@/lib/dates";
+import { belgradeDate } from "@/lib/limits";
 import { absoluteUrl } from "@/lib/site";
-
-// List of guides. Content only: the redesign gives this page its look.
 
 export const revalidate = 43200;
 
@@ -22,35 +25,81 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: absoluteUrl("/vodici") },
 };
 
+const DROPS = [14, 38, 22, 46, 8];
+
 export default async function GuidesPage() {
-  const [site, guides] = await Promise.all([getSite(), listGuides()]);
+  const [site, landing, guides] = await Promise.all([getSite(), getLanding(), listGuides()]);
+  const links = appLinks(site);
 
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar siteName={site.siteName} appUrl={site.appUrl} />
-      <main className="container py-12">
-        <h1>{TITLE}</h1>
-        {guides.length === 0 ? (
-          <p>Vodiči su u pripremi.</p>
+    <>
+      <Head place="vodici" appUrl={site.appUrl} />
+      <div className="page-strip">
+        <CompactStrip referenceDate={belgradeDate(new Date())} />
+      </div>
+      <main id="sadrzaj" className="guides bench">
+        <Splice as="h1" className="guides__head">
+          {TITLE}
+        </Splice>
+        {guides.length > 0 ? (
+          <>
+            <p className="guides__intro text">{DESCRIPTION}</p>
+            <ul className="guides__list">
+              {guides.map((guide, index) => (
+                <li
+                  key={guide.slug}
+                  className="guides__item"
+                  style={{ "--drop": `${DROPS[index % DROPS.length]}px` } as CSSProperties}
+                >
+                  <PinMark className="hang__pin" />
+                  <span className="hang__thread" aria-hidden="true" />
+                  <Link className="window window--small guides__tag" href={`/vodici/${guide.slug}`}>
+                    <h2>{guide.title}</h2>
+                    {guide.summary ? <p>{guide.summary}</p> : null}
+                    <p className="read__meta">
+                      <span>
+                        Poslednja izmena: <time dateTime={guide.lastModified}>{formatCalendarDate(guide.lastModified)}</time>
+                      </span>
+                      {guide.published ? null : <span className="read__draft">Nacrt</span>}
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
         ) : (
-          <ul>
-            {guides.map((guide) => (
-              <li key={guide.slug}>
-                <h2>
-                  <Link href={`/vodici/${guide.slug}`}>{guide.title}</Link>
-                </h2>
-                {guide.summary ? <p>{guide.summary}</p> : null}
-                <p>
-                  Poslednja izmena:{" "}
-                  <time dateTime={guide.lastModified}>{formatCalendarDate(guide.lastModified)}</time>
-                  {guide.published ? null : " · nacrt (vidljiv samo u razvoju)"}
+          <>
+            <div className="guides__soon">
+              <div className="guides__empty-pins" aria-hidden="true">
+                {DROPS.map((drop) => (
+                  <PinMark key={drop} />
+                ))}
+              </div>
+              <div className="window">
+                <h2>Uskoro</h2>
+                <p className="text">
+                  Vodiče o limitima, KPO knjizi, testu samostalnosti, SEF-u i sadržaju fakture objavljujemo kada
+                  ih proverimo. Do tada limit možete izračunati u kalkulatoru.
                 </p>
-              </li>
-            ))}
-          </ul>
+                <p>
+                  <Link className="cue" href="/kalkulator">
+                    {landing.secondaryActionLabel}
+                    <ChevronMark />
+                  </Link>
+                </p>
+              </div>
+            </div>
+            <div className="guides__side read__side field--orange">
+              <a className="action" href={links.signUp}>
+                {landing.primaryActionLabel}
+                <ArrowMark />
+              </a>
+              <p className="read__side-note">{landing.primaryActionNote}</p>
+            </div>
+          </>
         )}
       </main>
-      <Footer siteName={site.siteName} />
-    </div>
+      <Footer site={site} />
+    </>
   );
 }
