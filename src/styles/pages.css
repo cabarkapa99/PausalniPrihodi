@@ -1,9 +1,6 @@
 /* The other pages: guides and legal pages (Read surfaces in the same world), pricing, the guides
    index, the calculator and the 404. */
 
-.page-strip {
-  margin-top: 6px;
-}
 
 /* --------------------------------------------------------------------------------------------- */
 /* Reading window */
@@ -14,8 +11,25 @@
   align-items: start;
 }
 
-.read > * {
-  grid-column: 1 / -1;
+.read > *,
+.guides > *,
+.pricing > *,
+.lost > * {
+  grid-column: 2 / -2;
+}
+
+@media (max-width: 699px) {
+  .read > .window,
+  .guides > .window,
+  .guides > .guides__soon,
+  .lost > .window,
+  .read > .read__side,
+  .guides > .read__side,
+  .pricing > .window {
+    grid-column: 1 / -1;
+    margin-inline: 0;
+    border-radius: 0;
+  }
 }
 
 .read__window {
@@ -23,7 +37,7 @@
 }
 
 .read__header {
-  max-width: 70ch;
+  max-width: 36em;
   padding-bottom: clamp(18px, 2.4vw, 32px);
   margin-bottom: clamp(18px, 2.4vw, 32px);
   border-bottom: 2px solid var(--black);
@@ -70,8 +84,9 @@
   font-size: 0.75rem;
 }
 
+/* About 70 characters a line. */
 .prose {
-  max-width: 70ch;
+  max-width: 35em;
   font-family: var(--font-text);
   font-size: clamp(1.0625rem, 0.2vw + 1rem, 1.1875rem);
   line-height: 1.65;
@@ -219,7 +234,7 @@
 }
 
 .read__sources {
-  max-width: 70ch;
+  max-width: 38em;
   margin-top: 2.6em;
   padding-top: 1.4em;
   border-top: 2px solid var(--black);
@@ -301,19 +316,21 @@
   font-size: 0.9375rem;
 }
 
+/* The side field travels with the text and ends with its contents; it does not fill the column. */
 @media (min-width: 1100px) {
   .read__window {
-    grid-column: 1 / span 15;
+    grid-column: 2 / span 14;
   }
 
-  .read__side {
+  .read > .read__side {
     grid-column: 17 / -1;
-    align-self: stretch;
-  }
-
-  .read__side-inner {
+    margin-right: 0;
+    align-self: start;
     position: sticky;
     top: var(--space-3);
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding-right: calc(100% / 8 + 12px);
   }
 }
 
@@ -325,69 +342,60 @@
   row-gap: var(--space-3);
 }
 
-.guides > * {
-  grid-column: 1 / -1;
-}
-
 .guides__intro {
   max-width: 60ch;
 }
 
-.guides__list {
+.guides__rows {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 32px 0;
+  padding-block: 8px;
   margin-top: var(--space-2);
 }
 
-.guides__item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-inline: 8px;
+.guides__rows li + li {
+  border-top: 1px solid rgb(0 0 0 / 0.18);
 }
 
-.guides__item::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--white);
-}
-
-.guides__tag {
+.guides__row {
   display: grid;
-  gap: 10px;
-  width: 100%;
-  min-height: 220px;
-  align-content: start;
+  gap: 6px 32px;
+  padding-block: clamp(14px, 1.6vw, 22px);
   text-decoration: none;
-  transform-origin: 50% -24px;
 }
 
-.guides__tag h2 {
+.guides__row h2 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.625rem;
-  line-height: 1;
+  font-size: clamp(1.375rem, 1vw + 1rem, 1.875rem);
+  line-height: 1.02;
   text-wrap: balance;
 }
 
-.guides__tag p {
+.guides__row p {
+  max-width: 60ch;
   font-size: 0.9375rem;
   line-height: 1.45;
 }
 
-.guides__tag .read__meta {
-  margin-top: auto;
+.guides__row .read__meta {
+  margin-top: 0;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .guides__item:hover .guides__tag {
-    animation: swing 1150ms cubic-bezier(0.25, 0.7, 0.3, 1);
+@media (hover: hover) {
+  .guides__row:hover h2 {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
+  }
+}
+
+@media (min-width: 900px) {
+  .guides__row {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .guides__row h2 {
+    grid-row: span 2;
   }
 }
 
@@ -431,20 +439,27 @@
 
 @media (min-width: 1100px) {
   .guides__head {
-    grid-column: 1 / span 10;
+    grid-column: 2 / span 10;
   }
 
   .guides__intro {
-    grid-column: 12 / span 11;
+    grid-column: 13 / span 10;
     align-self: end;
   }
 
-  .guides__soon {
-    grid-column: 1 / span 15;
+  .guides__rows {
+    grid-column: 2 / span 18;
   }
 
-  .guides__side {
+  .guides__soon {
+    grid-column: 2 / span 14;
+  }
+
+  .guides > .guides__side {
     grid-column: 17 / -1;
+    margin-right: 0;
+    align-self: start;
+    padding-right: calc(100% / 8 + 12px);
   }
 }
 
@@ -457,13 +472,10 @@
   align-items: start;
 }
 
-.pricing > * {
-  grid-column: 1 / -1;
-}
-
 .plan {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-column: 1 / -1 !important;
   margin-inline: 0 !important;
   row-gap: 6px;
   border-top: 2px solid var(--white);
@@ -471,8 +483,21 @@
 }
 
 .plan > * {
-  grid-column: 1 / -1;
+  grid-column: 2 / -2;
   margin-inline: var(--inset);
+}
+
+@media (max-width: 699px) {
+  .plan > .plan__features,
+  .plan > .plan__act {
+    grid-column: 1 / -1;
+    margin-inline: 0;
+    border-radius: 0;
+  }
+
+  .plan__act {
+    padding-inline: calc(100% / 12) !important;
+  }
 }
 
 .plan__name {
@@ -558,7 +583,9 @@
   height: 8px;
 }
 
+/* The action's field ends with the action: orange as material, not filler. */
 .plan__act {
+  align-self: start;
   display: grid;
   align-content: start;
   gap: 12px;
@@ -568,7 +595,7 @@
 
 @media (min-width: 1100px) {
   .pricing__title {
-    grid-column: 1 / span 6;
+    grid-column: 2 / span 5;
   }
 
   .pricing__intro {
@@ -577,15 +604,16 @@
   }
 
   .plan__head {
-    grid-column: 1 / span 7;
+    grid-column: 2 / span 6;
   }
 
   .plan__features {
     grid-column: 9 / span 9;
   }
 
-  .plan__act {
+  .plan > .plan__act {
     grid-column: 19 / -1;
+    margin-right: 0;
   }
 
   .pricing__footnote {
@@ -643,6 +671,7 @@
 }
 
 .pricing__q {
+  grid-column: 1 / -1 !important;
   margin-inline: 0 !important;
   margin-top: var(--space-5);
   padding-top: 0;
@@ -657,10 +686,6 @@
   row-gap: var(--space-3);
   align-items: start;
   min-height: 60vh;
-}
-
-.lost > * {
-  grid-column: 1 / -1;
 }
 
 .lost__code-wrap {
@@ -704,7 +729,7 @@
 
 @media (min-width: 1100px) {
   .lost__code-wrap {
-    grid-column: 1 / span 9;
+    grid-column: 2 / span 8;
   }
 
   .lost__frame {

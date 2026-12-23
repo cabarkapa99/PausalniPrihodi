@@ -1,8 +1,12 @@
 /* The calculator: the same bench as the first viewport, then the entries and the result. */
 
 .stage--calc {
-  min-height: 0;
-  grid-template-rows: auto auto auto;
+  min-height: 0 !important;
+  grid-template-rows: auto auto auto auto;
+}
+
+.stage--calc > .calc__legend {
+  order: 6;
 }
 
 .calc__head {
@@ -25,7 +29,7 @@
 }
 
 .calc__legend {
-  margin: var(--space-2) clamp(4px, 1vw, 16px) 0;
+  margin-top: var(--space-2);
 }
 
 .calc {
@@ -34,8 +38,23 @@
   align-items: start;
 }
 
-.calc > * {
-  grid-column: 1 / -1;
+.calc > *,
+.method > * {
+  grid-column: 2 / -2;
+}
+
+@media (max-width: 699px) {
+  .calc > .calc__form,
+  .calc > .calc__results,
+  .method > .window {
+    grid-column: 1 / -1;
+    margin-inline: 0;
+    border-radius: 0;
+  }
+
+  .calc__results {
+    padding-inline: calc(100% / 12) !important;
+  }
 }
 
 .calc__form {
@@ -71,8 +90,23 @@
   font-family: var(--font-label);
   font-weight: 700;
   font-size: 0.75rem;
+  line-height: 1.2;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+}
+
+/* One row of an entry: labels on one baseline, fields of one height. */
+.calc__cells .calc__field > label:not(.calc__check) {
+  display: block;
+  min-height: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calc__cells .input {
+  height: 46px;
+  min-height: 46px;
 }
 
 .calc__hint {
@@ -268,11 +302,13 @@
 
 @media (min-width: 1100px) {
   .calc__form {
-    grid-column: 1 / span 16;
+    grid-column: 2 / span 15;
   }
 
-  .calc__results {
+  .calc > .calc__results {
     grid-column: 17 / -1;
+    margin-right: 0;
+    padding-right: calc(100% / 8 + 12px);
     position: sticky;
     top: var(--space-3);
   }
@@ -303,14 +339,14 @@
 
 @media (min-width: 1100px) {
   .method__title {
-    grid-column: 1 / span 10;
+    grid-column: 2 / span 10;
   }
 
   .method .ledger {
-    grid-column: 1 / span 18;
+    grid-column: 2 / span 18;
   }
 
   .method__disclaimer {
-    grid-column: 1 / span 14;
+    grid-column: 2 / span 14;
   }
 }

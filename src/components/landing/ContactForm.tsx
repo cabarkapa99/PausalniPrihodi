@@ -122,7 +122,7 @@ export function ContactForm({ email }: { email: string }) {
         <input id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
       <div className="contact__send">
-        <button type="submit" className="action action--small action--ink" disabled={submitting}>
+        <button type="submit" className="action action--small" disabled={submitting}>
           {submitting ? "Slanje…" : "Pošalji poruku"}
           <ArrowMark />
         </button>

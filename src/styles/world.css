@@ -12,8 +12,9 @@
 
   /* --font-display, --font-label and --font-text come from next/font (src/app/fonts.ts). */
 
-  /* The bench grid: frame cells. 6 on phones, 12 on tablets, 24 on desktops. */
-  --cols: 6;
+  /* The bench grid: frame cells. 12 on phones and tablets, 24 on desktops (where a cell is one
+     frame of the strip). Text on black starts one cell in; white windows bleed on phones. */
+  --cols: 12;
   --inset: 3px; /* half a frame line: windows sit inside the frame lines */
   --frame-min: 56px;
   --pad: clamp(16px, 1.6vw + 8px, 32px);
@@ -30,7 +31,7 @@
 
   /* Coarse film grain, drawn once per tile by the browser. Light specks for black, dark specks
      for orange. */
-  --grain-on-black: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.5 -0.9'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-on-black: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.05 -0.66'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-on-orange: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.66' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 -1'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
 
   color-scheme: dark;
@@ -40,7 +41,6 @@
 
 @media (min-width: 700px) {
   :root {
-    --cols: 12;
     --head-h: 60px;
   }
 }
@@ -49,6 +49,7 @@
   :root {
     --cols: 24;
     --head-h: 64px;
+    --frame-min: 52px;
   }
 }
 
@@ -338,23 +339,24 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------------------------- */
-/* Actions */
+/* Actions. The plate (a solid black plate) is the heaviest action on the site and is used only for
+   opening an account; every other action is an outline, lighter than it. */
 
 .action {
   --focus: var(--black);
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  min-height: 56px;
-  padding: 10px 22px 10px 24px;
-  border: 3px solid var(--black);
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 18px 8px 20px;
+  border: 2px solid var(--black);
   border-radius: var(--r-window);
   color: var(--black);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.5rem, 1.2vw + 1rem, 2.125rem);
+  font-size: clamp(1.25rem, 0.6vw + 1rem, 1.5rem);
   line-height: 1;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   text-decoration: none;
   transition:
@@ -363,8 +365,8 @@ a:hover {
 }
 
 .action svg {
-  width: 0.9em;
-  height: 0.9em;
+  width: 0.85em;
+  height: 0.85em;
   flex: none;
   transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -372,7 +374,7 @@ a:hover {
 @media (hover: hover) {
   .action:hover {
     background: var(--black);
-    color: var(--orange);
+    color: var(--white);
   }
 
   .action:hover svg {
@@ -382,28 +384,35 @@ a:hover {
 
 .action:active {
   background: var(--black);
-  color: var(--orange);
+  color: var(--white);
 }
 
-/* On black: an orange action with black type. */
-.action--on-black {
-  --focus: var(--orange);
-  background: var(--orange);
-  border-color: var(--orange);
+.action--plate {
+  min-height: 58px;
+  padding: 12px 20px 12px 22px;
+  border: 0;
+  border-radius: var(--r-window);
+  background: var(--black);
+  color: var(--white);
+  font-size: clamp(1.5rem, 0.9vw + 1rem, 2rem);
+  white-space: nowrap;
 }
 
 @media (hover: hover) {
-  .action--on-black:hover {
+  .action--plate:hover {
     background: var(--black);
     color: var(--orange);
   }
 }
 
+.action--plate:active {
+  color: var(--orange);
+}
+
 .action--small {
   min-height: 44px;
-  font-size: 1.25rem;
-  padding: 8px 16px;
-  border-width: 2px;
+  font-size: 1.125rem;
+  padding: 7px 14px;
 }
 
 /* A quiet link set like a frame label. */
