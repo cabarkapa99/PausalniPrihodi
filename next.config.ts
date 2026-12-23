@@ -12,7 +12,7 @@ const baseHeaders = [
     key: "Permissions-Policy",
     value:
       "accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), " +
-      "magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()",
+      "magnetometer=(), microphone=(), payment=(), usb=()",
   },
   { key: "X-Frame-Options", value: "DENY" },
 ];

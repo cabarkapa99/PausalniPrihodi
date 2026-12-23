@@ -33,9 +33,13 @@
   background: var(--white);
   color: #18181b;
   font-family: var(--font-text);
-  font-size: max(10px, 1.85cqi);
+  font-size: max(10.5px, 1.9cqi);
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
+}
+
+.invoice__page > * {
+  flex-shrink: 0;
 }
 
 .invoice__k {

@@ -13,7 +13,7 @@
 }
 
 .strip--compact {
-  --bar-h: 0px;
+  --bar-h: 14px;
   --window-h: 30px;
 }
 
@@ -304,7 +304,6 @@
   height: 14px;
   border-top: 3px solid var(--orange);
   border-inline: 3px solid var(--orange);
-  border-radius: 0 0 2px 2px;
   pointer-events: none;
 }
 
@@ -477,7 +476,7 @@
 .readings {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: calc(var(--inset) * 2);
+  column-gap: clamp(16px, 2.6vw, 40px);
   align-self: end;
 }
 
@@ -542,8 +541,9 @@
   font-weight: 800;
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
-  /* "8.000.000" fills the reading: nine figures and dots, about 3.5 em wide in this face. */
-  font-size: min(calc(100cqi / 3.62), 6rem);
+  /* "8.000.000" fills the reading: seven tabular figures at 0.46 em and two points, measured in a
+     real render, about 3.6 em; a little room so a nine-character amount never touches the edge. */
+  font-size: min(calc(100cqi / 3.78), 6rem);
   line-height: 0.88;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -639,7 +639,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 86px;
+  width: 94px;
   margin-top: -9px;
 }
 
@@ -655,7 +655,7 @@
   --focus: var(--orange);
   position: relative;
   margin-top: -6px;
-  width: 78px;
+  width: 88px;
   padding: 9px 11px 10px;
   border-radius: 4px;
   background-color: var(--orange);
@@ -757,6 +757,7 @@
 }
 
 .pins__help {
+  max-width: 36ch;
   margin-top: 12px;
   font-size: 0.8125rem;
   line-height: 1.4;

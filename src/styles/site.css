@@ -226,7 +226,7 @@
   .stage__bench {
     grid-column: 1 / span 16;
     grid-row: 3;
-    grid-template-columns: minmax(300px, auto) 1fr;
+    grid-template-columns: max-content 1fr;
     column-gap: var(--space-4);
     align-content: start;
   }
@@ -1004,6 +1004,7 @@
 .foot__brand {
   display: flex;
   align-items: center;
+  align-self: start;
   gap: 12px;
 }
 
@@ -1018,6 +1019,7 @@
 .foot__support {
   display: grid;
   gap: 4px;
+  align-content: start;
 }
 
 .foot__support .label {

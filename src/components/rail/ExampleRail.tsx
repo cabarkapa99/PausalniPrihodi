@@ -97,12 +97,16 @@ export function ExampleRail({ referenceDate, hook, action, overHref }: Props) {
     announce(readingsSentence(readings));
   }, [announce, readings]);
 
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
+
   const onBracket = useCallback(
     (edge: number, settled: boolean) => {
       setEnd(edge);
       setStopped(false);
       if (settled) {
-        pendingAnnounce.current = true;
+        const year = Number(today.slice(0, 4));
+        announce(readingsSentence(readingsFor(itemsRef.current, year, windowEndAt(firstMonthFor(today), edge))));
         try {
           window.localStorage.setItem(STORAGE_KEY, addMonths(firstMonthFor(today), edge - 1));
         } catch {
@@ -110,7 +114,7 @@ export function ExampleRail({ referenceDate, hook, action, overHref }: Props) {
         }
       }
     },
-    [today],
+    [announce, today],
   );
 
   const onAmount = useCallback((id: string, amountRsd: number) => {

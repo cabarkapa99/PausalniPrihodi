@@ -80,10 +80,10 @@ export default async function PricingPage() {
 
         {pricing.footnote ? <p className="pricing__footnote">{pricing.footnote}</p> : null}
 
-        <div className="pricing__how">
-          {pricing.explanation.map((block) => (
-            <section key={block.title} className="window" aria-labelledby={`kako-${block.title}`}>
-              <h2 id={`kako-${block.title}`}>{block.title}</h2>
+        <div className="pricing__how window ledger">
+          {pricing.explanation.map((block, index) => (
+            <section key={block.title} className="ledger__row" aria-labelledby={`kako-${index}`}>
+              <h2 id={`kako-${index}`}>{block.title}</h2>
               <div className="text">
                 <Paragraphs text={block.body} />
               </div>

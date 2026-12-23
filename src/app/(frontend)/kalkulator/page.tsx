@@ -68,11 +68,13 @@ export default async function CalculatorPage({ searchParams }: Props) {
           <h2 id="kako-racuna" className="method__title display">
             {calculator.methodTitle}
           </h2>
-          <div className="method__blocks">
+          <div className="window ledger">
             {calculator.explanation.map((block) => (
-              <div key={block.title} className="window method__block text">
-                <h3 className="label">{block.title}</h3>
-                <Paragraphs text={block.body} />
+              <div key={block.title} className="ledger__row">
+                <h3>{block.title}</h3>
+                <div className="text">
+                  <Paragraphs text={block.body} />
+                </div>
               </div>
             ))}
           </div>

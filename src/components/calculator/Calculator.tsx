@@ -56,13 +56,11 @@ const ui = calculatorUi;
 
 const withKeys = (rows: CalculatorRow[], start = 0): Row[] => rows.map((row, index) => ({ ...row, key: `r${start + index}` }));
 
-/** A few invoices from the last 12 months of the strip's example year. */
+/** The eight latest invoices of the strip's example year. */
 function exampleRows(today: CalendarDate): CalculatorRow[] {
-  const first = firstMonthFor(today);
-  const cutoff = windowEndAt(first, MIN_END);
   return exampleItems(today)
-    .filter((item) => item.date > cutoff)
     .sort((a, b) => (a.date < b.date ? -1 : 1))
+    .slice(-8)
     .map((item) =>
       item.foreign
         ? { date: item.date, amount: "1.800", currency: "EUR", rate: "117,2", client: "foreign", countsTowardRolling: false }
@@ -411,7 +409,7 @@ export function Calculator(props: Props) {
                           ))}
                         </select>
                       </div>
-                      <div className={`calc__field calc__field--rate${foreignCurrency ? "" : " is-idle"}`}>
+                      <div className="calc__field calc__field--rate">
                         <label htmlFor={`${id}-r`}>{ui.fields.rate}</label>
                         <input
                           id={`${id}-r`}
@@ -419,9 +417,8 @@ export function Calculator(props: Props) {
                           name={`r${index}`}
                           inputMode="decimal"
                           autoComplete="off"
-                          placeholder={formatRate(117.2)}
+                          placeholder={foreignCurrency ? formatRate(117.2) : undefined}
                           value={row.rate}
-                          disabled={!foreignCurrency}
                           aria-invalid={problems.includes("rate") || undefined}
                           aria-describedby={problems.length ? errorId : undefined}
                           onChange={(event) => update(row.key, { rate: event.target.value })}
