@@ -8,6 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
     "payload": "payload",
     "payload:importmap": "payload generate:importmap --config payload.config.mjs",
     "seed": "tsx scripts/seed-payload.mjs"
@@ -39,7 +41,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4.1.0",
-    "@types/node": "^20",
+    "@types/node": "^22",
     "@types/nodemailer": "^7.0.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -49,6 +51,7 @@
     "sass": "^1.87.0",
     "tailwindcss": "^4.1.0",
     "tsx": "^4.21.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   }
 }
