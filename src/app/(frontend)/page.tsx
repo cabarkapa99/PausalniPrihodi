@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import logo from "@/assets/logos/logo.png";
 import {
   ActionField,
+  QuickAction,
   ClosingSection,
   ContactSection,
   FaqSection,
@@ -82,6 +83,7 @@ export default async function Home() {
             overHref={overHref}
             hook={<HookWindow landing={landing} />}
             action={<ActionField landing={landing} signUp={links.signUp} />}
+            quick={<QuickAction landing={landing} signUp={links.signUp} />}
           />
         </section>
         <InvoiceSection section={section("faktura")} />

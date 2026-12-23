@@ -23,9 +23,14 @@
   .guides > .window,
   .guides > .guides__soon,
   .lost > .window,
-  .read > .read__side,
-  .guides > .read__side,
   .pricing > .window {
+    grid-column: 1 / -1;
+    margin-inline: var(--phone-gap);
+  }
+
+  /* Orange fields may bleed. */
+  .read > .read__side,
+  .guides > .read__side {
     grid-column: 1 / -1;
     margin-inline: 0;
     border-radius: 0;
@@ -488,7 +493,11 @@
 }
 
 @media (max-width: 699px) {
-  .plan > .plan__features,
+  .plan > .plan__features {
+    grid-column: 1 / -1;
+    margin-inline: var(--phone-gap);
+  }
+
   .plan > .plan__act {
     grid-column: 1 / -1;
     margin-inline: 0;

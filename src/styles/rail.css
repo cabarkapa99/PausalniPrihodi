@@ -432,7 +432,7 @@
 }
 
 .strip--compact .strip__below {
-  height: 18px;
+  height: 24px;
 }
 
 .strip__year-span {
@@ -679,7 +679,7 @@
 
 @media (max-width: 699px) {
   .readings .reading__big {
-    font-size: calc(100cqi / 4.3);
+    font-size: calc(100cqi / 4.55);
   }
 
   .reading {

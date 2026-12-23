@@ -45,8 +45,12 @@
 
 @media (max-width: 699px) {
   .calc > .calc__form,
-  .calc > .calc__results,
   .method > .window {
+    grid-column: 1 / -1;
+    margin-inline: var(--phone-gap);
+  }
+
+  .calc > .calc__results {
     grid-column: 1 / -1;
     margin-inline: 0;
     border-radius: 0;

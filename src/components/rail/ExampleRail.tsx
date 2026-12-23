@@ -38,6 +38,8 @@ type Props = {
   hook: ReactNode;
   /** The orange field with the primary action. */
   action: ReactNode;
+  /** The compact action under the hook on phones. */
+  quick?: ReactNode;
   overHref: string | null;
 };
 
@@ -45,7 +47,7 @@ const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** The first viewport: hook, the action, the readings, the strip with the example year, drafts on pins. */
-export function ExampleRail({ referenceDate, hook, action, overHref }: Props) {
+export function ExampleRail({ referenceDate, hook, action, quick, overHref }: Props) {
   const [today, setToday] = useState(referenceDate);
   const initial = useMemo(() => applyStored(referenceDate, null), [referenceDate]);
   const [items, setItems] = useState(initial.items);
@@ -162,6 +164,8 @@ export function ExampleRail({ referenceDate, hook, action, overHref }: Props) {
   return (
     <>
       <div className="stage__hook">{hook}</div>
+
+      {quick ? <div className="stage__quick">{quick}</div> : null}
 
       <div className="stage__action">{action}</div>
 

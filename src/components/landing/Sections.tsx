@@ -35,6 +35,22 @@ export function HookWindow({ landing }: { landing: LandingContent }) {
   );
 }
 
+/**
+ * On phones the opening carries the action too: a slim orange field with a compact plate, directly
+ * under the hook (hidden from 700 px, where the full field sits beside the hook).
+ */
+export function QuickAction({ landing, signUp }: { landing: LandingContent; signUp: string }) {
+  return (
+    <div className="quick-action field--orange">
+      <a className="action action--plate action--compact" href={signUp}>
+        {landing.primaryActionLabel}
+        <ArrowMark />
+      </a>
+      <p className="quick-action__note">{landing.primaryActionNote}</p>
+    </div>
+  );
+}
+
 /** The orange field on the right third: the primary action, the line under it, the quiet second action. */
 export function ActionField({
   landing,
