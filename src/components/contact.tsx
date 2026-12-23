@@ -1,11 +1,13 @@
 "use client"
 
-import { useState } from "react"
+import Link from "next/link"
+import { useEffect, useRef, useState } from "react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Mail, Send } from "lucide-react"
+import { CONTACT_LIMITS, HONEYPOT_FIELD } from "@/lib/contact-form"
 // Props of this section. Kept here while the redesign replaces the component.
 export type ContactInfoData = {
   heading: string
@@ -21,6 +23,11 @@ type ContactStatus = {
 export function Contact({ heading, subheading, email }: ContactInfoData) {
   const [status, setStatus] = useState<ContactStatus>({ type: "idle" })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  // When the form became usable; the server ignores messages sent within seconds of that.
+  const shownAt = useRef(0)
+  useEffect(() => {
+    shownAt.current = Date.now()
+  }, [])
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -32,6 +39,8 @@ export function Contact({ heading, subheading, email }: ContactInfoData) {
       email: String(form.get("email") || ""),
       subject: String(form.get("subject") || ""),
       message: String(form.get("message") || ""),
+      [HONEYPOT_FIELD]: String(form.get(HONEYPOT_FIELD) || ""),
+      elapsedMs: shownAt.current ? Date.now() - shownAt.current : 0,
     }
 
     setIsSubmitting(true)
@@ -51,6 +60,7 @@ export function Contact({ heading, subheading, email }: ContactInfoData) {
       }
 
       formElement.reset()
+      shownAt.current = Date.now()
       setStatus({
         type: "success",
         message: data.message || "Poruka je uspešno poslata.",
@@ -124,6 +134,8 @@ export function Contact({ heading, subheading, email }: ContactInfoData) {
                     id="name"
                     name="name"
                     required
+                    maxLength={CONTACT_LIMITS.name}
+                    autoComplete="name"
                     disabled={isSubmitting}
                     placeholder="Marko Petrovic"
                   />
@@ -140,6 +152,8 @@ export function Contact({ heading, subheading, email }: ContactInfoData) {
                     name="email"
                     type="email"
                     required
+                    maxLength={CONTACT_LIMITS.email}
+                    autoComplete="email"
                     disabled={isSubmitting}
                     placeholder="marko@primer.rs"
                   />
@@ -156,6 +170,7 @@ export function Contact({ heading, subheading, email }: ContactInfoData) {
                   id="subject"
                   name="subject"
                   required
+                  maxLength={CONTACT_LIMITS.subject}
                   disabled={isSubmitting}
                   placeholder="Npr. Pitanje o Pro planu"
                 />
@@ -171,10 +186,16 @@ export function Contact({ heading, subheading, email }: ContactInfoData) {
                   id="message"
                   name="message"
                   required
+                  maxLength={CONTACT_LIMITS.message}
                   disabled={isSubmitting}
                   rows={4}
                   placeholder="Opišite vaše pitanje ili predlog..."
                 />
+              </div>
+              {/* Honeypot: hidden from people and assistive technology; bots fill it in. */}
+              <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                <label htmlFor={HONEYPOT_FIELD}>{"Ne popunjavajte ovo polje"}</label>
+                <input id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
               </div>
               <Button
                 type="submit"
@@ -185,17 +206,22 @@ export function Contact({ heading, subheading, email }: ContactInfoData) {
                 <Send className="size-4" />
                 {isSubmitting ? "Slanje..." : "Pošalji poruku"}
               </Button>
-              {status.message ? (
-                <p
-                  className={`text-center text-sm ${
-                    status.type === "success" ? "text-primary" : "text-destructive"
-                  }`}
-                >
-                  {status.message}
-                </p>
-              ) : null}
+              {/* Always rendered, so screen readers announce the result when it appears. */}
+              <p
+                role="status"
+                aria-live="polite"
+                className={`text-center text-sm ${
+                  status.type === "success" ? "text-primary" : "text-destructive"
+                }`}
+              >
+                {status.message ?? ""}
+              </p>
               <p className="text-center text-xs text-muted-foreground">
-                {"Vaši podaci su bezbedni i nikada ih ne delimo sa trećim stranama."}
+                {"Slanjem poruke pristajete da vaše podatke koristimo samo da bismo vam odgovorili, kako je opisano u "}
+                <Link href="/privacy" className="underline underline-offset-2">
+                  {"Politici privatnosti"}
+                </Link>
+                {"."}
               </p>
             </form>
           </div>

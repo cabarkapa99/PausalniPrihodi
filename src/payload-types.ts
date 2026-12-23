@@ -190,6 +190,10 @@ export interface ContactSubmission {
   email: string;
   subject: string;
   message: string;
+  /**
+   * Prazno znači da email nije poslat (SMTP nije podešen ili slanje nije uspelo).
+   */
+  notifiedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -405,6 +409,7 @@ export interface ContactSubmissionsSelect<T extends boolean = true> {
   email?: T;
   subject?: T;
   message?: T;
+  notifiedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
