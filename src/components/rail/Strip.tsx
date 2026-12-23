@@ -38,7 +38,11 @@ export type StripProps = {
   onBracket: (stop: number, settled: boolean) => void;
   /** Accessible name of the strip region. */
   label: string;
-  /** Tag under the strip, e.g. PRIMER. */
+  /**
+   * The label for example figures, e.g. PRIMER. It stays in view at every width and scroll
+   * position: above the scroller (before the drag cue) below 1100 px, in the bracket's bar from
+   * 1100 px, where the whole strip fits and the bar is always on screen. CSS shows one of the two.
+   */
   tag?: string;
   /** Show the folded flag on the bracket: where the visitor stopped last time. */
   stopped?: boolean;
@@ -365,12 +369,21 @@ export function Strip(props: StripProps) {
         {editable ? `${rail.help.edit} ` : ""}
         {rail.help.dragKeys}
       </p>
-      {dragCue ? (
-        <p className={`strip__cue${moved || stopped ? " is-done" : ""}`} aria-hidden="true">
-          <ChevronMark direction="left" />
-          {dragCue}
-          <ChevronMark />
-        </p>
+      {dragCue || tag ? (
+        <div className="strip__head">
+          {tag ? (
+            <span className="example-tag strip__head-tag" aria-hidden="true">
+              {tag}
+            </span>
+          ) : null}
+          {dragCue ? (
+            <p className={`strip__cue${moved || stopped ? " is-done" : ""}`} aria-hidden="true">
+              <ChevronMark direction="left" />
+              {dragCue}
+              <ChevronMark />
+            </p>
+          ) : null}
+        </div>
       ) : null}
       <div className="strip__scroller" ref={scrollerRef}>
         <div className="strip__track" ref={trackRef}>
@@ -399,6 +412,11 @@ export function Strip(props: StripProps) {
               onPointerCancel={endDrag}
             >
               <span className="bracket__label">
+                {tag ? (
+                  <span className="example-tag bracket__tag" aria-hidden="true">
+                    {tag}
+                  </span>
+                ) : null}
                 {stopped ? (
                   <span className="bracket__stopped">
                     <FlagMark />
@@ -548,7 +566,6 @@ export function Strip(props: StripProps) {
                 {rail.legend.today.label} {formatDate(today).replace(/\s?\d{4}\.$/, "")}
               </span>
             ) : null}
-            {tag ? <span className="strip__tag">{tag}</span> : null}
             {thisYearStart >= 0 ? (
               <span
                 className="strip__year-span"

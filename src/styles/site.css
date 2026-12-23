@@ -186,8 +186,20 @@
     margin-top: 10px;
   }
 
-  .stage .strip__cue {
+  .stage .strip__head {
     margin-bottom: 4px;
+    padding-inline: 16px;
+  }
+
+  .stage .strip__cue {
+    letter-spacing: 0.02em;
+    font-size: 0.75rem;
+  }
+
+  /* The opening already carries the plate; lower down the field keeps only its note and the
+     calculator link, so each screenful has one solid action. */
+  .stage__action .action--plate {
+    display: none;
   }
 }
 
@@ -496,6 +508,28 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+.sample__caption {
+  margin-top: 10px;
+}
+
+/* The link covers the whole plate, so a tap anywhere on it opens the image. */
+.sample__open::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: var(--r-window);
+}
+
+.sample__open:focus-visible {
+  outline: none;
+}
+
+.sample__open:focus-visible::after {
+  outline: 3px solid var(--black);
+  outline-offset: 4px;
 }
 
 /* Faktura: dense. The invoice sample on an orange field, like film on a light table. */
@@ -1207,13 +1241,25 @@
   }
 
   .stage__readings {
-    margin-top: 12px;
+    margin-top: 10px;
   }
 
-  .strip__cue {
-    padding-inline: 16px;
-    letter-spacing: 0.02em;
-    font-size: 0.75rem;
+  /* The example label takes its own line above the drag cue here; the rest closes up to pay for it. */
+  .stage > .stage__quick {
+    margin-top: 4px;
+  }
+
+  .quick-action {
+    padding-block: 6px;
+  }
+
+  .quick-action .action--compact {
+    min-height: 44px;
+    padding-block: 8px;
+  }
+
+  .stage > .strip {
+    margin-top: 8px;
   }
 
   .readings {

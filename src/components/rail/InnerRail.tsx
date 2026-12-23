@@ -50,6 +50,7 @@ export function InnerRail({ referenceDate, calculatorLabel }: { referenceDate: C
   return (
     <div className="inner-rail">
       <div className="inner-rail__readings">
+        <span className="example-tag inner-rail__tag">{rail.example.tag}</span>
         <p className="inner-rail__reading">
           <span className="label">{fill(rail.readings.yearShort, { godina: readings.year.year })}</span>
           <span className="inner-rail__pair">
@@ -87,7 +88,6 @@ export function InnerRail({ referenceDate, calculatorLabel }: { referenceDate: C
         stops={stops}
         onBracket={onBracket}
         label={fill(rail.sr.strip, { od: monthGenitive(first), do: monthGenitive(addMonths(first, 23)) })}
-        tag={rail.example.tag}
         stopped={state.stopped}
       />
     </div>

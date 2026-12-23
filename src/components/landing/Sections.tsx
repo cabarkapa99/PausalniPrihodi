@@ -78,6 +78,8 @@ export function ActionField({
 
 // The invoice sample is the app's own output: its "Minimal" template rendered with invented data
 // (provenance in src/assets/primer/faktura-minimal.webp.json). The alt text carries its content.
+const INVOICE_OPEN = "Otvori fakturu u punoj veličini";
+
 const INVOICE_ALT =
   "Primer fakture iz aplikacije, izgled Minimalan, sa izmišljenim podacima. Faktura broj 11/2026, datum 30. novembar 2026, rok plaćanja 15. decembar 2026, period 1. do 30. novembar 2026. Izdavalac Studio Primer PR, Beograd, PIB 123456789, matični broj 12345678. Primalac Firma Test d.o.o., Novi Sad, PIB 987654321. Stavke: izrada veb-sajta, faza 2, 40 sati po 4.500,00 RSD, ukupno 180.000,00 RSD; održavanje servera, 1 mesec, 20.000,00 RSD. Ukupno za plaćanje 200.000,00 RSD. Podaci za uplatu: Primer banka a.d., račun 000-0000000000000-00. NBS IPS QR kod, ovde nacrtan primer koji se ne može skenirati. Napomena: nije u sistemu PDV-a po članu 33. Zakona o PDV-u. U uglu natpis pausalni-prihodi.com, kao na besplatnom planu.";
 
@@ -111,6 +113,13 @@ export function InvoiceSection({ section }: SectionProps) {
               placeholder="empty"
             />
           </div>
+          {/* The plate is small on a phone: the whole plate opens the image at full size. */}
+          <figcaption className="sample__caption">
+            <a className="cue sample__open" href={invoiceSample.src}>
+              {INVOICE_OPEN}
+              <ChevronMark />
+            </a>
+          </figcaption>
         </figure>
       </div>
     </section>
