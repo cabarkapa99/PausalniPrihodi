@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T00:00:00.000Z",
+  "title": "Design System: Paušalni Prihodi",
+  "extensions": {
+    "colorMeta": {
+      "orange": {
+        "role": "primary",
+        "displayName": "Tape-Flag Orange",
+        "canonical": "#ff6113",
+        "tonalRamp": [
+          "#2b0d00",
+          "#5c1e00",
+          "#8f3000",
+          "#c44400",
+          "#ff6113",
+          "#ff8a50",
+          "#ffb590",
+          "#ffe1d1"
+        ],
+        "note": "The ramp is synthesized for the panel only. The system uses the one value; no tint or shade of orange exists in the build."
+      },
+      "black": {
+        "role": "neutral",
+        "displayName": "Bench Black",
+        "canonical": "#000",
+        "tonalRamp": [
+          "#000000",
+          "#1f1f1f",
+          "#3d3d3d",
+          "#5c5c5c",
+          "#8a8a8a",
+          "#b8b8b8",
+          "#dedede",
+          "#ffffff"
+        ],
+        "note": "Ramp synthesized for the panel only. The build has no greys."
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Punched White",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "#000000",
+          "#1f1f1f",
+          "#3d3d3d",
+          "#5c5c5c",
+          "#8a8a8a",
+          "#b8b8b8",
+          "#dedede",
+          "#ffffff"
+        ],
+        "note": "Ramp synthesized for the panel only."
+      },
+      "ink-soft-on-black": {
+        "role": "neutral",
+        "displayName": "Soft ink on black",
+        "canonical": "rgb(255 255 255 / 0.72)",
+        "tonalRamp": [
+          "#000000",
+          "#1f1f1f",
+          "#3d3d3d",
+          "#5c5c5c",
+          "#8a8a8a",
+          "#b8b8b8",
+          "#dedede",
+          "#ffffff"
+        ]
+      },
+      "ink-soft-on-white": {
+        "role": "neutral",
+        "displayName": "Soft ink on white",
+        "canonical": "rgb(0 0 0 / 0.68)",
+        "tonalRamp": [
+          "#000000",
+          "#1f1f1f",
+          "#3d3d3d",
+          "#5c5c5c",
+          "#8a8a8a",
+          "#b8b8b8",
+          "#dedede",
+          "#ffffff"
+        ]
+      },
+      "ink-soft-on-orange": {
+        "role": "neutral",
+        "displayName": "Soft ink on orange",
+        "canonical": "rgb(0 0 0 / 0.78)",
+        "tonalRamp": [
+          "#000000",
+          "#1f1f1f",
+          "#3d3d3d",
+          "#5c5c5c",
+          "#8a8a8a",
+          "#b8b8b8",
+          "#dedede",
+          "#ffffff"
+        ],
+        "note": "Secondary text inside an orange field (.soft there): black at 78 %, about 5.5:1 on orange."
+      },
+      "rule-on-white": {
+        "role": "neutral",
+        "displayName": "Rule on white",
+        "canonical": "rgb(0 0 0 / 0.18)",
+        "tonalRamp": [
+          "#000000",
+          "#1f1f1f",
+          "#3d3d3d",
+          "#5c5c5c",
+          "#8a8a8a",
+          "#b8b8b8",
+          "#dedede",
+          "#ffffff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display, fitted",
+        "purpose": "Headings on film or in a window; size is the container width divided by the text's width in ems (src/lib/fit.ts), capped by --fit-max. Durable."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles that are not fitted. Durable."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Headings inside running text. Durable."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Every amount, in tabular lining figures. Durable."
+      },
+      "numeral-reading": {
+        "displayName": "Numeral, reading",
+        "purpose": "The two 'left of the limit' figures. This size belongs to the marketing site only."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy in windows and on black."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Guides and legal text, about 70 characters a line."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Names of readings, fields, rows and groups, and controls set as labels (navigation, cues, tools)."
+      },
+      "label-small": {
+        "displayName": "Label, small",
+        "purpose": "Edge print on the film. The smallest size in the system."
+      },
+      "label-tag": {
+        "displayName": "Tag",
+        "purpose": "Text on a tag stuck onto something (PRIMER, DANAS, NACRT)."
+      },
+      "label-note": {
+        "displayName": "Note",
+        "purpose": "Sentence-case remarks in the label face: periods, meta lines, the note beside the plate."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Plate and outline actions."
+      },
+      "cue": {
+        "displayName": "Cue",
+        "purpose": "Quiet links set as labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ring-selected-mark",
+        "value": "0 0 0 2px #fff",
+        "purpose": "The invoice whose amount is being shown."
+      },
+      {
+        "name": "ring-edge-on-film",
+        "value": "0 0 0 2px #000",
+        "purpose": "The inline editor over the film; the bracket's posts use 1.5px."
+      },
+      {
+        "name": "ring-frame-hover",
+        "value": "inset 0 0 0 1px rgb(255 255 255 / 0.55)",
+        "purpose": "An editable frame under the pointer."
+      }
+    ],
+    "motion": [
+      {
+        "name": "bracket-settle",
+        "value": "spring: stiffness 320, damping ratio 0.78; release target = position + velocity * 0.18 s, snapped to the nearest stop",
+        "purpose": "Scrub and settle: the bracket keeps its velocity and rests exactly on a frame edge (src/components/rail/Strip.tsx)."
+      },
+      {
+        "name": "swing",
+        "value": "1150ms cubic-bezier(0.25, 0.7, 0.3, 1); rotate 0, 8, -5.5, 3, -1.2, 0 deg",
+        "purpose": "A hung draft swings once from its pin and damps."
+      },
+      {
+        "name": "mark-settle",
+        "value": "520ms cubic-bezier(0.2, 0.8, 0.2, 1); translateY(-10px) rotate(-6deg) to rest",
+        "purpose": "A new mark drops onto its frame."
+      },
+      {
+        "name": "ease-bench",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Small transforms: arrows, chevrons, marks; 160 to 200ms."
+      },
+      {
+        "name": "swap",
+        "value": "120ms to 140ms ease-out",
+        "purpose": "Background and text colour swaps on hover and press."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition durations 0.01ms; bracket steps stop by stop, no glide",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-phone",
+        "value": "max 379px"
+      },
+      {
+        "name": "tablet",
+        "value": "700px"
+      },
+      {
+        "name": "desktop",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Plate (primary action)",
+      "kind": "button",
+      "refersTo": "action-plate",
+      "description": "Solid black plate on an orange field. Only for opening an account; one per screenful.",
+      "html": "<div class=\"ds-field\"><a class=\"ds-plate\" href=\"#\">Otvori besplatan nalog <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a></div>",
+      "css": ".ds-field{background:var(--orange, #ff6113);padding:20px 24px;border-radius:2px;display:inline-block;} .ds-plate{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:800;line-height:1;letter-spacing:0.01em;text-transform:uppercase;text-decoration:none;border-radius:12px;cursor:pointer;transition:background-color 140ms ease-out,color 140ms ease-out;min-height:58px;padding:12px 20px 12px 22px;border:0;background:var(--black, #000);color:var(--white, #fff);font-size:clamp(1.5rem,0.9vw + 1rem,2rem);white-space:nowrap;} .ds-plate svg{width:0.85em;height:0.85em;flex:none;transition:transform 180ms cubic-bezier(0.2,0.8,0.2,1);} .ds-plate:hover,.ds-plate:active{color:var(--orange, #ff6113);} .ds-plate:hover svg{transform:translateX(4px);} .ds-plate:focus-visible{outline:3px solid var(--black, #000);outline-offset:3px;}"
+    },
+    {
+      "name": "Outline action",
+      "kind": "button",
+      "refersTo": "action-outline",
+      "description": "Secondary action: black on orange or white; on the black ground it turns white.",
+      "html": "<div class=\"ds-field-b\"><a class=\"ds-outline\" href=\"#\">Pređi na Pro <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a></div>",
+      "css": ".ds-field-b{background:var(--orange, #ff6113);padding:20px 24px;border-radius:2px;display:inline-block;} .ds-outline{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:800;line-height:1;letter-spacing:0.01em;text-transform:uppercase;text-decoration:none;border-radius:12px;cursor:pointer;transition:background-color 140ms ease-out,color 140ms ease-out;min-height:48px;padding:8px 18px 8px 20px;border:2px solid var(--black, #000);color:var(--black, #000);font-size:clamp(1.25rem,0.6vw + 1rem,1.5rem);} .ds-outline svg{width:0.85em;height:0.85em;flex:none;transition:transform 180ms cubic-bezier(0.2,0.8,0.2,1);} .ds-outline:hover,.ds-outline:active{background:var(--black, #000);color:var(--white, #fff);} .ds-outline:hover svg{transform:translateX(4px);} .ds-outline:focus-visible{outline:3px solid var(--black, #000);outline-offset:3px;}"
+    },
+    {
+      "name": "Cue and tool",
+      "kind": "button",
+      "refersTo": "cue",
+      "description": "A quiet link set as a label, and the small bench control (reset, remove, return).",
+      "html": "<div class=\"ds-bench\"><a class=\"ds-cue\" href=\"#\">Izračunaj svoj limit <svg viewBox='0 0 12 12' fill='none' aria-hidden='true'><path d='M4 2l4 4-4 4' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a><button class=\"ds-tool\" type=\"button\">Vrati primer</button></div>",
+      "css": ".ds-bench{background:var(--black, #000);color:var(--white, #fff);padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:24px;} .ds-cue{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;font-family:var(--font-label, 'Sofia Sans Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:0.9375rem;letter-spacing:0.06em;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:0.3em;} .ds-cue svg{width:14px;height:14px;} .ds-tool{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;background:none;color:inherit;border:1.5px solid currentColor;border-radius:8px;font-family:var(--font-label, 'Sofia Sans Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:0.8125rem;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:background-color 120ms ease-out,color 120ms ease-out;} .ds-tool:hover{background:var(--white, #fff);border-color:var(--white, #fff);color:var(--black, #000);} .ds-cue:focus-visible,.ds-tool:focus-visible{outline:3px solid var(--orange, #ff6113);outline-offset:3px;}"
+    },
+    {
+      "name": "Window",
+      "kind": "card",
+      "refersTo": "window",
+      "description": "White punched window for running copy; ledger rows inside, no cards.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-window\"><p class=\"ds-window-lead\">Sve što vam treba za fakture i limite.</p><ul class=\"ds-window-list\"><li>KPO knjiga: izvoz u PDF i CSV</li><li>NBS IPS QR kod na fakturama u dinarima</li></ul></div></div>",
+      "css": ".ds-ground{background:var(--black, #000);padding:24px;} .ds-window{background:var(--white, #fff);color:var(--black, #000);border-radius:12px;padding:clamp(16px,1.6vw + 8px,32px);max-width:36em;font-family:var(--font-text, 'Sofia Sans'), Arial, sans-serif;font-size:1rem;line-height:1.6;} .ds-window-lead{margin:0;font-weight:600;} .ds-window-list{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:2px solid var(--black, #000);display:grid;gap:8px;} .ds-window-list li{position:relative;padding-left:30px;line-height:1.45;} .ds-window-list li::before{content:'';position:absolute;left:0;top:0.45em;width:22px;height:6px;border-radius:1.5px;background:var(--orange, #ff6113);}"
+    },
+    {
+      "name": "Splice (heading on film)",
+      "kind": "custom",
+      "refersTo": "field-orange",
+      "description": "A section heading on a piece of the strip: orange field, black perforations, fitted display type.",
+      "html": "<div class=\"ds-ground-s\"><div class=\"ds-splice\"><h2>Dva limita</h2></div></div>",
+      "css": ".ds-ground-s{background:var(--black, #000);padding:24px;} .ds-splice{position:relative;display:inline-block;min-width:260px;padding:20px 22px 18px;border-radius:2px;background:var(--orange, #ff6113);color:var(--black, #000);} .ds-splice::before,.ds-splice::after{content:'';position:absolute;left:0;right:0;height:9px;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='9' viewBox='0 0 15 9'%3E%3Crect x='3.5' y='1.5' width='8' height='6' rx='1.6' fill='%23000'/%3E%3C/svg%3E\");background-size:15px 9px;background-repeat:repeat-x;} .ds-splice::before{top:2px;} .ds-splice::after{bottom:2px;} .ds-splice h2{margin:0;font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:800;font-size:3.5rem;line-height:0.95;letter-spacing:-0.005em;text-transform:uppercase;}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Amount field inside a window. Invalid is a dashed border, never red.",
+      "html": "<div class=\"ds-ground-i\"><div class=\"ds-form\"><label class=\"ds-label\" for=\"ds-a\">Iznos</label><input class=\"ds-input\" id=\"ds-a\" inputmode=\"decimal\" value=\"250.000\"><label class=\"ds-label\" for=\"ds-b\">Iznos (neispravan)</label><input class=\"ds-input\" id=\"ds-b\" aria-invalid=\"true\" value=\"25o.000\"></div></div>",
+      "css": ".ds-ground-i{background:var(--black, #000);padding:24px;} .ds-form{display:grid;gap:6px;max-width:15.5rem;padding:12px;border-radius:8px;background:var(--white, #fff);color:var(--black, #000);} .ds-label{font-family:var(--font-label, 'Sofia Sans Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;} .ds-input{width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--black, #000);border-radius:6px;background:var(--white, #fff);color:var(--black, #000);font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums;caret-color:var(--black, #000);} .ds-input[aria-invalid='true']{border-style:dashed;} .ds-input:focus-visible{outline:3px solid var(--black, #000);outline-offset:3px;}"
+    },
+    {
+      "name": "Head navigation",
+      "kind": "nav",
+      "refersTo": "label",
+      "description": "Monogram window and links set like frame labels, each behind an orange frame line.",
+      "html": "<nav class=\"ds-head\"><span class=\"ds-monogram\">pp.</span><a href=\"#\">Cene</a><a href=\"#\">Kalkulator</a><a href=\"#\">Vodiči</a><a href=\"#\">Prijava</a></nav>",
+      "css": ".ds-head{display:flex;align-items:center;gap:20px;height:64px;padding:0 24px;background:var(--black, #000);color:var(--white, #fff);} .ds-monogram{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:var(--white, #fff);color:var(--black, #000);font-family:var(--font-text, 'Sofia Sans'), Arial, sans-serif;font-weight:800;font-size:1.125rem;} .ds-head a{position:relative;display:flex;align-items:center;height:100%;padding-inline:16px;color:inherit;font-family:var(--font-label, 'Sofia Sans Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:0.9375rem;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;} .ds-head a::before{content:'';position:absolute;left:0;top:50%;width:2px;height:16px;margin-top:-8px;background:var(--orange, #ff6113);} .ds-head a:hover{color:var(--orange, #ff6113);} .ds-head a:focus-visible{outline:3px solid var(--orange, #ff6113);outline-offset:3px;}"
+    },
+    {
+      "name": "Frame with marks",
+      "kind": "custom",
+      "refersTo": "mark-issued",
+      "description": "One month frame of the strip: edge print, total, a paid invoice (cross), an issued one (band) and one to a foreign company (notch).",
+      "html": "<div class=\"ds-film\"><div class=\"ds-frame\"><span class=\"ds-edge\">MAJ</span><div class=\"ds-frame-window\"><span class=\"ds-total\">750.960</span><span class=\"ds-mark\"><svg class='ds-cross' viewBox='0 0 14 14' fill='none' aria-hidden='true'><path d='M2.2 2.6c2.8 2.6 6.1 6.1 9.5 9.1M11.9 2.1C9.1 5 5.8 8.4 2.3 11.8' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg></span><span class=\"ds-mark\"></span><span class=\"ds-mark ds-mark-foreign\"></span></div></div></div>",
+      "css": ".ds-film{display:inline-block;background:var(--orange, #ff6113);padding:0 6px;} .ds-frame{position:relative;width:60px;padding:22px 3px 18px;} .ds-edge{position:absolute;left:5px;top:11px;font-family:var(--font-label, 'Sofia Sans Condensed'), 'Arial Narrow', sans-serif;font-weight:750;font-size:0.6875rem;line-height:1;letter-spacing:0.08em;color:var(--black, #000);} .ds-frame-window{display:flex;flex-direction:column;gap:4px;height:76px;padding:6px 4px 4px;border-radius:2px;background:var(--black, #000);} .ds-total{font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:0.8125rem;line-height:1;color:var(--white, #fff);font-variant-numeric:tabular-nums;} .ds-mark{position:relative;display:block;height:16px;border-radius:1.5px;background:var(--orange, #ff6113);color:var(--black, #000);} .ds-mark-foreign{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,6px 50%);} .ds-cross{position:absolute;top:2px;left:50%;width:12px;height:12px;margin-left:-6px;}"
+    },
+    {
+      "name": "Reading",
+      "kind": "custom",
+      "refersTo": "numeral-reading",
+      "description": "One limit read off the strip: name, limit, used, and the amount left as the large figure. Shown at the marketing site's size.",
+      "html": "<div class=\"ds-ground-r\"><div class=\"ds-reading\"><div class=\"ds-reading-head\"><span class=\"ds-reading-name\">GODINA 2026</span><span class=\"ds-reading-limit\">LIMIT 6.000.000</span></div><div class=\"ds-reading-used\"><span>ISKORIŠĆENO</span><b>4.543.840</b></div><span class=\"ds-reading-left\">PREOSTALO RSD</span><span class=\"ds-reading-big\">1.456.160</span></div></div>",
+      "css": ".ds-ground-r{background:var(--black, #000);color:var(--white, #fff);padding:24px;} .ds-reading{container-type:inline-size;max-width:420px;padding-top:8px;border-top:2px solid var(--white, #fff);} .ds-reading-head,.ds-reading-used{display:flex;align-items:baseline;justify-content:space-between;gap:10px;} .ds-reading-name{font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:800;font-size:1.375rem;letter-spacing:0.02em;line-height:1;} .ds-reading-limit,.ds-reading-left{color:var(--orange, #ff6113);font-family:var(--font-label, 'Sofia Sans Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:0.06em;} .ds-reading-used{margin-top:6px;padding-bottom:4px;border-bottom:1px solid rgb(255 255 255 / 0.28);font-family:var(--font-label, 'Sofia Sans Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:0.8125rem;letter-spacing:0.06em;} .ds-reading-used b{font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:700;font-size:1.625rem;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums lining-nums;} .ds-reading-left{display:block;margin-top:6px;font-size:0.8125rem;} .ds-reading-big{display:block;font-family:var(--font-display, 'Sofia Sans Extra Condensed'), 'Arial Narrow', sans-serif;font-weight:800;font-variant-numeric:tabular-nums lining-nums;font-size:min(calc(100cqi / 3.78),9rem);line-height:0.86;letter-spacing:-0.01em;white-space:nowrap;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Traka: the year as one strip of film",
+    "overview": "A paušalac's year is drawn as one strip of film on a cutting bench. Months are frames, invoices are pieces of tape stuck on frames, and the two legal limits are numbers read off the strip. The whole system is built from what lies on such a bench: black ground, orange film with coarse grain, white windows punched through to hold copy, pins, tape, flags and grease-pencil marks. There is one ink and one type family, so rank comes from width (how many frame cells a thing spans) and from the fitted size of its type, never from a second colour or a decorative effect.\n\nThe system is dense and flat. Nothing floats, glows, blurs or fades in. What moves is physical: the bracket slides along the film and settles on a frame edge, a hung draft swings once and comes to rest, a new mark drops onto its frame. Status is drawn, not tinted: a cross, a notch, a punched corner, a flag, a pin. The mood is calm and exact, in keeping with a product that reduces worry about tax limits and never sells with fear.\n\nThis record was written from the build at commit 3babb63 (marketing site: landing, pricing, calculator, guides, legal pages, 404); the build was brought in line with it at 58116df (one orange constant, corner, hairline, headline and label tokens). The web application's working screens will take over this identity later, so the record separates what is the system from what belongs to the marketing site.",
+    "keyCharacteristics": [
+      "One ink: orange, with true black and white. No greys, no second accent.",
+      "White appears only as windows that hold running copy, inputs and small tags.",
+      "One family in three widths; display type is fitted to the width of its container.",
+      "The grid is frame cells: 12 on phones and tablets, 24 from 1100 px.",
+      "No cards, no shadows for depth, no gradients, no blur.",
+      "Status is carried by drawn marks with a text name beside them.",
+      "Motion has mass: it settles and damps; it never fades."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "Orange is the only hue. Anything that seems to need a second colour (a warning, a success, a category) gets a mark, a weight or a border style instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The State Is a Mark Rule",
+        "body": "State is never shown by hue alone. Paid, issued, foreign client, draft, today, not yet available, near the limit, over the limit, invalid, disabled: each has a drawn mark or a line style, and each has its name in text or in an accessible name. Where a colour does change with state (the top rule of a reading turns orange when the limit is exceeded), a mark changes with it and carries the meaning.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pairing Rule",
+        "body": "Only these pairings carry text: white on black (21:1), orange on black (7.0:1), black on orange (7.0:1), black on white (21:1), and the three soft inks on their own ground. White on orange and orange on white are both 3.0:1 and never carry text; orange on white is allowed for a mark such as a tape bullet. Text on orange is black: solid, or the soft ink on orange (black at 78 %, 5.5:1).",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Field Rule",
+        "body": "Orange is a flat, grained surface with hard edges. It is never a gradient, a glow, a tint or a transparent overlay. On the landing page's first viewport it measures about an eighth of the screen (12 % to 14 % across the four first-viewport captures); further down, whole sections may be orange.",
+        "section": "colors"
+      },
+      {
+        "name": "The Focus Rule",
+        "body": "Focus is a 3 px solid outline at 3 px offset: orange on black, black on white and on orange, white on a mark that sits on the film. The ring follows the element's own corners; focus never changes an element's shape.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fitted Type Rule",
+        "body": "A display line is as large as its container allows, up to a cap. The text's width in ems is computed on the server from the font's advance widths (`src/lib/fit.ts`, with 3 % slack) and the browser divides the container's inline size by it. Nothing is measured in the browser and nothing shifts on load. Rank therefore follows span: a heading in a twelve-cell window is larger than one in a six-cell window.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number is set in tabular lining figures, with a full stop as the thousands separator (1.456.160), so figures hold their columns while the readings change.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Large Thing Rule",
+        "body": "Section headings are capped well below the largest numerals on the same screen. One thing per screen is very large; everything else is a label next to it.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Shadow Rule",
+        "body": "If something needs to stand out from what is under it, give it a hard ring in the opposite of its ground, or move it. Never an offset, blurred or coloured shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do build every surface from the three inks: black ground with light grain, orange film and fields with dark grain, white windows.",
+      "Do place blocks on frame cells (12, or 24 from 1100 px), with text on black one cell in, and let a block's rank come from how many cells it spans.",
+      "Do fit display type to its container with the server-side width from `src/lib/fit.ts` and a `--fit-max` cap, and keep section headings below the largest numerals on the screen.",
+      "Do set every amount in Extra Condensed tabular lining figures with full stops between thousands.",
+      "Do show state with a mark from the vocabulary (tape band, cross, notch, pin, flag, punched corner) or a line style (dashed for invalid, dotted for disabled), and put its name in text beside it or in its accessible name.",
+      "Do keep the plate (solid black on orange) for the single most important action on a screen, and use the outline, the cue or the tool for everything else.",
+      "Do keep running text in a white window or on black, at 35 em or 44 to 66 ch.",
+      "Do give every interactive element the 3 px outline focus in the opposite of its ground, and targets of 44 px or more for links and inputs.",
+      "Do make movement physical: follow the pointer, settle on a frame edge, swing once and stop; and give each movement a stepped equivalent for keyboard and reduced motion.",
+      "Do label invented figures as examples wherever they are shown."
+    ],
+    "donts": [
+      "Don't add a hue. No red for errors, green for paid, grey for disabled, blue for links.",
+      "Don't use orange as a gradient, a glow, a tint or a transparent overlay, and don't put white text on orange or orange text on white.",
+      "Don't use drop shadows, blur, glass or layered tints to show depth; use a hard ring or an overlap.",
+      "Don't build card grids or tiles; use a window with ruled ledger rows, or a list on pins or tape.",
+      "Don't centre a section or repeat the same placement in neighbouring sections.",
+      "Don't fade or slide content in on scroll or on load.",
+      "Don't put black text directly on the black ground; the outline action turns white there.",
+      "Don't set text smaller than 0.6875 rem (11 px), and keep that size for edge print and tags.",
+      "Don't use a mark for a second meaning: the cross means paid, not \"close\"; the flag means \"you are here\", not \"new\".",
+      "Don't carry the marketing site's example strip, its \"PRIMER\" tags or its headline-sized limit numerals into working screens."
+    ]
+  }
+}
