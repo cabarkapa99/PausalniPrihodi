@@ -84,7 +84,7 @@ export default async function Home() {
             action={<ActionField landing={landing} signUp={links.signUp} />}
           />
         </section>
-        <InvoiceSection section={section("faktura")} referenceDate={referenceDate} />
+        <InvoiceSection section={section("faktura")} />
         <LimitsSection section={section("limiti")} link={limitsLink} />
         <KpoSection section={section("kpo")} link={kpoLink} />
         <ForeignSection section={section("inostrani")} />

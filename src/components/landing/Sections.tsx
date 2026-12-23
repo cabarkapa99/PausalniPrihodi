@@ -1,15 +1,14 @@
+import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 
 import { inline, Paragraphs } from "@/components/site/InlineText";
 import { ArrowMark, ChevronMark, CrossMark, NotchMark, PinMark } from "@/components/site/Marks";
 import { Fitted, Splice } from "@/components/site/Splice";
 import { rail } from "@/content/rail";
-import type { CalendarDate } from "@/lib/limits";
+import invoiceSample from "@/assets/primer/faktura-minimal.webp";
 import type { FaqContent, LandingContent, LandingSection, PricingContent } from "@/content/types";
 
 import { ContactForm } from "./ContactForm";
-import { InvoiceSample } from "./InvoiceSample";
 
 // The sections after the first viewport, each strung on the strip with its own composition. A
 // section's heading sits on a spliced piece of the strip; the running copy sits in white windows.
@@ -30,7 +29,7 @@ function SectionLink({ section, href }: { section: LandingSection; href?: string
 export function HookWindow({ landing }: { landing: LandingContent }) {
   return (
     <div className="window hook fit">
-      <Fitted as="h1" id="udarna" className="hook__line" text={landing.hook} max="5.5rem" />
+      <Fitted as="h1" id="udarna" className="hook__line" text={landing.hook} max="3.5rem" />
       <p className="hook__support text">{landing.supportingLine}</p>
     </div>
   );
@@ -48,7 +47,7 @@ export function ActionField({
 }) {
   return (
     <div className="action-field field--orange">
-      <a className="action" href={signUp}>
+      <a className="action action--plate" href={signUp}>
         {landing.primaryActionLabel}
         <ArrowMark />
       </a>
@@ -61,7 +60,12 @@ export function ActionField({
   );
 }
 
-export function InvoiceSection({ section, referenceDate }: SectionProps & { referenceDate: CalendarDate }) {
+// The invoice sample is the app's own output: its "Minimal" template rendered with invented data
+// (provenance in src/assets/primer/faktura-minimal.webp.json). The alt text carries its content.
+const INVOICE_ALT =
+  "Primer fakture iz aplikacije, izgled Minimalan, sa izmišljenim podacima. Faktura broj 11/2026, datum 30. novembar 2026, rok plaćanja 15. decembar 2026, period 1. do 30. novembar 2026. Izdavalac Studio Primer PR, Beograd, PIB 123456789, matični broj 12345678. Primalac Firma Test d.o.o., Novi Sad, PIB 987654321. Stavke: izrada veb-sajta, faza 2, 40 sati po 4.500,00 RSD, ukupno 180.000,00 RSD; održavanje servera, 1 mesec, 20.000,00 RSD. Ukupno za plaćanje 200.000,00 RSD. Podaci za uplatu: Primer banka a.d., račun 000-0000000000000-00. NBS IPS QR kod, ovde nacrtan primer koji se ne može skenirati. Napomena: nije u sistemu PDV-a po članu 33. Zakona o PDV-u. U uglu natpis pausalni-prihodi.com, kao na besplatnom planu.";
+
+export function InvoiceSection({ section }: SectionProps) {
   return (
     <section className="sec sec--faktura bench" aria-labelledby="faktura">
       <Splice id="faktura" className="sec__splice">
@@ -80,8 +84,18 @@ export function InvoiceSection({ section, referenceDate }: SectionProps & { refe
           </dl>
         ) : null}
       </div>
-      <div className="sec__table field--orange">
-        <InvoiceSample referenceDate={referenceDate} tag={rail.example.tag} />
+      <div className="sec__table sec__sample field--orange">
+        <figure className="sample">
+          <span className="sample__tag">{rail.example.tag}</span>
+          <div className="sample__window">
+            <Image
+              src={invoiceSample}
+              alt={INVOICE_ALT}
+              sizes="(min-width: 1100px) 40vw, 88vw"
+              placeholder="empty"
+            />
+          </div>
+        </figure>
       </div>
     </section>
   );
@@ -107,7 +121,7 @@ export function KpoSection({ section, link }: SectionProps) {
   return (
     <section className="sec sec--kpo bench field--orange" aria-labelledby="kpo">
       <div className="sec__title fit">
-        <Fitted as="h2" id="kpo" text={section.title} max="6rem" />
+        <Fitted as="h2" id="kpo" text={section.title} max="4rem" />
       </div>
       <div className="window sec__body text">
         <Paragraphs text={section.body} />
@@ -207,27 +221,26 @@ export function SefSection({ section, link }: SectionProps) {
   );
 }
 
-const DROPS = [10, 34, 18, 44, 22, 6];
-
 export function PlannedSection({ section }: SectionProps) {
   return (
     <section className="sec sec--plan bench" aria-labelledby="u-pripremi">
       <Splice id="u-pripremi" className="sec__splice">
         {section.title}
       </Splice>
-      <p className="sec__intro">{section.body}</p>
-      <ul className="hang">
-        {section.items.map((item, index) => (
-          <li key={item.title} className="hang__item" style={{ "--drop": `${DROPS[index % DROPS.length]}px` } as CSSProperties}>
-            <PinMark className="hang__pin" />
-            <span className="hang__thread" aria-hidden="true" />
-            <span className="window window--small hang__tag">
-              <span className="hang__text">{item.title}</span>
-              {item.text ? <span className="hang__more">{item.text}</span> : null}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <div className="window plan-list">
+        <p className="plan-list__intro">{section.body}</p>
+        <ul>
+          {section.items.map((item) => (
+            <li key={item.title}>
+              <PinMark className="plan-list__pin" />
+              <span>
+                {item.title}
+                {item.text ? ` ${item.text}` : ""}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -236,7 +249,7 @@ export function FaqSection({ faq }: { faq: FaqContent }) {
   return (
     <section className="sec sec--faq bench" aria-labelledby="pitanja">
       <div className="sec__title field--orange fit">
-        <Fitted as="h2" id="pitanja" text={faq.heading} max="9rem" />
+        <Fitted as="h2" id="pitanja" text={faq.heading} max="4.5rem" />
       </div>
       <div className="faq">
         {faq.items.map((item) => (
@@ -282,12 +295,12 @@ export function ClosingSection({
   return (
     <section className="sec sec--close bench field--orange" aria-labelledby="zavrsni-poziv">
       <div className="sec__title fit">
-        <Fitted as="h2" id="zavrsni-poziv" text={section.title} max="8rem" />
+        <Fitted as="h2" id="zavrsni-poziv" text={section.title} max="4.5rem" />
       </div>
       <div className="sec__close-body">
         <p className="text">{section.body}</p>
         <div className="sec__close-actions">
-          <a className="action" href={signUp}>
+          <a className="action action--plate" href={signUp}>
             {landing.primaryActionLabel}
             <ArrowMark />
           </a>
