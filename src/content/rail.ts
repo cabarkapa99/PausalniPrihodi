@@ -1,9 +1,10 @@
-// The strip ("traka") on the home page and the calculator: its labels, legend, helper and
-// screen-reader texts, and the invented example year. Repository copy only (not in the CMS): the
-// words follow the strip's behaviour and the limits module.
+// The limits example on the home page and the calculator's chart (src/components/limits): the
+// tiles' and the chart's labels, the legend, the helper and screen-reader texts, and the invented
+// example year. Repository copy only (not in the CMS): the words follow the chart's behaviour and
+// the limits module.
 //
-// Placeholders in braces are filled by the strip: {iznos}, {od}, {do}, {mesec}, {godina}, {broj},
-// {stanje}, {datum}.
+// Placeholders in braces are filled by the components: {iznos}, {od}, {do}, {mesec}, {godina},
+// {broj}, {stanje}, {fakture}, {godinaIznos}, {godinaOstatak}, {danaIznos}, {danaOstatak}.
 
 export const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAJ", "JUN", "JUL", "AVG", "SEP", "OKT", "NOV", "DEC"] as const;
 
@@ -40,27 +41,11 @@ export const MONTHS_GENITIVE = [
 
 export const rail = {
   readings: {
-    yearShort: "GODINA {godina}",
     yearFull: "Kalendarska godina {godina}: limit 6.000.000 RSD",
-    rollingShort: "365 DANA",
     rollingFull: "Bilo kojih 365 dana zaredom: limit 8.000.000 RSD",
-    yearLimit: "LIMIT 6.000.000",
-    rollingLimit: "LIMIT 8.000.000",
-    used: "Iskorišćeno",
-    left: "Preostalo",
-    leftFull: "Preostalo do limita",
-    over: "Iznad limita",
-    overFull: "Iznad limita za {iznos}",
-    period: "{od} do {do}",
   },
   legend: {
     title: "Oznake na traci",
-    paid: { label: "PLAĆENO", text: "Faktura je izdata i uplata je stigla." },
-    sent: { label: "POSLATO", text: "Faktura je izdata i poslata, uplata se čeka." },
-    draft: { label: "NACRT", text: "Faktura još nije izdata i ne ulazi u zbir." },
-    today: { label: "DANAS", text: "Današnji dan." },
-    future: { label: "BUDUĆI MESECI", text: "Meseci koji još nisu počeli." },
-    foreign: { label: "STRANA FIRMA", text: "Faktura stranoj firmi: ulazi u limit od 6.000.000, ne i u 8.000.000." },
   },
   chart: {
     window: "365 dana",
@@ -81,7 +66,6 @@ export const rail = {
   },
   whatIf: {
     title: "Šta ako izdate i ove nacrte?",
-    note: "Nacrt ne ulazi u zbir dok ga ne izdate.",
     add: "Dodaj nacrt od {iznos} dinara u zbir",
     foreign: "strana firma",
   },
@@ -89,25 +73,13 @@ export const rail = {
     tag: "Primer",
     title: "Godina jednog paušalca, izmišljene fakture",
     caption: "Prevucite narandžasti okvir da vidite bilo kojih 365 dana.",
-    captionApp:
-      "U aplikaciji isti zbir vidite na stranici Prihodi, gde su plaćene i poslate fakture prikazane odvojeno.",
     reset: "Vrati primer",
     resetLabel: "Vrati primer na početne iznose",
   },
   help: {
     dragPointer: "Prevucite okvir da vidite bilo kojih 365 dana.",
-    dragKeys: "Strelice levo i desno pomeraju okvir za jedan mesec.",
-    edit: "Kliknite na iznos da ga promenite.",
-    pinPointer: "Prevucite nacrt na traku da ga izdate.",
-    pinKeys: "Enter izdaje izabrani nacrt u ovom mesecu.",
-    amountError: "Upišite iznos u dinarima, na primer 250.000.",
-    unpin: "Vrati na iglu",
-    unpinLabel: "Vrati nacrt od {iznos} dinara na iglu",
-    save: "Sačuvaj",
-    cancel: "Odustani",
     stepBack: "Pomeri okvir mesec unazad",
     stepForward: "Pomeri okvir mesec unapred",
-    stopped: "Ovde ste stali",
   },
   sr: {
     strip:
@@ -124,17 +96,8 @@ export const rail = {
     statePaid: "Plaćeno.",
     stateSent: "Poslato, uplata se čeka.",
     stateMixed: "Deo faktura čeka uplatu.",
-    today: "Danas, {datum}.",
-    mark: "Faktura od {iznos} dinara, {stanje}. Pritisnite Enter da promenite iznos.",
-    markForeign:
-      "Faktura stranoj firmi od {iznos} dinara, {stanje}. Ulazi u godišnji limit, ne u limit od 365 dana.",
-    markStatePaid: "plaćena",
-    markStateSent: "poslata",
     bracket: "Okvir od 365 dana",
     bracketValue: "od {od} do {do}",
-    draft: "Nacrt fakture od {iznos} dinara. Pritisnite Enter da ga izdate u mesecu {mesec}.",
-    draftForeign: "Nacrt fakture stranoj firmi od {iznos} dinara. Pritisnite Enter da ga izdate u mesecu {mesec}.",
-    amountInput: "Iznos fakture za {mesec} {godina}, u dinarima",
   },
 } as const;
 
