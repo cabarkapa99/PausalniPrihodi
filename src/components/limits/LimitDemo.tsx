@@ -126,13 +126,17 @@ export function LimitDemo({ referenceDate, overHref }: Props) {
 
   return (
     <div className="demo">
+      {/* Without JavaScript the example is a still picture: its controls are not drawn. */}
+      <noscript>
+        <style>{".js-only{display:none!important}"}</style>
+      </noscript>
       <div className="demo__head">
         <p className="demo__title">
           <span className="chip">{rail.example.tag}</span>
           {rail.example.title}
         </p>
         {untouched ? (
-          <p className="demo__hint">{rail.example.caption}</p>
+          <p className="demo__hint js-only">{rail.example.caption}</p>
         ) : (
           <button type="button" className="demo__reset" onClick={reset} aria-label={rail.example.resetLabel}>
             {rail.example.reset}
@@ -167,7 +171,7 @@ export function LimitDemo({ referenceDate, overHref }: Props) {
             <span className="keys__note">{rail.chart.foreignNote}</span>
           </li>
         </ul>
-        <div className="whatif">
+        <div className="whatif js-only">
           <p className="whatif__title" id="primer-nacrti">
             {rail.whatIf.title}
           </p>

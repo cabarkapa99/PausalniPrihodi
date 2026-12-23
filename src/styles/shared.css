@@ -76,12 +76,9 @@
   padding-top: 18px;
   border-top: 1px solid var(--line);
   width: 100%;
+  margin-bottom: 24px;
   font-size: 0.9375rem;
   line-height: 1.4;
-}
-
-.plan__rows {
-  margin-bottom: 24px;
 }
 
 .plan__rows li {
@@ -203,7 +200,7 @@
 }
 
 .closing .more {
-  border-color: #5a5f68;
+  border-color: #7d838d;
 }
 
 .closing .more:hover {

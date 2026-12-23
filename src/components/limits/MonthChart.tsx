@@ -171,7 +171,7 @@ export function MonthChart({ firstMonth, today, frames, windowEnd, stops, onWind
           <strong>{rail.chart.window}</strong>
           <span className="num">{period}</span>
         </p>
-        <div className="chart__steps">
+        <div className="chart__steps js-only">
           <button
             type="button"
             className="chart__step"
@@ -249,7 +249,7 @@ export function MonthChart({ firstMonth, today, frames, windowEnd, stops, onWind
             onPointerCancel={endDrag}
             onKeyDown={onKeyDown}
           >
-            <span className="chart__grip" aria-hidden="true">
+            <span className="chart__grip js-only" aria-hidden="true">
               <i />
               <i />
               <i />

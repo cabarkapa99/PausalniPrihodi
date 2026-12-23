@@ -446,6 +446,7 @@
   bottom: 100%;
   right: 4px;
   color: var(--ink-2);
+  font-family: var(--font-narrow);
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
@@ -469,7 +470,8 @@
 }
 
 .chart__months li.is-future {
-  color: var(--line-strong);
+  color: var(--ink-3);
+  font-weight: 400;
 }
 
 .chart__years {

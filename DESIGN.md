@@ -255,7 +255,7 @@ These are used once or twice and have no custom property. They are recorded so n
 - **Display** (800, `clamp(2.5rem, 1.2rem + 4.2vw, 4.25rem)`, 1.04, -0.022em): the page heading of the landing page, pricing, the calculator, the guides index and the 404. In the hero the second line is set in Ink 3.
 - **Headline** (800, `clamp(1.9rem, 1.2rem + 2.2vw, 2.75rem)`, 1.08): section headings, and the title of a reading page.
 - **Title** (750, 1.375rem, 1.2, -0.012em): headings inside panels and cards, second-level headings in reading pages (there at 1.25 line height), plan names on the pricing page. Panel titles on the home page scale up to `clamp(1.5rem, 1.1rem + 1.2vw, 1.875rem)`.
-- **Figures** (800, tabular figures requested through `.num`): the two limits `clamp(3rem, 1rem + 6.2vw, 5.75rem)`; the figure in a limit tile `clamp(1.9rem, 1.1rem + 2vw, 2.5rem)`; a plan price 3rem; the conversion example `clamp(1.25rem, 1rem + 1.1vw, 1.625rem)` at 650.
+- **Figures** (800, tabular figures through `.num`): the two limits `clamp(3rem, 1rem + 6.2vw, 5.75rem)`; the figure in a limit tile `clamp(1.9rem, 1.1rem + 2vw, 2.5rem)`; a plan price 3rem; the conversion example `clamp(1.25rem, 1rem + 1.1vw, 1.625rem)` at 650.
 - **Lead** (400, `clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem)`, Ink 2, at most 62ch): the paragraph under a heading.
 - **Body** (400, 1.0625rem, 1.6): running copy. Reading pages use the same size at 1.7 and a 68ch column.
 - **Steps below body**, each with a job: 1.125rem (a question in the accordion, third-level headings in reading pages), 1rem (head links, tile names, row titles), 0.9375rem (secondary text, field labels, tables, small buttons, the footer), 0.875rem (notes, hints, meta lines), 0.8125rem (captions, chips, the tooltip, the example table), 0.75rem (chart labels).
@@ -331,7 +331,7 @@ Icons are four inline SVG marks drawn with a 2 px round stroke in the current co
 ### Inputs
 - **Style:** white, 1 px Line Strong border, 10 px corners, at least 46 px tall, 10 px by 12 px padding. Placeholders in Ink 3. A text area starts at 132 px. A select has its own 12 px chevron and no native arrow.
 - **Hover:** the border darkens to `#a9aca4`.
-- **Focus:** 2 px orange outline at 1 px offset and an ink border. Date inputs get the same ring through `:focus-within`.
+- **Focus:** 2 px dark orange (`accent-ink`) outline at 1 px offset and an ink border. Date inputs get the same ring through `:focus-within`.
 - **Invalid:** an Accent Ink border, with the message under the row in Accent Ink at 0.875rem and 600 weight.
 - **Labels:** above the field, 0.9375rem at 650; hints below in Ink 3 at 0.875rem. Checkboxes are 18 px and use ink as their accent colour.
 
@@ -395,7 +395,7 @@ In the limits section each of the two limits is a large figure (ink for 6.000.00
 - Reduced motion: every animation and transition is cut to 0.01 ms and smooth scrolling is turned off.
 
 ### Accessibility as built
-- **Focus:** every focusable element shows a 2 px orange outline at 3 px offset. Inputs use a 1 px offset and an ink border. The window on the chart uses an ink outline, because it sits on orange. Orange against paper is 3.2:1 and against white 3.5:1.
+- **Focus:** every focusable element shows a 2 px dark orange (`accent-ink`) outline at 3 px offset. Inputs use a 1 px offset and an ink border. The window on the chart uses an ink outline, because it sits on orange. Orange against paper is 3.2:1 and against white 3.5:1.
 - **Contrast of the greys:** Ink 3 is 5.0:1 on paper, 5.4:1 on white and 4.7:1 on tint. Ink 2 is 7.6:1 on paper and 7.1:1 on tint. Ink is 16.6:1 on paper.
 - **Orange as text:** plain orange is used for text in one place, the 8.000.000 figure, which is at least 48 px and 800 weight (3.2:1, large text). Smaller orange text uses Accent Ink.
 - **Meaning never rests on colour alone:** each tile names its limit in text; each column has a hidden sentence with its month, count and total; drafts are hatched as well as orange; rows that are not included have a dash and grey text.
