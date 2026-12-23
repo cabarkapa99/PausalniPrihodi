@@ -46,6 +46,9 @@ export function LimitDemo({ referenceDate, overHref }: Props) {
   const [hanging, setHanging] = useState<string[]>(initial.hanging);
   const [stop, setStop] = useState(initial.stop);
   const [announcement, setAnnouncement] = useState("");
+  // A drag ends on the stop it last moved to, so releasing it changes no reading: this asks for
+  // the announcement anyway.
+  const [settledAt, setSettledAt] = useState(0);
   const announceTimer = useRef(0);
   const hydrated = useRef(false);
   const pendingAnnounce = useRef(false);
@@ -90,11 +93,14 @@ export function LimitDemo({ referenceDate, overHref }: Props) {
     if (!pendingAnnounce.current) return;
     pendingAnnounce.current = false;
     announce(readingsSentence(readings));
-  }, [announce, readings]);
+  }, [announce, readings, settledAt]);
 
   const onWindow = useCallback((next: number, settled: boolean) => {
     setStop(next);
-    if (settled) pendingAnnounce.current = true;
+    if (settled) {
+      pendingAnnounce.current = true;
+      setSettledAt((count) => count + 1);
+    }
   }, []);
 
   const toggle = (draftId: string) => {

@@ -8,7 +8,8 @@
   --tint: #eeeee9;
   --ink: #15171a;
   --ink-2: #4a4f57;
-  --ink-3: #6b717b;
+  /* 4.7:1 on --tint, 5:1 on --paper, 5.4:1 on white */
+  --ink-3: #646a73;
   --line: #e3e3dd;
   --line-strong: #cfcfc7;
   --accent: #f2541b;
@@ -341,7 +342,10 @@ a {
   border-color: #a9aca4;
 }
 
-.input:focus-visible {
+/* A date input keeps focus on its inner fields: neither :focus nor :focus-visible matches the
+   input itself then, :focus-within does. */
+.input:focus-visible,
+input[type="date"].input:focus-within {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
   border-color: var(--ink);
