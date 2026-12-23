@@ -36,7 +36,7 @@ depend on it:
 | `src/content/landing.ts` | section `limiti`, last sentence | "Aplikacija oba zbira računa po datumu izdavanja fakture, a u limit od 8.000.000 RSD ulaze fakture domaćim klijentima, ne i inostranim firmama." |
 | `src/content/landing.ts` | section `inostrani`, last sentence | "Fakture inostranim firmama ne ulaze u zbir za limit od 8.000.000 RSD." |
 | `src/content/faq.ts` | "Kako aplikacija računa limite?" | "Limit od 8.000.000 RSD računa za poslednjih 365 dana, za fakture domaćim klijentima; fakture inostranim firmama u njega ne ulaze. U iskorišćeno ulaze izdate fakture, poslate i plaćene, i ručno uneti prihodi, a nacrti stoje pored njih kao projekcija." |
-| `src/content/rail.ts` | `example.captionApp` (under the strip) | "U aplikaciji isti zbir vidite na stranici Prihodi, gde su plaćene i poslate fakture prikazane odvojeno." (the strip counts paid and sent together, as wave 1 does) |
+| `src/content/rail.ts` | `example.captionApp` (not shown since the calm redesign; check before using it again) | "U aplikaciji isti zbir vidite na stranici Prihodi, gde su plaćene i poslate fakture prikazane odvojeno." (the strip counts paid and sent together, as wave 1 does) |
 | `src/content/guides/limiti-za-pausalce.md` | "Kako aplikacija Paušalni Prihodi pomaže" | the whole paragraph (the flag and "U iskorišćeno ulaze izdate fakture, poslate i plaćene"); the guide is unpublished until the owner reviews it |
 | `src/content/calculator.ts` | method note | the paragraph "Razlika u odnosu na aplikaciju" from the copy deck was left out because wave 1 removes the difference; before wave 1 it would have to come back |
 

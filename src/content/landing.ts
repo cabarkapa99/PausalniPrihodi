@@ -47,7 +47,7 @@ export const landing: LandingContent = {
       key: "limiti",
       title: "Dva limita, dva perioda",
       body:
-        "Paušalac prati dva limita. Aplikacija oba zbira računa po datumu izdavanja fakture.",
+        "Paušalac prati dva limita. Aplikacija oba zbira računa po datumu izdavanja fakture, a u limit od 8.000.000 RSD ulaze fakture domaćim klijentima, ne i inostranim firmama.",
       items: [
         {
           title: "6.000.000 RSD u kalendarskoj godini",
@@ -55,7 +55,7 @@ export const landing: LandingContent = {
         },
         {
           title: "8.000.000 RSD u bilo kojih 12 meseci zaredom",
-          text: "Prag za ulazak u sistem PDV-a. Pomera se sa svakim danom, pa se može preći i kada je godišnji zbir ispod 6.000.000. Ulaze fakture domaćim klijentima; usluge inostranim firmama po pravilu ne ulaze.",
+          text: "Prag za ulazak u sistem PDV-a. Pomera se sa svakim danom, pa se može preći i kada je godišnji zbir ispod 6.000.000. Usluge inostranim firmama po pravilu ne ulaze.",
         },
       ],
       linkLabel: "Kako se limiti računaju",
