@@ -132,8 +132,72 @@
         ],
         "note": "Control borders and rules of lists on paper."
       },
-      "accent": {
+      "brand": {
         "role": "primary",
+        "displayName": "Brand Green",
+        "canonical": "#d2f04b",
+        "tonalRamp": [
+          "#1f2b00",
+          "#344a00",
+          "#4a6800",
+          "#7f9f14",
+          "#b5d62a",
+          "#c2e52f",
+          "#d2f04b",
+          "#eef8c6"
+        ],
+        "note": "The brand as a fill under ink text (13.9:1): the green button, the highlighter stroke, the closing panel, the mark under the current link, text selection. 1.2:1 against paper, so never text. The strip is the build's own greens from dark to light: brand-ink, brand-edge, brand-strong and brand, with a pale step added for the panel; the first two steps and #7f9f14 are synthesized for the panel only."
+      },
+      "brand-strong": {
+        "role": "primary",
+        "displayName": "Brand Strong",
+        "canonical": "#c2e52f",
+        "tonalRamp": [
+          "#1f2b00",
+          "#344a00",
+          "#4a6800",
+          "#7f9f14",
+          "#b5d62a",
+          "#c2e52f",
+          "#d2f04b",
+          "#eef8c6"
+        ],
+        "note": "The green button on hover; ink on it is 12.4:1."
+      },
+      "brand-edge": {
+        "role": "primary",
+        "displayName": "Brand Edge",
+        "canonical": "#b5d62a",
+        "tonalRamp": [
+          "#1f2b00",
+          "#344a00",
+          "#4a6800",
+          "#7f9f14",
+          "#b5d62a",
+          "#c2e52f",
+          "#d2f04b",
+          "#eef8c6"
+        ],
+        "note": "1 px inset edge of the green button and of the mark under the current link. 1.5:1 on paper, 1.7:1 on white: a finish, not a boundary."
+      },
+      "brand-ink": {
+        "role": "primary",
+        "displayName": "Brand Ink",
+        "canonical": "#4a6800",
+        "tonalRamp": [
+          "#1f2b00",
+          "#344a00",
+          "#4a6800",
+          "#7f9f14",
+          "#b5d62a",
+          "#c2e52f",
+          "#d2f04b",
+          "#eef8c6"
+        ],
+        "note": "The brand as text or a small mark on a light surface: 5.9:1 on paper, 6.4:1 on white, 5.5:1 on tint. Ticks of included rows, hover on question and guide titles."
+      },
+      "accent": {
+        "role": "secondary",
         "displayName": "Window Orange",
         "canonical": "#f2541b",
         "tonalRamp": [
@@ -146,26 +210,10 @@
           "#ffe8dc",
           "#fff4ee"
         ],
-        "note": "The strip is the build's own oranges from dark to light (the first two steps are synthesized for the panel only). The system uses accent, accent-ink, accent-soft and accent-softer."
-      },
-      "accent-ink": {
-        "role": "primary",
-        "displayName": "Accent Ink",
-        "canonical": "#b8400f",
-        "tonalRamp": [
-          "#3d1403",
-          "#7a2b0a",
-          "#b8400f",
-          "#f2541b",
-          "#ff6a33",
-          "#ffb391",
-          "#ffe8dc",
-          "#fff4ee"
-        ],
-        "note": "Text-safe dark orange: 5.1:1 on paper, 5.6:1 on white. Errors, overruns, and hover on question and guide titles."
+        "note": "The 365-day window and nothing else. The strip is the build's own oranges from dark to light; the first two steps are synthesized for the panel only, and #ff6a33 was the hover of the orange button that no longer exists. The system uses accent, accent-soft and accent-softer."
       },
       "accent-soft": {
-        "role": "primary",
+        "role": "secondary",
         "displayName": "Accent Soft",
         "canonical": "#ffe8dc",
         "tonalRamp": [
@@ -178,10 +226,10 @@
           "#ffe8dc",
           "#fff4ee"
         ],
-        "note": "Top of the window band's fade; text selection."
+        "note": "Top of the window band's fade."
       },
       "accent-softer": {
-        "role": "primary",
+        "role": "secondary",
         "displayName": "Accent Softer",
         "canonical": "#fff4ee",
         "tonalRamp": [
@@ -195,12 +243,44 @@
           "#fff4ee"
         ],
         "note": "Bottom of the window band's fade; tile notes; pressed draft switch."
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Danger",
+        "canonical": "#b8400f",
+        "tonalRamp": [
+          "#3d1403",
+          "#7a2b0a",
+          "#b8400f",
+          "#f2541b",
+          "#ff6a33",
+          "#ffb391",
+          "#ffe8dc",
+          "#fff4ee"
+        ],
+        "note": "A problem: invalid input border, error messages, the figure in a tile whose limit is exceeded (either tile). Its own token so a warning does not use the window's tokens; the hue is close to the window's orange."
+      },
+      "danger-soft": {
+        "role": "secondary",
+        "displayName": "Danger Soft",
+        "canonical": "#fff4ee",
+        "tonalRamp": [
+          "#3d1403",
+          "#7a2b0a",
+          "#b8400f",
+          "#f2541b",
+          "#ff6a33",
+          "#ffb391",
+          "#ffe8dc",
+          "#fff4ee"
+        ],
+        "note": "Ground of the note inside a tile when its limit is near or exceeded. Same value as accent-softer, separate job."
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Page headings (.h1). In the hero the second line is Ink 3."
+        "purpose": "Page headings (.h1). In the hero the second line sits on a green highlighter stroke."
       },
       "headline": {
         "displayName": "Headline",
@@ -269,23 +349,93 @@
         "name": "shadow-sheet",
         "value": "0 1px 2px rgb(21 23 26 / 0.06), 0 24px 48px -20px rgb(21 23 26 / 0.22)",
         "purpose": "The invoice sample, a sheet of paper on the band."
+      },
+      {
+        "name": "button-primary-hover",
+        "value": "inset 0 0 0 1px #b5d62a, 0 10px 24px -12px rgb(74 104 0 / 0.55)",
+        "purpose": "The green button on hover: its inset edge plus a short green shadow. A literal, not a token; at rest and when pressed only the inset edge remains."
+      },
+      {
+        "name": "tooltip",
+        "value": "0 8px 24px -8px rgb(21 23 26 / 0.4)",
+        "purpose": "The dark tooltip on the chart. A literal, not a token."
+      },
+      {
+        "name": "head-ground",
+        "value": "0 1px 0 #e3e3dd; background rgb(246 246 243 / 0.84); backdrop-filter saturate(1.5) blur(14px)",
+        "purpose": "The sticky head once the page has moved under it (html[data-scrolled]). The only blur in the system; solid paper without blur under prefers-reduced-transparency: reduce."
       }
     ],
     "motion": [
       {
         "name": "ease",
         "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
-        "purpose": "The one easing, for every transition and for the limits diagram."
+        "purpose": "Feedback and every fade; the limits diagram."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Arrivals: fast at the start, a long settle."
+      },
+      {
+        "name": "intro-settle",
+        "value": "0.8s ease-out; opacity 0 and translateY(18px); delays 0, 70, 140, 210ms",
+        "purpose": "First screen: the two lines of the hook, the lead and the actions. Declared only under prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "intro-card",
+        "value": "0.9s ease-out at 260ms; opacity 0, translateY(32px) scale(0.985)",
+        "purpose": "First screen: the example card."
+      },
+      {
+        "name": "intro-highlighter",
+        "value": "0.75s ease-out at 480ms; background-size 0% to 100%",
+        "purpose": "First screen: the green stroke drawn under the second half of the hook."
+      },
+      {
+        "name": "intro-months",
+        "value": "0.7s ease-out each, from 620ms, 34ms apart (scaleY from 0); totals fade 0.4s from 900ms",
+        "purpose": "First screen: the 24 columns grow from the base line, left to right."
+      },
+      {
+        "name": "intro-meters-and-figures",
+        "value": "1.5s from 620ms; meters scaleX from 0 on ease-out; figures count from the limit (script, quartic ease-out)",
+        "purpose": "First screen: the two meters run up while the two figures count down. The figures count only if the page came alive within its first 520ms."
+      },
+      {
+        "name": "intro-window",
+        "value": "0.9s ease-out at 1500ms (clip-path, left to right); today marker 0.4s at 2100ms; grip 0.3s at 2200ms, then one 7px nudge to each side, 1.1s at 2500ms",
+        "purpose": "First screen: the 365-day window is laid over the months and its grip shows it can be dragged."
+      },
+      {
+        "name": "arrival",
+        "value": "opacity 0.3s to 0.5s on ease; transform or clip-path 0.5s to 1s on ease-out; staggers 28ms to 160ms",
+        "purpose": "Six pieces marked data-seen arrive once when they come into view: the invoice sheet (56px, 2.4deg), the limits cells, the KPO rows, the conversion, the plan cards (32px), the closing panel (opens from inset 18% 6%). Held back only by the script and only if below 92% of the window's height; let in 14% into view."
+      },
+      {
+        "name": "amount-count",
+        "value": "0.42s, quartic ease-out (script)",
+        "purpose": "The two figures in the tiles counting to a new value when the window or a draft changes."
+      },
+      {
+        "name": "answer-open",
+        "value": "block-size 0.34s ease-out; opacity 0.25s ease",
+        "purpose": "A question's answer opening and closing, where interpolate-size is supported and motion is allowed; elsewhere it jumps."
       },
       {
         "name": "press",
-        "value": "0.12s; translateY(1px)",
-        "purpose": "Buttons, step buttons and draft switches when pressed."
+        "value": "translateY(1px); 0.18s on buttons, 0.12s on step buttons and draft switches",
+        "purpose": "A control when pressed."
       },
       {
         "name": "state",
-        "value": "0.15s to 0.18s",
-        "purpose": "Colour and border changes on hover; the arrow of a button or link moving 3px."
+        "value": "0.15s to 0.18s; green button shadow 0.25s",
+        "purpose": "Colour and border changes on hover; the arrow of a button or link moving 3px; the green button rising 1px."
+      },
+      {
+        "name": "head-ground",
+        "value": "0.25s",
+        "purpose": "The head taking its translucent ground once the page has moved."
       },
       {
         "name": "chevron",
@@ -319,8 +469,13 @@
       },
       {
         "name": "reduced-motion",
-        "value": "all animation and transition durations 0.01ms; scroll-behavior auto",
+        "value": "intro and answer-open not declared; nothing held back; figures set without counting; all other animation and transition durations 0.01ms; scroll-behavior auto",
         "purpose": "prefers-reduced-motion: reduce."
+      },
+      {
+        "name": "print",
+        "value": "opacity 1, transform none, clip-path none on [data-seen=wait]",
+        "purpose": "A piece still waiting is forced visible in print."
       }
     ],
     "breakpoints": [
@@ -342,7 +497,7 @@
       {
         "name": "media-760",
         "value": "max 760px",
-        "note": "Phone head (64px, no name, no account button); limits, pricing plans, notes and the 404 go to one column."
+        "note": "Phone head (--head-h 64px, no name, no account button); limits, pricing plans, notes and the 404 go to one column."
       },
       {
         "name": "media-860",
@@ -396,9 +551,17 @@
       "name": "Primary button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Ink button for the main action on paper (open an account, submit). The small size is 40px tall.",
-      "html": "<div class='ds-paper-a'><a class='ds-btn-primary' href='#'>Otvori besplatan nalog <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a><a class='ds-btn-primary ds-btn-small' href='#'>Otvori nalog</a></div>",
-      "css": ".ds-paper-a{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:24px;background:var(--paper, #f6f6f3);} .ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:1px solid transparent;border-radius:var(--r-control, 10px);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-weight:700;font-size:1.0625rem;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.12s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-primary svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-primary:hover svg{transform:translateX(3px);} .ds-btn-primary:active{transform:translateY(1px);} .ds-btn-primary:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;} .ds-btn-primary{background:var(--ink, #15171a);color:#fff;} .ds-btn-primary:hover{background:#2b2f36;} .ds-btn-small{min-height:40px;padding:0 16px;font-size:0.9375rem;}"
+      "description": "The green button for the main action of a page (open an account): Brand Green with ink text and a 1 px inset edge; on hover it darkens, rises 1 px and gets a short green shadow. The small size is 40px tall.",
+      "html": "<div class='ds-paper-a'><a class='ds-btn-primary' href='#'>Otvori besplatan nalog <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a><a class='ds-btn-primary ds-btn-small' href='#'>Otvori besplatan nalog</a></div>",
+      "css": ".ds-paper-a{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:24px;background:var(--paper, #f6f6f3);} .ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:1px solid transparent;border-radius:var(--r-control, 10px);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-weight:700;font-size:1.0625rem;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),box-shadow 0.25s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-primary svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-primary:hover svg{transform:translateX(3px);} .ds-btn-primary:active{transform:translateY(1px);} .ds-btn-primary:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:3px;} .ds-btn-primary{background:var(--brand, #d2f04b);box-shadow:inset 0 0 0 1px var(--brand-edge, #b5d62a);color:var(--on-brand, #15171a);} .ds-btn-primary:hover{background:var(--brand-strong, #c2e52f);box-shadow:inset 0 0 0 1px var(--brand-edge, #b5d62a),0 10px 24px -12px rgb(74 104 0 / 0.55);transform:translateY(-1px);} .ds-btn-primary:active{transform:translateY(1px);box-shadow:inset 0 0 0 1px var(--brand-edge, #b5d62a);} .ds-btn-small{min-height:40px;padding:0 16px;font-size:0.9375rem;}"
+    },
+    {
+      "name": "Ink button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "A second action that still has to read as a button: the small account button in the head, a form's submit, the action on the green closing panel.",
+      "html": "<div class='ds-paper-i'><button class='ds-btn-ink' type='button'>Pošalji poruku <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></button><a class='ds-btn-ink ds-btn-small' href='#'>Otvori nalog</a></div>",
+      "css": ".ds-paper-i{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:24px;background:var(--paper, #f6f6f3);} .ds-btn-ink{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:1px solid transparent;border-radius:var(--r-control, 10px);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-weight:700;font-size:1.0625rem;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),box-shadow 0.25s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-ink svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-ink:hover svg{transform:translateX(3px);} .ds-btn-ink:active{transform:translateY(1px);} .ds-btn-ink:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:3px;} .ds-btn-ink{background:var(--ink, #15171a);color:#fff;} .ds-btn-ink:hover{background:#2b2f36;} .ds-btn-ink.ds-btn-small{min-height:40px;padding:0 16px;font-size:0.9375rem;}"
     },
     {
       "name": "Quiet button and more link",
@@ -406,39 +569,39 @@
       "refersTo": "button-quiet",
       "description": "Secondary action as a white bordered button, and the quiet text link with a hairline under it.",
       "html": "<div class='ds-paper-b'><a class='ds-btn-quiet' href='#'>Pogledaj cene <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a><a class='ds-more' href='#'>Izračunaj svoj limit <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a></div>",
-      "css": ".ds-paper-b{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:24px;background:var(--paper, #f6f6f3);color:var(--ink, #15171a);} .ds-btn-quiet{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:1px solid transparent;border-radius:var(--r-control, 10px);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-weight:700;font-size:1.0625rem;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.12s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-quiet svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-quiet:hover svg{transform:translateX(3px);} .ds-btn-quiet:active{transform:translateY(1px);} .ds-btn-quiet:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;} .ds-btn-quiet{background:var(--surface, #fff);border-color:var(--line-strong, #cfcfc7);color:var(--ink, #15171a);} .ds-btn-quiet:hover{border-color:var(--ink, #15171a);} .ds-more{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-size:1.0625rem;font-weight:700;color:inherit;text-decoration:none;border-bottom:1px solid var(--line-strong, #cfcfc7);padding-bottom:2px;transition:border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-more svg{width:14px;height:14px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-more:hover{border-color:var(--ink, #15171a);} .ds-more:hover svg{transform:translateX(3px);} .ds-more:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;border-radius:4px;}"
+      "css": ".ds-paper-b{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:24px;background:var(--paper, #f6f6f3);color:var(--ink, #15171a);} .ds-btn-quiet{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:1px solid transparent;border-radius:var(--r-control, 10px);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-weight:700;font-size:1.0625rem;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),box-shadow 0.25s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-quiet svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-quiet:hover svg{transform:translateX(3px);} .ds-btn-quiet:active{transform:translateY(1px);} .ds-btn-quiet:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:3px;} .ds-btn-quiet{background:var(--surface, #fff);border-color:var(--line-strong, #cfcfc7);color:var(--ink, #15171a);} .ds-btn-quiet:hover{border-color:var(--ink, #15171a);} .ds-more{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-size:1.0625rem;font-weight:700;color:inherit;text-decoration:none;border-bottom:1px solid var(--line-strong, #cfcfc7);padding-bottom:2px;transition:border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-more svg{width:14px;height:14px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-more:hover{border-color:var(--ink, #15171a);} .ds-more:hover svg{transform:translateX(3px);} .ds-more:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:3px;border-radius:4px;}"
     },
     {
-      "name": "Closing panel with the accent button",
+      "name": "Closing panel with the ink button",
       "kind": "custom",
       "refersTo": "closing-panel",
-      "description": "The one dark surface, and the only place the orange button is used.",
-      "html": "<div class='ds-closing'><div><h2>Izdajte prvu fakturu</h2><p>Besplatan nalog otvarate bez platne kartice. Pro možete uključiti kasnije, iz aplikacije.</p></div><a class='ds-btn-accent' href='#'>Otvori besplatan nalog <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a></div>",
-      "css": ".ds-closing{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 48px;padding:clamp(32px, 5.5vw, 72px);border-radius:28px;background:var(--ink, #15171a);color:#fff;font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-closing h2{margin:0;font-size:clamp(1.9rem, 1.2rem + 2.2vw, 2.75rem);font-weight:800;letter-spacing:-0.022em;line-height:1.08;} .ds-closing p{margin:14px 0 0;max-width:44ch;color:#c9ccd2;font-size:1.0625rem;line-height:1.6;} .ds-btn-accent{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:1px solid transparent;border-radius:var(--r-control, 10px);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-weight:700;font-size:1.0625rem;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.12s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-accent svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-accent:hover svg{transform:translateX(3px);} .ds-btn-accent:active{transform:translateY(1px);} .ds-btn-accent:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;} .ds-btn-accent{background:var(--accent, #f2541b);color:var(--ink, #15171a);} .ds-btn-accent:hover{background:#ff6a33;}"
+      "description": "The one large green field: Brand Green with ink text, secondary text in #3a3f33, the ink button and a more link whose rule is ink at 60%.",
+      "html": "<div class='ds-closing'><div><h2>Izdajte prvu fakturu</h2><p>Besplatan nalog otvarate bez platne kartice. Pro možete uključiti kasnije, iz aplikacije.</p></div><div class='ds-closing-actions'><a class='ds-btn-ink' href='#'>Otvori besplatan nalog <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a><a class='ds-closing-more' href='#'>Pogledaj cene <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a></div></div>",
+      "css": ".ds-closing{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 48px;padding:clamp(32px, 5.5vw, 72px);border-radius:28px;background:var(--brand, #d2f04b);color:var(--on-brand, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-closing h2{margin:0;font-size:clamp(1.9rem, 1.2rem + 2.2vw, 2.75rem);font-weight:800;letter-spacing:-0.022em;line-height:1.08;} .ds-closing p{margin:14px 0 0;max-width:44ch;color:#3a3f33;font-size:1.0625rem;line-height:1.6;} .ds-closing-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;} .ds-closing-more{display:inline-flex;align-items:center;gap:8px;font-size:1.0625rem;font-weight:700;color:inherit;text-decoration:none;border-bottom:1px solid rgb(21 23 26 / 0.6);padding-bottom:2px;transition:border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-closing-more svg{width:14px;height:14px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-closing-more:hover{border-color:var(--ink, #15171a);} .ds-closing-more:hover svg{transform:translateX(3px);} .ds-closing-more:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:3px;border-radius:4px;} .ds-btn-ink{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:1px solid transparent;border-radius:var(--r-control, 10px);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-weight:700;font-size:1.0625rem;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),box-shadow 0.25s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-ink svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-ink:hover svg{transform:translateX(3px);} .ds-btn-ink:active{transform:translateY(1px);} .ds-btn-ink:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:3px;} .ds-btn-ink{background:var(--ink, #15171a);color:#fff;} .ds-btn-ink:hover{background:#2b2f36;} .ds-btn-ink.ds-btn-small{min-height:40px;padding:0 16px;font-size:0.9375rem;}"
     },
     {
       "name": "Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "Text field with its label and hint; invalid is an Accent Ink border with a message.",
+      "description": "Text field with its label and hint; focus is an ink ring and an ink border; invalid is a Danger border with a message.",
       "html": "<div class='ds-form'><div><label class='ds-label' for='ds-a'>Iznos</label><input class='ds-input' id='ds-a' inputmode='decimal' placeholder='250.000'><p class='ds-hint'>U valuti fakture.</p></div><div><label class='ds-label' for='ds-b'>Kurs prema dinaru</label><input class='ds-input' id='ds-b' aria-invalid='true' value='117,2o'><p class='ds-error'>Upišite kurs kao broj.</p></div></div>",
-      "css": ".ds-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;max-width:520px;padding:24px;border:1px solid var(--line, #e3e3dd);border-radius:var(--r-panel, 20px);background:var(--surface, #fff);color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-label{display:block;margin-bottom:6px;font-size:0.9375rem;font-weight:650;line-height:1.3;} .ds-input{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1px solid var(--line-strong, #cfcfc7);border-radius:var(--r-control, 10px);background:var(--surface, #fff);color:var(--ink, #15171a);font:inherit;font-size:1.0625rem;transition:border-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-input::placeholder{color:var(--ink-3, #646a73);} .ds-input:hover{border-color:#a9aca4;} .ds-input:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:1px;border-color:var(--ink, #15171a);} .ds-input[aria-invalid='true']{border-color:var(--accent-ink, #b8400f);} .ds-hint{margin:6px 0 0;color:var(--ink-3, #646a73);font-size:0.875rem;line-height:1.45;} .ds-error{margin:6px 0 0;color:var(--accent-ink, #b8400f);font-size:0.875rem;font-weight:600;line-height:1.45;}"
+      "css": ".ds-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;max-width:520px;padding:24px;border:1px solid var(--line, #e3e3dd);border-radius:var(--r-panel, 20px);background:var(--surface, #fff);color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-label{display:block;margin-bottom:6px;font-size:0.9375rem;font-weight:650;line-height:1.3;} .ds-input{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1px solid var(--line-strong, #cfcfc7);border-radius:var(--r-control, 10px);background:var(--surface, #fff);color:var(--ink, #15171a);font:inherit;font-size:1.0625rem;transition:border-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-input::placeholder{color:var(--ink-3, #646a73);} .ds-input:hover{border-color:#a9aca4;} .ds-input:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:1px;border-color:var(--ink, #15171a);} .ds-input[aria-invalid='true']{border-color:var(--danger, #b8400f);} .ds-hint{margin:6px 0 0;color:var(--ink-3, #646a73);font-size:0.875rem;line-height:1.45;} .ds-error{margin:6px 0 0;color:var(--danger, #b8400f);font-size:0.875rem;font-weight:600;line-height:1.45;}"
     },
     {
       "name": "Chip and draft switch",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "The chip states a fact (example, draft). The draft switch is the round toggle under the chart; orange when on.",
+      "description": "The chip states a fact (example, draft). The draft switch is the round toggle under the chart; orange when on, because a draft is a question about the 365-day window.",
       "html": "<div class='ds-chips'><span class='ds-chip'>Primer</span><button class='ds-toggle' type='button' aria-pressed='false' onclick=\"this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')\"><span class='ds-toggle-box'></span>250.000</button><button class='ds-toggle' type='button' aria-pressed='true' onclick=\"this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')\"><span class='ds-toggle-box'></span>210.960 <span class='ds-toggle-tag'>strana firma</span></button></div>",
-      "css": ".ds-chips{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:24px;background:var(--surface, #fff);color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--tint, #eeeee9);color:var(--ink-2, #4a4f57);font-size:0.8125rem;font-weight:650;line-height:1;} .ds-toggle{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px 0 10px;border:1px solid var(--line-strong, #cfcfc7);border-radius:999px;background:var(--surface, #fff);color:inherit;font:inherit;font-size:0.9375rem;font-weight:650;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.12s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-toggle:hover{border-color:var(--ink, #15171a);} .ds-toggle:active{transform:translateY(1px);} .ds-toggle:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;} .ds-toggle-box{position:relative;width:18px;height:18px;box-sizing:border-box;border:1.5px solid var(--line-strong, #cfcfc7);border-radius:50%;transition:background-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-toggle-box::after{content:'';position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-toggle[aria-pressed='true']{border-color:var(--accent, #f2541b);background:var(--accent-softer, #fff4ee);} .ds-toggle[aria-pressed='true'] .ds-toggle-box{border-color:var(--accent, #f2541b);background:var(--accent, #f2541b);} .ds-toggle[aria-pressed='true'] .ds-toggle-box::after{transform:rotate(45deg) scale(1);} .ds-toggle-tag{color:var(--ink-3, #646a73);font-size:0.8125rem;font-weight:500;}"
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:24px;background:var(--surface, #fff);color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--tint, #eeeee9);color:var(--ink-2, #4a4f57);font-size:0.8125rem;font-weight:650;line-height:1;} .ds-toggle{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px 0 10px;border:1px solid var(--line-strong, #cfcfc7);border-radius:999px;background:var(--surface, #fff);color:inherit;font:inherit;font-size:0.9375rem;font-weight:650;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.12s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-toggle:hover{border-color:var(--ink, #15171a);} .ds-toggle:active{transform:translateY(1px);} .ds-toggle:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:3px;} .ds-toggle-box{position:relative;width:18px;height:18px;box-sizing:border-box;border:1.5px solid var(--line-strong, #cfcfc7);border-radius:50%;transition:background-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-toggle-box::after{content:'';position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-toggle[aria-pressed='true']{border-color:var(--accent, #f2541b);background:var(--accent-softer, #fff4ee);} .ds-toggle[aria-pressed='true'] .ds-toggle-box{border-color:var(--accent, #f2541b);background:var(--accent, #f2541b);} .ds-toggle[aria-pressed='true'] .ds-toggle-box::after{transform:rotate(45deg) scale(1);} .ds-toggle-tag{color:var(--ink-3, #646a73);font-size:0.8125rem;font-weight:500;}"
     },
     {
       "name": "Head navigation",
       "kind": "nav",
       "refersTo": "button-small",
-      "description": "Brand mark and name, three links (the current page has a 2px orange line), sign-in and a small primary button.",
+      "description": "Brand mark and name, three links (the current page has a 3px Brand Green mark under it), sign-in and a small ink button. The head is sticky; shown here with the ground it takes once the page has moved.",
       "html": "<nav class='ds-head'><a class='ds-brand' href='#'><span class='ds-brand-mark'>pp.</span>Paušalni Prihodi</a><span class='ds-head-links'><a class='ds-head-link' href='#'>Cene</a><a class='ds-head-link' href='#' aria-current='page'>Kalkulator</a><a class='ds-head-link' href='#'>Vodiči</a></span><a class='ds-head-link' href='#'>Prijava</a><a class='ds-head-cta' href='#'>Otvori nalog</a></nav>",
-      "css": ".ds-head{display:flex;align-items:center;gap:clamp(12px, 3vw, 36px);min-height:72px;padding:0 24px;background:var(--paper, #f6f6f3);color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.0625rem;letter-spacing:-0.01em;color:inherit;text-decoration:none;white-space:nowrap;} .ds-brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--surface, #fff);border:1px solid var(--line, #e3e3dd);font-size:0.8125rem;font-weight:800;} .ds-head-links{display:flex;align-items:center;gap:clamp(14px, 2.4vw, 30px);margin-right:auto;} .ds-head-link{position:relative;display:inline-block;padding:8px 0;color:var(--ink-2, #4a4f57);font-weight:600;font-size:1rem;text-decoration:none;transition:color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-head-link:hover,.ds-head-link[aria-current='page']{color:var(--ink, #15171a);} .ds-head-link[aria-current='page']::after{content:'';position:absolute;left:0;right:0;bottom:2px;height:2px;border-radius:2px;background:var(--accent, #f2541b);} .ds-head-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:var(--r-control, 10px);background:var(--ink, #15171a);color:#fff;font-weight:700;font-size:0.9375rem;line-height:1;text-decoration:none;white-space:nowrap;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-head-cta:hover{background:#2b2f36;} .ds-head-link:focus-visible,.ds-head-cta:focus-visible,.ds-brand:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;border-radius:4px;}"
+      "css": ".ds-head{display:flex;align-items:center;gap:clamp(12px, 3vw, 36px);min-height:var(--head-h, 72px);padding:0 24px;background:rgb(246 246 243 / 0.84);box-shadow:0 1px 0 var(--line, #e3e3dd);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.0625rem;letter-spacing:-0.01em;color:inherit;text-decoration:none;white-space:nowrap;} .ds-brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--surface, #fff);border:1px solid var(--line, #e3e3dd);font-size:0.8125rem;font-weight:800;} .ds-head-links{display:flex;align-items:center;gap:clamp(14px, 2.4vw, 30px);margin-right:auto;} .ds-head-link{position:relative;display:inline-block;padding:8px 0;color:var(--ink-2, #4a4f57);font-weight:600;font-size:1rem;text-decoration:none;transition:color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-head-link:hover,.ds-head-link[aria-current='page']{color:var(--ink, #15171a);} .ds-head-link[aria-current='page']::after{content:'';position:absolute;left:0;right:0;bottom:1px;height:3px;border-radius:2px;background:var(--brand, #d2f04b);box-shadow:inset 0 0 0 1px var(--brand-edge, #b5d62a);} .ds-head-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:var(--r-control, 10px);background:var(--ink, #15171a);color:#fff;font-weight:700;font-size:0.9375rem;line-height:1;text-decoration:none;white-space:nowrap;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-head-cta:hover{background:#2b2f36;} .ds-head-link:focus-visible,.ds-head-cta:focus-visible,.ds-brand:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:3px;border-radius:4px;}"
     },
     {
       "name": "Limit tiles",
@@ -460,44 +623,54 @@
       "name": "Plan card",
       "kind": "card",
       "refersTo": "plan-card",
-      "description": "A plan: name, price, one sentence, rows with a tick or a dash, the action at the bottom. Rows that are not included get a dash and Ink 3 text. The Pro card differs only by an ink border and the card shadow.",
-      "html": "<article class='ds-plan ds-plan-pro'><h3 class='ds-plan-name'>Pro</h3><p class='ds-plan-price'><span class='ds-plan-amount'>3 €</span><span class='ds-plan-per'>mesečno</span></p><p class='ds-plan-text'>Za one koji fakturišu iste klijente svakog meseca ili im treba SEF XML.</p><ul class='ds-plan-rows'><li><svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3 8.5l3.2 3.2L13 5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg><span>Fakture i klijenti<em>Bez ograničenja</em></span></li><li><svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3 8.5l3.2 3.2L13 5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg><span>Ponavljajuće fakture<em>Da, mesečno</em></span></li><li><svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3 8.5l3.2 3.2L13 5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg><span>SEF XML izvoz</span></li></ul><a class='ds-plan-btn' href='#'>Pogledaj cene <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a></article>",
-      "css": ".ds-plan{display:flex;flex-direction:column;align-items:flex-start;max-width:340px;padding:28px;border:1px solid var(--line, #e3e3dd);border-radius:var(--r-panel, 20px);background:var(--surface, #fff);color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-plan-pro{border-color:var(--ink, #15171a);box-shadow:var(--shadow-card, 0 1px 2px rgb(21 23 26 / 0.04), 0 16px 40px -16px rgb(21 23 26 / 0.14));} .ds-plan-name{margin:0;font-size:1.0625rem;font-weight:700;} .ds-plan-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:10px 0 0;} .ds-plan-amount{font-size:3rem;font-weight:800;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums;} .ds-plan-per{color:var(--ink-2, #4a4f57);font-weight:600;} .ds-plan-text{margin:8px 0 0;color:var(--ink-2, #4a4f57);font-size:0.9375rem;line-height:1.45;} .ds-plan-rows{list-style:none;width:100%;margin:18px 0 24px;padding:18px 0 0;border-top:1px solid var(--line, #e3e3dd);font-size:0.9375rem;line-height:1.4;} .ds-plan-rows li{display:flex;gap:10px;padding:5px 0;} .ds-plan-rows svg{flex:none;width:16px;height:16px;margin-top:3px;} .ds-plan-rows em{display:block;color:var(--ink-3, #646a73);font-style:normal;} .ds-plan-rows .ds-off{color:var(--ink-3, #646a73);} .ds-plan-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;min-height:50px;padding:0 22px;border:1px solid var(--line-strong, #cfcfc7);border-radius:var(--r-control, 10px);background:var(--surface, #fff);color:var(--ink, #15171a);font-weight:700;font-size:1.0625rem;line-height:1;text-decoration:none;transition:border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.12s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-plan-btn svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-plan-btn:hover{border-color:var(--ink, #15171a);} .ds-plan-btn:hover svg{transform:translateX(3px);} .ds-plan-btn:active{transform:translateY(1px);} .ds-plan-btn:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;}"
+      "description": "A plan: name, price, one sentence, rows, the action at the bottom. An included row has a Brand Ink tick; a row that is not included a dash and Ink 3 text; a planned row a dashed ring and the tag \"U pripremi\", never a tick. The Pro card differs only by an ink border and the card shadow.",
+      "html": "<article class='ds-plan ds-plan-pro'><h3 class='ds-plan-name'>Pro</h3><p class='ds-plan-price'><span class='ds-plan-amount'>3 €</span><span class='ds-plan-per'>mesečno</span></p><p class='ds-plan-text'>Za one koji fakturišu iste klijente svakog meseca ili im treba SEF XML.</p><ul class='ds-plan-rows'><li><svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3 8.5l3.2 3.2L13 5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg><span>Fakture i klijenti<em>Bez ograničenja</em></span></li><li><svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3 8.5l3.2 3.2L13 5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg><span>Ponavljajuće fakture<em>Da, mesečno</em></span></li><li><svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M3 8.5l3.2 3.2L13 5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg><span>SEF XML izvoz</span></li><li class='ds-soon'><svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><circle cx='8' cy='8' r='5.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-dasharray='2.6 3.16'/></svg><span><span class='ds-plan-soon'>U pripremi</span>MCP server za AI asistente</span></li></ul><a class='ds-plan-btn' href='#'>Pogledaj cene <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a></article>",
+      "css": ".ds-plan{display:flex;flex-direction:column;align-items:flex-start;max-width:340px;padding:28px;border:1px solid var(--line, #e3e3dd);border-radius:var(--r-panel, 20px);background:var(--surface, #fff);color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-plan-pro{border-color:var(--ink, #15171a);box-shadow:var(--shadow-card, 0 1px 2px rgb(21 23 26 / 0.04), 0 16px 40px -16px rgb(21 23 26 / 0.14));} .ds-plan-name{margin:0;font-size:1.0625rem;font-weight:700;} .ds-plan-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:10px 0 0;} .ds-plan-amount{font-size:3rem;font-weight:800;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums;} .ds-plan-per{color:var(--ink-2, #4a4f57);font-weight:600;} .ds-plan-text{margin:8px 0 0;color:var(--ink-2, #4a4f57);font-size:0.9375rem;line-height:1.45;} .ds-plan-rows{list-style:none;width:100%;margin:18px 0 24px;padding:18px 0 0;border-top:1px solid var(--line, #e3e3dd);font-size:0.9375rem;line-height:1.4;} .ds-plan-rows li{display:flex;gap:10px;padding:5px 0;} .ds-plan-rows svg{flex:none;width:16px;height:16px;margin-top:3px;} .ds-plan-rows em{display:block;color:var(--ink-3, #646a73);font-style:normal;} .ds-plan-rows li:not(.ds-off, .ds-soon) svg{color:var(--brand-ink, #4a6800);} .ds-plan-rows .ds-off{color:var(--ink-3, #646a73);} .ds-plan-rows .ds-soon svg{color:var(--ink-3, #646a73);} .ds-plan-soon{display:inline-flex;align-items:center;height:20px;margin-right:8px;padding:0 8px;border:1px dashed var(--line-strong, #cfcfc7);border-radius:999px;color:var(--ink-2, #4a4f57);font-size:0.75rem;font-weight:650;line-height:1;white-space:nowrap;vertical-align:1px;} .ds-plan-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;min-height:50px;padding:0 22px;border:1px solid var(--line-strong, #cfcfc7);border-radius:var(--r-control, 10px);background:var(--surface, #fff);color:var(--ink, #15171a);font-weight:700;font-size:1.0625rem;line-height:1;text-decoration:none;transition:border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-plan-btn svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-plan-btn:hover{border-color:var(--ink, #15171a);} .ds-plan-btn:hover svg{transform:translateX(3px);} .ds-plan-btn:active{transform:translateY(1px);} .ds-plan-btn:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:3px;}"
     },
     {
       "name": "Question (FAQ accordion)",
       "kind": "custom",
       "refersTo": "body",
-      "description": "Native details between Line Strong rules; the chevron turns when open, the question turns Accent Ink on hover.",
+      "description": "Native details between Line Strong rules; the chevron turns when open, the question turns Brand Ink on hover, and the answer opens and closes where the browser can animate to an automatic height.",
       "html": "<div class='ds-faq'><details class='ds-faq-item' open><summary><span>Kako aplikacija računa limite?</span><svg viewBox='0 0 12 12' fill='none' aria-hidden='true'><path d='M4 2l4 4-4 4' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></summary><div class='ds-faq-answer'>Sabira fakture po datumu izdavanja, za kalendarsku godinu i za 365 dana.</div></details><details class='ds-faq-item'><summary><span>Koliko košta aplikacija?</span><svg viewBox='0 0 12 12' fill='none' aria-hidden='true'><path d='M4 2l4 4-4 4' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></summary><div class='ds-faq-answer'>Besplatan plan je 0 €. Pro je 3 € mesečno ili 29 € godišnje.</div></details></div>",
-      "css": ".ds-faq{max-width:640px;padding:0 24px;background:var(--paper, #f6f6f3);color:var(--ink, #15171a);border-top:1px solid var(--line-strong, #cfcfc7);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-faq-item{border-bottom:1px solid var(--line-strong, #cfcfc7);} .ds-faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;font-size:1.125rem;font-weight:700;line-height:1.3;list-style:none;cursor:pointer;} .ds-faq-item summary::-webkit-details-marker{display:none;} .ds-faq-item summary:hover{color:var(--accent-ink, #b8400f);} .ds-faq-item summary:focus-visible{outline:2px solid var(--accent, #f2541b);outline-offset:3px;border-radius:4px;} .ds-faq-item svg{flex:none;width:14px;height:14px;transform:rotate(90deg);transition:transform 0.2s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-faq-item[open] svg{transform:rotate(-90deg);} .ds-faq-answer{max-width:66ch;padding-bottom:24px;color:var(--ink-2, #4a4f57);font-size:1.0625rem;line-height:1.6;}"
+      "css": ".ds-faq{max-width:640px;padding:0 24px;background:var(--paper, #f6f6f3);color:var(--ink, #15171a);border-top:1px solid var(--line-strong, #cfcfc7);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-faq-item{border-bottom:1px solid var(--line-strong, #cfcfc7);} .ds-faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;font-size:1.125rem;font-weight:700;line-height:1.3;list-style:none;cursor:pointer;} .ds-faq-item summary::-webkit-details-marker{display:none;} .ds-faq-item summary:hover{color:var(--brand-ink, #4a6800);} .ds-faq-item summary:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:3px;border-radius:4px;} .ds-faq-item svg{flex:none;width:14px;height:14px;transform:rotate(90deg);transition:transform 0.2s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-faq-item[open] svg{transform:rotate(-90deg);} .ds-faq-answer{max-width:66ch;padding-bottom:24px;color:var(--ink-2, #4a4f57);font-size:1.0625rem;line-height:1.6;} @supports (interpolate-size: allow-keywords){@media (prefers-reduced-motion: no-preference){.ds-faq-item{interpolate-size:allow-keywords;} .ds-faq-item::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size 0.34s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)),opacity 0.25s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),content-visibility 0.34s allow-discrete;} .ds-faq-item[open]::details-content{block-size:auto;opacity:1;}}}"
     }
   ],
   "narrative": {
     "northStar": "The Calm Ledger",
-    "overview": "The marketing site of Paušalni Prihodi is one light theme: dark ink on off-white paper, white cards, a slightly darker tint for bands, and a single orange accent. It is meant to read as a clear product page that a freelancer would trust with their taxes. One thing is shown and not described: a year of invoices, month by month, and what it adds up to against the two legal limits. Everything around that example is quiet: sentence-case headings, hairlines, generous space, and cards only where they hold something real.\n\nThe site is light only. There is no dark mode: the stylesheets contain no `prefers-color-scheme` rule and no second set of tokens.\n\nThis record was written from the shipped code on branch `redesign/calm` at commit `557ac83` (`src/styles/*.css`, `src/app/fonts.ts`, `src/components/`). It covers the landing page, pricing, the calculator, guides, legal pages and the 404.",
+    "overview": "The marketing site of Paušalni Prihodi is one light theme: dark ink on off-white paper, white cards, a slightly darker tint for bands, and two colours with one job each: lemon green for the brand and the main action, orange for the 365-day window. It is meant to read as a clear product page that a freelancer would trust with their taxes. One thing is shown and not described: a year of invoices, month by month, and what it adds up to against the two legal limits. Everything around that example is quiet: sentence-case headings, hairlines, generous space, and cards only where they hold something real.\n\nThe site is light only. There is no dark mode: the stylesheets contain no `prefers-color-scheme` rule and no second set of tokens.\n\nThis record was written from the shipped code on branch `redesign/calm` at commit `557ac83` and brought up to date with commit `9c6d9c8`, which added the brand green and the movement (`src/styles/*.css`, `src/app/fonts.ts`, `src/components/`). It covers the landing page, pricing, the calculator, guides, legal pages and the 404.",
     "keyCharacteristics": [
       "One light theme: ink on paper, white surfaces, one tint.",
-      "Orange is an accent that belongs to the 365-day window. It never fills a section.",
+      "Two colours, one job each. Lemon green is the brand: the main action, the highlighter stroke, the closing panel, the mark under the current link, the ticks. Orange is the 365-day window and nothing else. Neither fills a section.",
       "One family, Sofia Sans, at regular width and in sentence case. The condensed width is for tiny chart and table labels only.",
       "Three corner radii by role: 10 px controls, 20 px panels, 6 px paper sheets; chips are fully round.",
-      "Flat: 1 px hairlines group things; only two shadows exist, on the example card and the invoice sheet.",
-      "Motion is feedback only and is switched off by reduced motion."
+      "Flat: 1 px hairlines group things; only two shadow tokens exist, for the example card and the invoice sheet.",
+      "Three kinds of movement, each with a reason: the first screen fills in once, six pieces arrive when they come into view, and controls give feedback. Everything is visible by default, and reduced motion removes all of it."
     ],
     "rules": [
       {
+        "name": "The Two Colours Rule",
+        "body": "There are two colours and each has one job. Green is the brand; orange is the 365-day window. Neither stands in for the other, and no third hue is added for a new status, category or highlight.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Is The Brand Rule",
+        "body": "Brand Green is allowed in five places: the green button for the main action of a page, the highlighter stroke under the hook, the closing panel, the mark under the current link, and the text selection. As a tick or a hover colour on a light surface it is Brand Ink. Green always sits under ink text and is never a text colour itself. It is never data: no column, meter or key is green.",
+        "section": "colors"
+      },
+      {
         "name": "The One Orange Rule",
-        "body": "Orange means the 365-day window. In data, ink is the calendar year and orange is the 365 days; nothing else is orange. A new status, category or highlight does not get orange, and no other hue is added for it.",
+        "body": "Orange means the 365-day window: its band and grip, its meter and key, the 8.000.000 figure and its cells, and the drafts that would fall into it. In data, ink is the calendar year and orange is the 365 days. Orange is not a button, a focus ring, a link mark or an error; form errors use Danger.",
         "section": "colors"
       },
       {
         "name": "The Small Orange Rule",
-        "body": "Orange is a band outline, a meter, a key square, one figure, one button on the dark panel. It is never the background of a section, a card or a page.",
+        "body": "Orange is a band outline, a meter, a key square, one figure. It is never the background of a section, a card or a page.",
         "section": "colors"
       },
       {
-        "name": "The Ink Does The Work Rule",
-        "body": "The primary action on paper is an ink button. The orange button exists only on the ink closing panel, where an ink button would disappear.",
+        "name": "The Green First, Ink Second Rule",
+        "body": "The main action of a page is the green button. The ink button is for a second action that still has to read as a button: the account button in the head, the submit button of a form, and the action on the green closing panel, where a green button would disappear.",
         "section": "colors"
       },
       {
@@ -511,13 +684,13 @@
         "section": "typography"
       },
       {
-        "name": "The Second Line In Grey Rule",
-        "body": "Emphasis inside a heading is a change of grey (Ink to Ink 3), not a colour, an italic or a size change.",
+        "name": "The Highlighter Rule",
+        "body": "Emphasis inside a heading is a highlighter stroke: a band of Brand Green 0.66em tall behind the lower part of the words, with corners of 0.14em, and the words stay ink. It is not a text colour, an italic or a size change. It is built once, on the second half of the hook, and a page carries at most one.",
         "section": "typography"
       },
       {
         "name": "The Flat Paper Rule",
-        "body": "A new surface gets a 1 px Line border and no shadow. The two shadows are reserved for the example card (and the Pro plan) and the paper sheet.",
+        "body": "A new surface gets a 1 px Line border and no shadow. The two shadow tokens are reserved for the example card (and the Pro plan) and the paper sheet.",
         "section": "elevation"
       },
       {
@@ -528,7 +701,9 @@
     ],
     "dos": [
       "Do keep the page light: ink on paper, white cards with a 1 px Line border, tint for bands.",
-      "Do use ink for the primary action and keep orange for the 365-day window, focus, and the one button on the closing panel.",
+      "Do keep each colour to its one job: green is the brand, orange is the 365-day window.",
+      "Do use the green button for the main action of a page, and the ink button for a second action that still has to read as a button (the head, a form's submit, the green panel).",
+      "Do set ink on green, and use Brand Ink where green has to be text or a tick on a light surface.",
       "Do pair ink with the calendar year and orange with the 365 days wherever the two limits appear together.",
       "Do set everything in Sofia Sans at regular width and in sentence case; make a heading heavier or larger, not wider or louder.",
       "Do pick a corner by role: 10 px for a control, 20 px for a panel, 6 px for a sheet of paper, fully round for a chip; 14 px for a box nested in a panel.",
@@ -536,19 +711,19 @@
       "Do space sections with `--sec` and keep the page inside the 1200 px column.",
       "Do request tabular figures (`.num`) for every amount and date, and write amounts with full stops between thousands (1.456.160).",
       "Do label invented figures as examples (the \"Primer\" chip, the captions under samples).",
-      "Do keep motion to feedback, and check each new transition with reduced motion on."
+      "Do give movement a reason, keep every start state conditional so the page is whole by default, and check each new one with reduced motion on, without JavaScript and in print."
     ],
     "donts": [
-      "Don't build a black or dark page or a dark full-width band. The only dark surface is the closing panel.",
+      "Don't build a black or dark page, band or panel. Nothing larger than a button or the tooltip is dark.",
       "Don't add texture: no grain, noise, paper effects or patterned backgrounds. The draft hatch is a data mark, not decoration.",
-      "Don't use orange as a large field: no orange section, card, banner or hero background.",
+      "Don't use orange as a large field: no orange section, card, banner or hero background. The one large green field is the closing panel; don't add a second.",
       "Don't set type in capitals or in a condensed display face. Sofia Sans Condensed stays at 0.8125rem and below, in chart and table labels.",
       "Don't put a small decorative label (an eyebrow or kicker) above a heading. A chip is only for a fact such as \"Primer\" or \"Nacrt\".",
       "Don't add a dark mode by inverting tokens; the site is light only until one is designed.",
-      "Don't add a second accent hue, or use orange for a new meaning such as \"new\", \"recommended\" or \"sale\".",
-      "Don't add shadows to ordinary cards, and don't use blur, glass or glows.",
-      "Don't fade or slide content in on scroll or on load.",
-      "Don't put orange text smaller than a large figure on a light background; use Accent Ink."
+      "Don't add a third hue, and don't lend either colour to a new meaning: no orange for \"new\", \"recommended\", \"sale\", a button, focus or an error; no green for data.",
+      "Don't add shadows to ordinary cards, and don't add glass or glows. The only blur is the ground of the head.",
+      "Don't fade or slide in headings, paragraphs or whole sections, and don't hide anything until a script reveals it. Only a piece that is an object (a sheet, a table, a row of cells, cards, the panel) arrives, and it arrives once.",
+      "Don't put orange text smaller than a large figure on a light background. Don't set text in Brand Green at all."
     ]
   }
 }

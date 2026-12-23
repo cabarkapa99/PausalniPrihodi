@@ -20,16 +20,16 @@
   --brand-strong: #c2e52f;
   --brand-edge: #b5d62a;
   --brand-ink: #4a6800;
-  --brand-soft: #eef8c6;
   --on-brand: #15171a;
 
   /* The 365-day window. */
   --accent: #f2541b;
-  --accent-ink: #b8400f;
   --accent-soft: #ffe8dc;
   --accent-softer: #fff4ee;
 
+  /* A problem: an invalid field, a failed send, a limit that is near or passed. */
   --danger: #b8400f;
+  --danger-soft: #fff4ee;
 
   --r-control: 10px;
   --r-panel: 20px;
@@ -397,12 +397,16 @@ textarea.input {
   position: sticky;
   top: 0;
   z-index: 30;
+  /* Its own ground from the start, so the page never shows through the links; at the top of a
+     page it is the page's own colour and cannot be seen. */
+  background: var(--paper);
   transition:
     background-color 0.25s var(--ease),
     box-shadow 0.25s var(--ease);
 }
 
-/* Once the page has moved under it (SiteMotion sets the attribute), the head gets a ground. */
+/* Once the page has moved under it (SiteMotion sets the attribute), the ground turns to frosted
+   paper with a hairline under it. */
 html[data-scrolled] .head {
   background: rgb(246 246 243 / 0.84);
   box-shadow: 0 1px 0 var(--line);

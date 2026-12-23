@@ -44,7 +44,7 @@ export function Hero({
             {comma > 0 ? (
               <>
                 <span>{landing.hook.slice(0, comma + 1)}</span>{" "}
-                <span className="hero__second">
+                <span>
                   <span className="hero__mark">{landing.hook.slice(comma + 2)}</span>
                 </span>
               </>

@@ -225,8 +225,9 @@
   gap: 16px 28px;
 }
 
+/* 4.4:1 on the green */
 .closing .more {
-  border-color: rgb(21 23 26 / 0.4);
+  border-color: rgb(21 23 26 / 0.6);
 }
 
 .closing .more:hover {
