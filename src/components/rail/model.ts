@@ -19,7 +19,8 @@ import {
   rollingTotal,
   windowStart,
 } from "@/lib/limits";
-import { exampleDrafts, exampleInvoices, MONTHS, MONTHS_GENITIVE } from "@/content/rail";
+import { formatAmount } from "@/lib/money";
+import { exampleDrafts, exampleInvoices, MONTHS, MONTHS_GENITIVE, rail } from "@/content/rail";
 
 export const FRAME_COUNT = 24;
 export const BRACKET_FRAMES = 12;
@@ -193,6 +194,26 @@ export const monthGenitive = (month: CalendarMonth) =>
   `${MONTHS_GENITIVE[Number(month.slice(5, 7)) - 1]} ${month.slice(0, 4)}.`;
 
 export const formatDate = (date: CalendarDate) => formatCalendarDate(date);
+
+/** The two readings as one sentence, for the live region. */
+export function readingsSentence(readings: Readings) {
+  const { year, rolling } = readings;
+  return fill(rail.sr.readings, {
+    godina: year.year,
+    godinaIznos: formatAmount(year.total),
+    godinaOstatak:
+      year.over > 0
+        ? fill(rail.sr.overYear, { iznos: formatAmount(year.over) })
+        : fill(rail.sr.remainingYear, { iznos: formatAmount(year.remaining) }),
+    od: formatDate(rolling.start),
+    do: formatDate(rolling.end),
+    danaIznos: formatAmount(rolling.total),
+    danaOstatak:
+      rolling.over > 0
+        ? fill(rail.sr.overRolling, { iznos: formatAmount(rolling.over) })
+        : fill(rail.sr.remainingRolling, { iznos: formatAmount(rolling.remaining) }),
+  });
+}
 
 export const isRealDate = (date: string) => {
   try {

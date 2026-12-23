@@ -6,8 +6,15 @@ import { rail } from "@/content/rail";
 import { addMonths, belgradeDate, type CalendarDate } from "@/lib/limits";
 import { formatAmount } from "@/lib/money";
 
-import { buildFrames, exampleDraftList, fill, firstMonthFor, monthGenitive, readingsFor } from "@/components/rail/model";
-import { readingsSentence } from "@/components/rail/Readings";
+import {
+  buildFrames,
+  exampleDraftList,
+  fill,
+  firstMonthFor,
+  monthGenitive,
+  readingsFor,
+  readingsSentence,
+} from "@/components/rail/model";
 import {
   applyStored,
   exampleStops,

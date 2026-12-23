@@ -64,21 +64,23 @@ export default async function CalculatorPage({ searchParams }: Props) {
           initialReferenceDay={parsed.referenceDay}
           fromQuery={parsed.submitted}
         />
-        <section className="method bench" aria-labelledby="kako-racuna">
-          <h2 id="kako-racuna" className="method__title headline">
-            {calculator.methodTitle}
-          </h2>
-          <div className="window ledger">
-            {calculator.explanation.map((block) => (
-              <div key={block.title} className="ledger__row">
-                <h3>{block.title}</h3>
-                <div className="text">
-                  <Paragraphs text={block.body} />
+        <section className="sec method" aria-labelledby="kako-racuna">
+          <div className="wrap">
+            <h2 id="kako-racuna" className="h2">
+              {calculator.methodTitle}
+            </h2>
+            <div className="notes method__notes">
+              {calculator.explanation.map((block) => (
+                <div key={block.title} className="note">
+                  <h3 className="h3">{block.title}</h3>
+                  <div className="note__body prose-block">
+                    <Paragraphs text={block.body} />
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+            <p className="method__disclaimer">{calculator.disclaimer}</p>
           </div>
-          <p className="method__disclaimer">{calculator.disclaimer}</p>
         </section>
       </main>
       <Footer site={site} />

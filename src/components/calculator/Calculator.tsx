@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
-import { Readings, readingsSentence } from "@/components/rail/Readings";
-import { Strip } from "@/components/rail/Strip";
+import { LimitTiles } from "@/components/limits/LimitTiles";
+import { MonthChart } from "@/components/limits/MonthChart";
 import {
   buildFrames,
   exampleItems,
@@ -12,10 +12,11 @@ import {
   formatDate,
   MAX_END,
   MIN_END,
+  readingsSentence,
   type StripItem,
   windowEndAt,
 } from "@/components/rail/model";
-import { ArrowMark, NotchMark, ReturnMark, TapeMark } from "@/components/site/Marks";
+import { ArrowMark } from "@/components/site/Marks";
 import { calculatorUi } from "@/content/calculator";
 import { rail } from "@/content/rail";
 import type { CalculatorContent } from "@/content/types";
@@ -27,12 +28,12 @@ import {
   isBlankRow,
   type RowProblem,
 } from "@/lib/calculator";
-import { belgradeDate, type CalendarDate } from "@/lib/limits";
+import { belgradeDate, type CalendarDate, type CalendarMonth } from "@/lib/limits";
 import { CURRENCIES, type Currency, formatAmount, formatRate } from "@/lib/money";
 import { pluralIndex } from "@/lib/plural";
 
 const STORAGE_KEY = "pausalni-prihodi:kalkulator";
-/** The bracket settles on frame edges: windows ending on the last day of a month. */
+/** The 365-day window settles on month edges: windows ending on the last day of a month. */
 const CALC_STOPS = Array.from({ length: MAX_END - MIN_END + 1 }, (_, index) => MIN_END + index);
 const BLANK_ROWS = 3;
 
@@ -84,6 +85,13 @@ export function Calculator(props: Props) {
   });
   const nextKey = useRef(100);
   const [referenceDay, setReferenceDay] = useState<CalendarDate>(props.initialReferenceDay ?? referenceDate);
+  // The two years on the chart follow the reference day when it is typed, loaded or restored, but
+  // not while the 365-day window is moved on the chart: the chart stays put under the pointer.
+  const [first, setFirst] = useState<CalendarMonth>(() => firstMonthFor(props.initialReferenceDay ?? referenceDate));
+  const chooseDay = useCallback((day: CalendarDate) => {
+    setReferenceDay(day);
+    setFirst(firstMonthFor(day));
+  }, []);
   const [year, setYear] = useState<number>(props.initialYear ?? Number((props.initialReferenceDay ?? referenceDate).slice(0, 4)));
   const [showErrors, setShowErrors] = useState(props.fromQuery);
   const [today, setToday] = useState<CalendarDate>(referenceDate);
@@ -109,10 +117,10 @@ export function Calculator(props: Props) {
           setRows([...withKeys(stored.rows, 200), { ...emptyRow(), key: "b-stored" }]);
           if (typeof stored.year === "number") setYear(stored.year);
           if (typeof stored.referenceDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(stored.referenceDay)) {
-            setReferenceDay(stored.referenceDay);
+            chooseDay(stored.referenceDay);
           }
         } else if (!props.initialReferenceDay && today !== referenceDate) {
-          setReferenceDay(today);
+          chooseDay(today);
           setYear(Number(today.slice(0, 4)));
         }
       } catch {
@@ -152,8 +160,7 @@ export function Calculator(props: Props) {
     }
   }, [rows, year, referenceDay, referenceDate]);
 
-  // The strip: entries around the reference day.
-  const first = firstMonthFor(referenceDay);
+  // The chart: entries around the reference day.
   const items: StripItem[] = useMemo(
     () =>
       result.rows.flatMap((rowResult, index) =>
@@ -214,18 +221,13 @@ export function Calculator(props: Props) {
     const today = belgradeDate(new Date());
     setRows([...withKeys(exampleRows(today), nextKey.current), { ...emptyRow(), key: `n${nextKey.current + 50}` }]);
     nextKey.current += 100;
-    setReferenceDay(today);
+    chooseDay(today);
     setYear(Number(today.slice(0, 4)));
     setShowErrors(false);
   };
 
-  const onBracket = useCallback(
-    (edge: number) => {
-      const day = windowEndAt(first, Math.round(edge));
-      setReferenceDay(day);
-    },
-    [first],
-  );
+  // The window moved on the chart: the reference day is the last day of the month it now ends in.
+  const onWindow = useCallback((stop: number) => setReferenceDay(windowEndAt(first, Math.round(stop))), [first]);
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     // With JavaScript the results are already live; the button only shows what still needs fixing.
@@ -262,57 +264,57 @@ export function Calculator(props: Props) {
 
   return (
     <>
-      <section className="stage stage--calc bench" aria-labelledby="kalkulator-naslov">
-        <div className="stage__hook">
-          <div className="window hook calc__head">
-            <h1 id="kalkulator-naslov" className="calc__title headline">
+      <section className="calc-top" aria-labelledby="kalkulator-naslov">
+        <div className="wrap">
+          <div className="page-head">
+            <h1 id="kalkulator-naslov" className="h1">
               {content.heading}
             </h1>
-            <p className="text">{content.intro}</p>
-            <p className="calc__limits soft">{content.limitations}</p>
+            <p className="lead">{content.intro}</p>
+            <p className="page-head__note">{content.limitations}</p>
+          </div>
+          <div className="demo">
+            <LimitTiles readings={readings} overHref={overHref} idPrefix="kalkulator" />
+            <p className="sr-only" aria-live="polite" aria-atomic="true">
+              {announcement}
+            </p>
+            <MonthChart
+              firstMonth={first}
+              today={today}
+              frames={frames}
+              windowEnd={referenceDay}
+              stops={CALC_STOPS}
+              onWindow={onWindow}
+              label={fill(rail.sr.strip, { od: `januara ${first.slice(0, 4)}.`, do: `decembra ${Number(first.slice(0, 4)) + 1}.` })}
+            />
+            <div className="demo__foot">
+              <ul className="keys" aria-label={rail.legend.title}>
+                <li>
+                  <i className="swatch swatch--domestic" aria-hidden="true" />
+                  {rail.chart.domestic}
+                </li>
+                <li>
+                  <i className="swatch swatch--foreign" aria-hidden="true" />
+                  {rail.chart.foreign}
+                  <span className="keys__note">{rail.chart.foreignNote}</span>
+                </li>
+              </ul>
+              <p className="demo__hint">{rail.help.dragPointer}</p>
+            </div>
           </div>
         </div>
-        <div className="stage__readings">
-          <Readings readings={readings} overHref={overHref} idPrefix="kalkulator" />
-          <p className="sr-only" aria-live="polite" aria-atomic="true">
-            {announcement}
-          </p>
-        </div>
-        <Strip
-          firstMonth={first}
-          today={today}
-          frames={frames}
-          windowEnd={referenceDay}
-          stops={CALC_STOPS}
-          onBracket={onBracket}
-          dragCue={rail.help.dragPointer}
-          label={fill(rail.sr.strip, { od: `januara ${first.slice(0, 4)}.`, do: `decembra ${Number(first.slice(0, 4)) + 1}.` })}
-        />
-        <dl className="legend calc__legend" aria-label={rail.legend.title}>
-          <div className="legend__item">
-            <dt>
-              <span className="legend__glyph legend__glyph--sent" aria-hidden="true">
-                <TapeMark />
-              </span>
-              FAKTURA
-            </dt>
-            <dd>Faktura koju ste upisali; ulazi u oba zbira.</dd>
-          </div>
-          <div className="legend__item">
-            <dt>
-              <span className="legend__glyph legend__glyph--foreign" aria-hidden="true">
-                <NotchMark />
-              </span>
-              {rail.legend.foreign.label}
-            </dt>
-            <dd>{rail.legend.foreign.text}</dd>
-          </div>
-        </dl>
       </section>
 
-      <section className="calc bench" aria-labelledby="kalkulator-fakture">
-        <form className="window calc__form" method="get" action="/kalkulator" onSubmit={onSubmit} noValidate>
-          <h2 id="kalkulator-fakture" className="calc__form-title">
+      <div className="wrap calc">
+        <form
+          className="calc__form"
+          method="get"
+          action="/kalkulator"
+          onSubmit={onSubmit}
+          noValidate
+          aria-labelledby="kalkulator-fakture"
+        >
+          <h2 id="kalkulator-fakture" className="h3">
             Fakture
           </h2>
           <div className="calc__globals">
@@ -320,12 +322,12 @@ export function Calculator(props: Props) {
               <label htmlFor="calc-do">{ui.fields.referenceDay}</label>
               <input
                 id="calc-do"
-                className="input input--date"
+                className="input"
                 type="date"
                 name="do"
                 value={referenceDay}
                 aria-describedby="calc-do-hint"
-                onChange={(event) => event.target.value && setReferenceDay(event.target.value)}
+                onChange={(event) => event.target.value && chooseDay(event.target.value)}
               />
               <p id="calc-do-hint" className="calc__hint">
                 {ui.fields.referenceDayHint}
@@ -335,7 +337,7 @@ export function Calculator(props: Props) {
               <label htmlFor="calc-g">{ui.fields.year}</label>
               <input
                 id="calc-g"
-                className="input input--year"
+                className="input"
                 type="number"
                 name="g"
                 inputMode="numeric"
@@ -370,7 +372,7 @@ export function Calculator(props: Props) {
                         <label htmlFor={`${id}-d`}>{labels.entryDate}</label>
                         <input
                           id={`${id}-d`}
-                          className="input input--date"
+                          className="input"
                           type="date"
                           name={`d${index}`}
                           value={row.date}
@@ -383,7 +385,7 @@ export function Calculator(props: Props) {
                         <label htmlFor={`${id}-a`}>{labels.entryAmount}</label>
                         <input
                           id={`${id}-a`}
-                          className="input"
+                          className="input num"
                           name={`a${index}`}
                           inputMode="decimal"
                           autoComplete="off"
@@ -415,7 +417,7 @@ export function Calculator(props: Props) {
                         <label htmlFor={`${id}-r`}>{ui.fields.rate}</label>
                         <input
                           id={`${id}-r`}
-                          className="input"
+                          className="input num"
                           name={`r${index}`}
                           inputMode="decimal"
                           autoComplete="off"
@@ -452,7 +454,7 @@ export function Calculator(props: Props) {
                           <span>{ui.fields.flag}</span>
                         </label>
                       </div>
-                      <button type="button" className="tool calc__remove" onClick={() => removeRow(row.key)}>
+                      <button type="button" className="calc__remove js-only" onClick={() => removeRow(row.key)}>
                         {ui.buttons.remove}
                         <span className="sr-only"> {fill(ui.fields.row, { broj: index + 1 })}</span>
                       </button>
@@ -462,7 +464,7 @@ export function Calculator(props: Props) {
                         {problems.map((problem) => (
                           <li key={problem}>{problemText(problem, row)}</li>
                         ))}
-                        {rowResult?.afterReferenceDay ? <li>{ui.errors.afterReferenceDay}</li> : null}
+                        {rowResult?.afterReferenceDay ? <li className="is-note">{ui.errors.afterReferenceDay}</li> : null}
                       </ul>
                     ) : null}
                   </fieldset>
@@ -472,79 +474,84 @@ export function Calculator(props: Props) {
           </ol>
 
           <div className="calc__buttons">
-            <button type="button" className="tool" onClick={addRow}>
+            <button type="button" className="btn btn--quiet btn--small js-only" onClick={addRow}>
               {labels.addEntry}
             </button>
-            <button type="button" className="tool" onClick={loadExample}>
+            <button type="button" className="btn btn--quiet btn--small js-only" onClick={loadExample}>
               {ui.buttons.example}
             </button>
-            <button type="button" className="tool" onClick={clearAll}>
-              <ReturnMark />
+            <button type="button" className="btn btn--quiet btn--small js-only" onClick={clearAll}>
               {ui.buttons.clear}
             </button>
-            <button type="submit" className="action action--small calc__submit">
+            <button type="submit" className="btn btn--primary btn--small calc__submit">
               {labels.calculate}
             </button>
           </div>
-          <p className="calc__store js-only">{content.storageNote}</p>
-          <noscript>
-            <style>{".js-only{display:none}"}</style>
-            <p className="calc__store">{content.noscript}</p>
-          </noscript>
-          <p className="calc__hint">
-            {ui.fields.flagHint} {ui.fields.clientHint}
-          </p>
+          <div className="calc__notes">
+            <p className="js-only">{content.storageNote}</p>
+            <noscript>
+              <style>{".js-only{display:none!important}"}</style>
+              <p>{content.noscript}</p>
+            </noscript>
+            <p>
+              {ui.fields.flagHint} {ui.fields.clientHint}
+            </p>
+          </div>
         </form>
 
-        <div className="calc__results field--orange" aria-labelledby="kalkulator-rezultat">
-          <h2 id="kalkulator-rezultat" className="calc__results-title">
+        <section className="calc__results" aria-labelledby="kalkulator-rezultat">
+          <h2 id="kalkulator-rezultat" className="h3">
             Rezultat
           </h2>
           {hasEntries ? (
             <>
-              <div className="calc__result-block">
-                <h3 className="label">{fill(ui.results.yearHeading, { godina: year })}</h3>
+              <div className="calc__block">
+                <h3 className="calc__block-title">{fill(ui.results.yearHeading, { godina: year })}</h3>
                 {sentences.map((sentence) => (
                   <p key={sentence}>{sentence}</p>
                 ))}
               </div>
-              <div className="calc__result-block">
-                <h3 className="label">{fill(ui.results.rollingHeading, { od, do: doDay })}</h3>
+              <div className="calc__block">
+                <h3 className="calc__block-title">{fill(ui.results.rollingHeading, { od, do: doDay })}</h3>
                 {rollingSentences.map((sentence) => (
                   <p key={sentence}>{sentence}</p>
                 ))}
               </div>
               {result.stillAvailable ? (
-                <div className="calc__result-block">
+                <div className="calc__block">
                   <p>{fill(ui.results.canDomestic, { iznos: `${formatAmount(result.stillAvailable.domestic)} RSD` })}</p>
                   <p>{fill(ui.results.canForeign, { iznos: `${formatAmount(result.stillAvailable.foreign)} RSD` })}</p>
                 </div>
               ) : null}
-              {result.excluded.count > 0 ? (
-                <p>
-                  {fill(excludedTemplate, {
-                    broj: result.excluded.count,
-                    iznos: `${formatAmount(result.excluded.total)} RSD`,
-                  })}
-                </p>
-              ) : null}
-              {result.outsideYear.count > 0 ? (
-                <p>{fill(outsideTemplate, { broj: result.outsideYear.count, godina: year })}</p>
+              {result.excluded.count > 0 || result.outsideYear.count > 0 ? (
+                <div className="calc__block calc__block--quiet">
+                  {result.excluded.count > 0 ? (
+                    <p>
+                      {fill(excludedTemplate, {
+                        broj: result.excluded.count,
+                        iznos: `${formatAmount(result.excluded.total)} RSD`,
+                      })}
+                    </p>
+                  ) : null}
+                  {result.outsideYear.count > 0 ? (
+                    <p>{fill(outsideTemplate, { broj: result.outsideYear.count, godina: year })}</p>
+                  ) : null}
+                </div>
               ) : null}
             </>
           ) : (
-            <p>{ui.results.empty}</p>
+            <p className="calc__empty">{ui.results.empty}</p>
           )}
           <div className="calc__cta">
             <p>{content.ctaLine}</p>
-            <a className="action action--plate" href={signUp}>
+            <a className="btn btn--primary" href={signUp}>
               {primaryActionLabel}
               <ArrowMark />
             </a>
-            <p className="action-field__note">{primaryActionNote}</p>
+            <p className="calc__cta-note">{primaryActionNote}</p>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </>
   );
 }

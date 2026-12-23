@@ -227,9 +227,12 @@ export function MonthChart({ firstMonth, today, frames, windowEnd, stops, onWind
             })}
           </ol>
 
-          <div className="chart__today" aria-hidden="true">
-            <span>{rail.chart.today}</span>
-          </div>
+          {/* The calculator may show two years that do not include today. */}
+          {todayPos > 0 && todayPos <= FRAME_COUNT ? (
+            <div className="chart__today" aria-hidden="true">
+              <span>{rail.chart.today}</span>
+            </div>
+          ) : null}
 
           <div
             className="chart__window"
