@@ -11,7 +11,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "payload": "payload",
-    "payload:importmap": "payload generate:importmap --config payload.config.mjs",
+    "payload:importmap": "payload generate:importmap",
+    "payload:types": "payload generate:types",
     "seed": "tsx scripts/seed-payload.mjs"
   },
   "dependencies": {

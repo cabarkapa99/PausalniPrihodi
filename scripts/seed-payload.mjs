@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { getPayload } from "payload";
-import payloadConfigModule from "../payload.config.mjs";
+import payloadConfigModule from "../src/payload.config.ts";
 
 const config = payloadConfigModule.default ?? payloadConfigModule;
 const APP_URL = "https://app.pausalni-prihodi.com";

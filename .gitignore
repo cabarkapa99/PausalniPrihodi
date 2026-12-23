@@ -48,3 +48,6 @@ next-env.d.ts
 .impeccable/mocks/
 .impeccable/build/
 .local/
+
+# local Payload uploads (S3 is off in development)
+/media/
