@@ -42,3 +42,12 @@ next-env.d.ts
 
 # allow the committed template
 !.env.example
+
+# local-only working state (design tooling scratch, private dev database)
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/build/
+.local/
+
+# local Payload uploads (S3 is off in development)
+/media/

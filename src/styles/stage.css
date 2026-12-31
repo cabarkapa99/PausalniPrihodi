@@ -1,0 +1,389 @@
+/* The opening of the home page and the two limits, over one model of the example year
+   (src/components/scene). Three states, set on <html> before the first paint (SiteDocument) and
+   kept by YearStage:
+
+   - No attribute (no JavaScript, no WebGL): the opening's words, then the two limits as an ordinary
+     section. The canvas is not shown.
+   - data-scene="still" (reduced motion): the same, with the model standing still behind the
+     opening.
+   - data-scene="on": the canvas stays in the window behind the whole stretch; the opening fills the
+     first window and each of the three texts passes over the model in a window of its own. */
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  /* the opening goes up under the floating head */
+  margin-top: calc(-1 * var(--head-h));
+}
+
+.stage__scene {
+  display: none;
+}
+
+/* The words ------------------------------------------------------------------------------- */
+
+.hero {
+  padding: calc(var(--head-h) + clamp(28px, 5vw, 72px)) 0 clamp(40px, 6vw, 72px);
+}
+
+.hero__text {
+  max-width: 40rem;
+}
+
+.hero__title > span {
+  display: block;
+}
+
+/* The second half of the hook, marked the way a figure gets marked in a ledger. */
+.hero__mark {
+  padding: 0 0.16em;
+  margin: 0 -0.16em;
+  border-radius: 0.14em;
+  background: linear-gradient(var(--brand), var(--brand)) no-repeat 0 78% / 100% 0.66em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.hero__lead {
+  max-width: 34rem;
+  margin-top: clamp(20px, 2.2vw, 28px);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 28px;
+}
+
+.hero__note {
+  margin-top: 14px;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+
+/* The two limits, plain ------------------------------------------------------------------- */
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+  padding: var(--sec) 0 0;
+}
+
+.story .wrap {
+  width: auto;
+  height: 100%;
+}
+
+.story__step--intro {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(12px, 2vw, 28px);
+}
+
+.cap--year,
+.cap--days {
+  height: 100%;
+}
+
+@media (max-width: 860px) {
+  .story {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cap--intro .lead {
+  margin-top: 20px;
+}
+
+.cap--intro .more {
+  margin-top: 24px;
+}
+
+.cap--year,
+.cap--days {
+  padding: clamp(24px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: var(--surface);
+}
+
+.cap__title {
+  display: grid;
+  gap: 6px;
+}
+
+.cap__figure {
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.cap--days .cap__figure {
+  color: var(--accent);
+}
+
+.cap__period {
+  color: var(--ink-2);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.cap__text {
+  max-width: 54ch;
+  margin-top: 16px;
+  color: var(--ink-2);
+}
+
+/* Twenty-four months: the calendar year is the second twelve, the 365 days any twelve. Shown where
+   the model is not. */
+.span {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 3px;
+  max-width: 34rem;
+  margin-top: 20px;
+}
+
+.span i {
+  height: 14px;
+  border-radius: 3px;
+  background: var(--tint);
+}
+
+.cap--year .span i:nth-child(n + 13) {
+  background: var(--ink);
+}
+
+.cap--days .span i:nth-child(n + 8):nth-child(-n + 19) {
+  background: var(--accent);
+}
+
+html[data-scene="on"] .span {
+  display: none;
+}
+
+.cap__example {
+  max-width: 54ch;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 550;
+}
+
+/* With the model ---------------------------------------------------------------------------- */
+
+html[data-scene] .stage__scene {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* standing still, it belongs to the opening only */
+html[data-scene="still"] .stage__scene {
+  bottom: auto;
+  height: 100vh;
+  height: 100svh;
+}
+
+html[data-scene] .stage.is-live .stage__scene {
+  opacity: 1;
+  transition: opacity 600ms var(--ease);
+}
+
+.stage__window {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+}
+
+html[data-scene="still"] .stage__window {
+  position: static;
+  height: 100%;
+}
+
+.stage__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+html[data-scene] .hero {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-bottom: 0;
+}
+
+html[data-scene="on"] .story {
+  display: block;
+  width: auto;
+  padding: 0;
+}
+
+html[data-scene="on"] .story .wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  height: auto;
+}
+
+html[data-scene="on"] .story__step {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100lvh;
+  margin: 0;
+}
+
+html[data-scene="on"] .story__step:last-child {
+  /* the model is still being added up when these words arrive: they stay a while */
+  min-height: 130vh;
+  min-height: 130lvh;
+  align-items: flex-start;
+  padding-top: 32vh;
+}
+
+html[data-scene="on"] .cap {
+  width: min(27rem, 100%);
+  height: auto;
+  padding: clamp(22px, 2.4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+html[data-scene="on"] .cap--intro .lead {
+  margin-top: 14px;
+  font-size: 1.0625rem;
+}
+
+html[data-scene="on"] .cap--intro .more {
+  margin-top: 18px;
+}
+
+html[data-scene="on"] .cap__figure {
+  font-size: clamp(2.5rem, 1.8rem + 2vw, 3.25rem);
+}
+
+/* Names in the model: placed by the scene, a frame at a time. */
+.tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  white-space: nowrap;
+  line-height: 1.15;
+  transition: opacity 240ms var(--ease);
+  will-change: transform;
+}
+
+.tag > * {
+  display: block;
+}
+
+.tag b {
+  font-weight: 750;
+}
+
+.tag i {
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 550;
+}
+
+/* over the ceiling of a post */
+.tag--cap {
+  margin: -44px 0 0 2px;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+}
+
+/* on the near upper corner of the glass case */
+.tag--days {
+  margin: -30px 0 0 2px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  /* ink on the orange: white is 3.5:1 at this size */
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 0.8125rem;
+}
+
+/* on the face of a tower, under its top, as it grows */
+.tag--sum {
+  translate: -50% 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 750;
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.5);
+}
+
+/* The example to try ------------------------------------------------------------------------ */
+
+/* The stretch above ends on an empty table: the example follows closely. */
+html[data-scene="on"] .try {
+  padding-top: clamp(24px, 4vw, 56px);
+}
+
+.try__head {
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.try__head .lead {
+  margin-top: 14px;
+}
+
+@media (max-width: 760px) {
+  html[data-scene="on"] .story__step {
+    align-items: flex-start;
+    padding-top: calc(var(--head-h) + 20px);
+  }
+
+  html[data-scene="on"] .story__step:last-child {
+    padding-top: calc(var(--head-h) + 20px);
+  }
+
+  html[data-scene="on"] .cap {
+    padding: 18px 20px;
+  }
+
+  html[data-scene="on"] .cap__figure {
+    font-size: 2.25rem;
+  }
+
+  html[data-scene="on"] .cap__text {
+    margin-top: 10px;
+    font-size: 0.9375rem;
+  }
+
+  html[data-scene="on"] .cap__example {
+    margin-top: 10px;
+    padding-top: 10px;
+    font-size: 0.875rem;
+  }
+
+  .tag--cap {
+    font-size: 0.9375rem;
+  }
+}
+
+@media print {
+  html[data-scene] .stage__scene {
+    display: none;
+  }
+}

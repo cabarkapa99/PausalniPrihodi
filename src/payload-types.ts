@@ -71,6 +71,7 @@ export interface Config {
     media: Media;
     'contact-submissions': ContactSubmission;
     'legal-pages': LegalPage;
+    guides: Guide;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +83,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     'contact-submissions': ContactSubmissionsSelect<false> | ContactSubmissionsSelect<true>;
     'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
+    guides: GuidesSelect<false> | GuidesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -93,29 +95,17 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'site-settings': SiteSetting;
-    hero: Hero;
-    features: Feature;
-    'trust-section': TrustSection;
-    'app-preview': AppPreview;
-    'social-proof': SocialProof;
+    landing: Landing;
     pricing: Pricing;
     faq: Faq;
-    'final-cta': FinalCta;
-    'migration-notice': MigrationNotice;
-    'contact-info': ContactInfo;
+    calculator: Calculator;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
-    hero: HeroSelect<false> | HeroSelect<true>;
-    features: FeaturesSelect<false> | FeaturesSelect<true>;
-    'trust-section': TrustSectionSelect<false> | TrustSectionSelect<true>;
-    'app-preview': AppPreviewSelect<false> | AppPreviewSelect<true>;
-    'social-proof': SocialProofSelect<false> | SocialProofSelect<true>;
+    landing: LandingSelect<false> | LandingSelect<true>;
     pricing: PricingSelect<false> | PricingSelect<true>;
     faq: FaqSelect<false> | FaqSelect<true>;
-    'final-cta': FinalCtaSelect<false> | FinalCtaSelect<true>;
-    'migration-notice': MigrationNoticeSelect<false> | MigrationNoticeSelect<true>;
-    'contact-info': ContactInfoSelect<false> | ContactInfoSelect<true>;
+    calculator: CalculatorSelect<false> | CalculatorSelect<true>;
   };
   locale: null;
   widgets: {
@@ -178,7 +168,6 @@ export interface User {
 export interface Media {
   id: number;
   alt: string;
-  prefix?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -201,6 +190,10 @@ export interface ContactSubmission {
   email: string;
   subject: string;
   message: string;
+  /**
+   * Prazno znači da email nije poslat (SMTP nije podešen ili slanje nije uspelo).
+   */
+  notifiedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -212,6 +205,13 @@ export interface LegalPage {
   id: number;
   slug: 'privacy' | 'terms' | 'cookies' | 'refund';
   title: string;
+  /**
+   * Jedna ili dve rečenice o tome šta strana pokriva.
+   */
+  description?: string | null;
+  /**
+   * Datum kada se tekst poslednji put suštinski promenio.
+   */
   lastModified: string;
   content: {
     root: {
@@ -228,6 +228,48 @@ export interface LegalPage {
     };
     [k: string]: unknown;
   };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guides".
+ */
+export interface Guide {
+  id: number;
+  title: string;
+  /**
+   * Deo adrese posle /vodici/, npr. limiti-za-pausalce.
+   */
+  slug: string;
+  summary?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  sources?:
+    | {
+        title: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  lastModified: string;
+  /**
+   * Objaviti tek kada vlasnik proveri tekst.
+   */
+  published?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -270,6 +312,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'legal-pages';
         value: number | LegalPage;
+      } | null)
+    | ({
+        relationTo: 'guides';
+        value: number | Guide;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -342,7 +388,6 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
-  prefix?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -364,6 +409,7 @@ export interface ContactSubmissionsSelect<T extends boolean = true> {
   email?: T;
   subject?: T;
   message?: T;
+  notifiedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -374,8 +420,30 @@ export interface ContactSubmissionsSelect<T extends boolean = true> {
 export interface LegalPagesSelect<T extends boolean = true> {
   slug?: T;
   title?: T;
+  description?: T;
   lastModified?: T;
   content?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guides_select".
+ */
+export interface GuidesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  summary?: T;
+  body?: T;
+  sources?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+        id?: T;
+      };
+  lastModified?: T;
+  published?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -425,102 +493,68 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface SiteSetting {
   id: number;
-  siteName: string;
-  appUrl: string;
-  contactEmail: string;
+  siteName?: string | null;
+  appUrl?: string | null;
+  contactEmail?: string | null;
   contactPhone?: string | null;
-  metaTitle: string;
-  metaDescription: string;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  /**
+   * Ne koristi se: sajt sam pravi sliku za deljenje (src/app/(frontend)/opengraph-image.tsx).
+   */
   ogImage?: (number | null) | Media;
+  paymentsLine?: string | null;
+  contentNote?: string | null;
+  copyrightHolder?: string | null;
+  /**
+   * Podaci operatera za pravne strane i strukturisane podatke. Popunjava vlasnik.
+   */
+  operator?: {
+    legalName?: string | null;
+    pib?: string | null;
+    registrationNumber?: string | null;
+    address?: string | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "hero".
+ * via the `definition` "landing".
  */
-export interface Hero {
+export interface Landing {
   id: number;
-  badgeText?: string | null;
-  heading: string;
-  subheading: string;
-  primaryCtaText: string;
-  primaryCtaUrl: string;
-  secondaryCtaText: string;
-  secondaryCtaUrl: string;
-  ctaSubtext?: string | null;
-  stats?:
+  hook?: string | null;
+  supportingLine?: string | null;
+  primaryActionLabel?: string | null;
+  primaryActionNote?: string | null;
+  secondaryActionLabel?: string | null;
+  signInLabel?: string | null;
+  shareTitle?: string | null;
+  shareDescription?: string | null;
+  sections?:
     | {
-        value: string;
-        label: string;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "features".
- */
-export interface Feature {
-  id: number;
-  heading: string;
-  items: {
-    iconName?: string | null;
-    title: string;
-    description: string;
-    id?: string | null;
-  }[];
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "trust-section".
- */
-export interface TrustSection {
-  id: number;
-  heading: string;
-  items?:
-    | {
-        value: string;
-        label: string;
-        description?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "app-preview".
- */
-export interface AppPreview {
-  id: number;
-  eyebrow: string;
-  heading: string;
-  description: string;
-  appUrl: string;
-  ctaText: string;
-  ctaUrl: string;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "social-proof".
- */
-export interface SocialProof {
-  id: number;
-  heading: string;
-  testimonials?:
-    | {
-        name: string;
-        role: string;
-        text: string;
-        rating?: number | null;
+        /**
+         * Stalni identifikator koji strana koristi (npr. faktura, limiti, kpo). Ne menjati.
+         */
+        key: string;
+        title?: string | null;
+        /**
+         * Pasusi su odvojeni praznim redom. [tekst](/putanja) pravi link ka strani sajta.
+         */
+        body?: string | null;
+        items?:
+          | {
+              title: string;
+              text?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        linkLabel?: string | null;
+        /**
+         * Putanja na ovom sajtu, npr. /vodici/kpo-knjiga. Link ka neobjavljenom vodiču se ne prikazuje.
+         */
+        linkHref?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -533,21 +567,58 @@ export interface SocialProof {
  */
 export interface Pricing {
   id: number;
-  heading: string;
-  subheading?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  heading?: string | null;
+  intro?: string | null;
   plans?:
     | {
-        name: string;
-        price: string;
-        period?: string | null;
-        features?:
+        key: 'free' | 'pro';
+        name?: string | null;
+        subtitle?: string | null;
+        description?: string | null;
+        prices?:
           | {
-              value: string;
+              amount: number;
+              currency: 'EUR' | 'RSD';
+              period: 'month' | 'year' | 'forever';
+              note?: string | null;
               id?: string | null;
             }[]
           | null;
-        ctaText: string;
-        ctaUrl: string;
+        features?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        actionLabel?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  comparison?:
+    | {
+        label: string;
+        free: string;
+        pro: string;
+        id?: string | null;
+      }[]
+    | null;
+  footnote?: string | null;
+  explanation?:
+    | {
+        title: string;
+        /**
+         * [tekst](/putanja) pravi link ka strani sajta.
+         */
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  questions?:
+    | {
+        question: string;
+        answer: string;
         id?: string | null;
       }[]
     | null;
@@ -560,7 +631,7 @@ export interface Pricing {
  */
 export interface Faq {
   id: number;
-  heading: string;
+  heading?: string | null;
   items?:
     | {
         question: string;
@@ -573,44 +644,36 @@ export interface Faq {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "final-cta".
+ * via the `definition` "calculator".
  */
-export interface FinalCta {
+export interface Calculator {
   id: number;
-  heading: string;
-  subheading: string;
-  primaryCtaText: string;
-  primaryCtaUrl: string;
-  secondaryCtaText?: string | null;
-  secondaryCtaUrl?: string | null;
-  ctaSubtext?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "migration-notice".
- */
-export interface MigrationNotice {
-  id: number;
-  enabled?: boolean | null;
-  heading: string;
-  description: string;
-  ctaText: string;
-  ctaUrl: string;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "contact-info".
- */
-export interface ContactInfo {
-  id: number;
-  heading: string;
-  subheading: string;
-  email: string;
-  liveChatHours?: string | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  limitations?: string | null;
+  storageNote?: string | null;
+  methodTitle?: string | null;
+  explanation?:
+    | {
+        title: string;
+        body: string;
+        id?: string | null;
+      }[]
+    | null;
+  labels?: {
+    entryDate?: string | null;
+    entryAmount?: string | null;
+    addEntry?: string | null;
+    calculate?: string | null;
+    calendarYearTotal?: string | null;
+    rollingTotal?: string | null;
+    remaining?: string | null;
+  };
+  noscript?: string | null;
+  disclaimer?: string | null;
+  ctaLine?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -626,29 +689,16 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   metaTitle?: T;
   metaDescription?: T;
   ogImage?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "hero_select".
- */
-export interface HeroSelect<T extends boolean = true> {
-  badgeText?: T;
-  heading?: T;
-  subheading?: T;
-  primaryCtaText?: T;
-  primaryCtaUrl?: T;
-  secondaryCtaText?: T;
-  secondaryCtaUrl?: T;
-  ctaSubtext?: T;
-  stats?:
+  paymentsLine?: T;
+  contentNote?: T;
+  copyrightHolder?: T;
+  operator?:
     | T
     | {
-        value?: T;
-        label?: T;
-        id?: T;
+        legalName?: T;
+        pib?: T;
+        registrationNumber?: T;
+        address?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -656,68 +706,32 @@ export interface HeroSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "features_select".
+ * via the `definition` "landing_select".
  */
-export interface FeaturesSelect<T extends boolean = true> {
-  heading?: T;
-  items?:
+export interface LandingSelect<T extends boolean = true> {
+  hook?: T;
+  supportingLine?: T;
+  primaryActionLabel?: T;
+  primaryActionNote?: T;
+  secondaryActionLabel?: T;
+  signInLabel?: T;
+  shareTitle?: T;
+  shareDescription?: T;
+  sections?:
     | T
     | {
-        iconName?: T;
+        key?: T;
         title?: T;
-        description?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "trust-section_select".
- */
-export interface TrustSectionSelect<T extends boolean = true> {
-  heading?: T;
-  items?:
-    | T
-    | {
-        value?: T;
-        label?: T;
-        description?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "app-preview_select".
- */
-export interface AppPreviewSelect<T extends boolean = true> {
-  eyebrow?: T;
-  heading?: T;
-  description?: T;
-  appUrl?: T;
-  ctaText?: T;
-  ctaUrl?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "social-proof_select".
- */
-export interface SocialProofSelect<T extends boolean = true> {
-  heading?: T;
-  testimonials?:
-    | T
-    | {
-        name?: T;
-        role?: T;
-        text?: T;
-        rating?: T;
+        body?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+        linkLabel?: T;
+        linkHref?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -729,22 +743,56 @@ export interface SocialProofSelect<T extends boolean = true> {
  * via the `definition` "pricing_select".
  */
 export interface PricingSelect<T extends boolean = true> {
+  metaTitle?: T;
+  metaDescription?: T;
   heading?: T;
-  subheading?: T;
+  intro?: T;
   plans?:
     | T
     | {
+        key?: T;
         name?: T;
-        price?: T;
-        period?: T;
+        subtitle?: T;
+        description?: T;
+        prices?:
+          | T
+          | {
+              amount?: T;
+              currency?: T;
+              period?: T;
+              note?: T;
+              id?: T;
+            };
         features?:
           | T
           | {
-              value?: T;
+              text?: T;
               id?: T;
             };
-        ctaText?: T;
-        ctaUrl?: T;
+        actionLabel?: T;
+        id?: T;
+      };
+  comparison?:
+    | T
+    | {
+        label?: T;
+        free?: T;
+        pro?: T;
+        id?: T;
+      };
+  footnote?: T;
+  explanation?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  questions?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
         id?: T;
       };
   updatedAt?: T;
@@ -770,43 +818,37 @@ export interface FaqSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "final-cta_select".
+ * via the `definition` "calculator_select".
  */
-export interface FinalCtaSelect<T extends boolean = true> {
+export interface CalculatorSelect<T extends boolean = true> {
+  metaTitle?: T;
+  metaDescription?: T;
   heading?: T;
-  subheading?: T;
-  primaryCtaText?: T;
-  primaryCtaUrl?: T;
-  secondaryCtaText?: T;
-  secondaryCtaUrl?: T;
-  ctaSubtext?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "migration-notice_select".
- */
-export interface MigrationNoticeSelect<T extends boolean = true> {
-  enabled?: T;
-  heading?: T;
-  description?: T;
-  ctaText?: T;
-  ctaUrl?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "contact-info_select".
- */
-export interface ContactInfoSelect<T extends boolean = true> {
-  heading?: T;
-  subheading?: T;
-  email?: T;
-  liveChatHours?: T;
+  intro?: T;
+  limitations?: T;
+  storageNote?: T;
+  methodTitle?: T;
+  explanation?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  labels?:
+    | T
+    | {
+        entryDate?: T;
+        entryAmount?: T;
+        addEntry?: T;
+        calculate?: T;
+        calendarYearTotal?: T;
+        rollingTotal?: T;
+        remaining?: T;
+      };
+  noscript?: T;
+  disclaimer?: T;
+  ctaLine?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

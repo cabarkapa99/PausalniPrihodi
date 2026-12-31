@@ -1,12 +1,11 @@
-export const SITE_URL = "https://pausalni-prihodi.com";
-export const APP_URL = "https://app.pausalni-prihodi.com";
+import { APP_URL, SITE_URL as PRODUCTION_SITE_URL } from "@/content/site";
 
-export const defaultSiteSettings = {
-  siteName: "Paušalni Prihodi",
-  appUrl: APP_URL,
-  contactEmail: "podrska@pausalni-prihodi.com",
-  contactPhone: "+381 62 145 5633",
-  metaTitle: "Paušalni Prihodi | Digitalni alat za paušalce",
-  metaDescription:
-    "Digitalni alat za praćenje prihoda, evidenciju troškova i bolju finansijsku kontrolu za paušalne preduzetnike.",
-};
+/**
+ * The public origin used for canonical URLs, the sitemap and structured data. Baked in at build
+ * time from NEXT_PUBLIC_SITE_URL (http://localhost:<port> under scripts/dev-local.sh).
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION_SITE_URL).replace(/\/$/, "");
+
+export { APP_URL };
+
+export const absoluteUrl = (path: string) => new URL(path, `${SITE_URL}/`).toString();

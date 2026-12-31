@@ -21,6 +21,8 @@ services:
       SITE_URL: ${SITE_URL}
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
       REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
+      # Proxies appending to X-Forwarded-For: nginx edge + Traefik (behind Cloudflare).
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-2}
       CONTACT_EMAIL: ${CONTACT_EMAIL:-}
       # Mail (contact form)
       SMTP_HOST: ${SMTP_HOST:-}
@@ -28,6 +30,7 @@ services:
       SMTP_SECURE: ${SMTP_SECURE:-false}
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
       # S3 media storage (same bucket/credentials as the app, under a prefix).
       S3_BUCKET: ${S3_BUCKET:-}
       S3_REGION: ${S3_REGION:-}
