@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { inline, Paragraphs } from "@/components/site/InlineText";
 import { ArrowMark, CheckMark, ChevronMark, DashMark } from "@/components/site/Marks";
@@ -25,21 +25,13 @@ function SectionLink({ section, href }: { section: LandingSection; href?: string
   );
 }
 
-/** The opening: the hook, one sentence, the two actions, and the example under them. */
-export function Hero({
-  landing,
-  signUp,
-  children,
-}: {
-  landing: LandingContent;
-  signUp: string;
-  children: ReactNode;
-}) {
+/** The opening's words: the hook, one sentence and the two actions. The model of the year stands behind them. */
+export function Hero({ landing, signUp }: { landing: LandingContent; signUp: string }) {
   const comma = landing.hook.indexOf(", ");
   return (
     <section className="hero" aria-labelledby="udarna">
       <div className="wrap">
-        <div className="hero__top">
+        <div className="hero__text">
           <h1 id="udarna" className="h1 hero__title">
             {comma > 0 ? (
               <>
@@ -52,20 +44,34 @@ export function Hero({
               landing.hook
             )}
           </h1>
-          <div className="hero__side">
-            <p className="lead">{landing.supportingLine}</p>
-            <div className="hero__actions">
-              <a className="btn btn--primary" href={signUp}>
-                {landing.primaryActionLabel}
-                <ArrowMark />
-              </a>
-              <Link className="more" href="/kalkulator">
-                {landing.secondaryActionLabel}
-                <ArrowMark />
-              </Link>
-              <p className="hero__note">{landing.primaryActionNote}</p>
-            </div>
+          <p className="lead hero__lead">{landing.supportingLine}</p>
+          <div className="hero__actions">
+            <a className="btn btn--primary" href={signUp}>
+              {landing.primaryActionLabel}
+              <ArrowMark />
+            </a>
+            <Link className="more" href="/kalkulator">
+              {landing.secondaryActionLabel}
+              <ArrowMark />
+            </Link>
           </div>
+          <p className="hero__note">{landing.primaryActionNote}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The example to try by hand: the chart, the window to drag, the drafts to switch on. */
+export function TrySection({ title, lead, children }: { title: string; lead: string; children: ReactNode }) {
+  return (
+    <section className="sec try" aria-labelledby="primer">
+      <div className="wrap">
+        <div className="try__head rise" data-seen="">
+          <h2 id="primer" className="h2">
+            {title}
+          </h2>
+          <p className="lead">{lead}</p>
         </div>
         {children}
       </div>
@@ -82,7 +88,7 @@ export function InvoiceSection({ section }: SectionProps) {
   return (
     <section className="sec sec--tint invoice" aria-labelledby="faktura">
       <div className="wrap invoice__grid">
-        <div className="invoice__copy">
+        <div className="invoice__copy rise" data-seen="">
           <h2 id="faktura" className="h2">
             {section.title}
           </h2>
@@ -117,44 +123,23 @@ function splitLimit(title: string) {
   return at > 0 ? { figure: title.slice(0, at), period: title.slice(at + 5) } : { figure: title, period: "" };
 }
 
-export function LimitsSection({ section, link }: SectionProps) {
-  return (
-    <section className="sec limits" aria-labelledby="limiti">
-      <div className="wrap">
-        <div className="limits__head">
-          <h2 id="limiti" className="h2">
-            {section.title}
-          </h2>
-          <div className="lead prose-block">
-            <Paragraphs text={section.body} />
-          </div>
+/** The two limits, as the words that pass over the model of the year (YearStage). */
+export function limitsForStage({ section, link }: SectionProps) {
+  const [year, days] = section.items.map((item) => ({ ...splitLimit(item.title), text: inline(item.text) }));
+  return {
+    intro: (
+      <>
+        <h2 id="limiti" className="h2">
+          {section.title}
+        </h2>
+        <div className="lead prose-block">
+          <Paragraphs text={section.body} />
         </div>
-        {section.items.length ? (
-          <div className="limits__pair" data-seen="">
-            {section.items.map((item, index) => {
-              const { figure, period } = splitLimit(item.title);
-              return (
-                <article key={item.title} className={`limit limit--${index === 0 ? "year" : "rolling"}`}>
-                  <h3 className="limit__title">
-                    <span className="limit__figure num">{figure}</span>
-                    <span className="limit__period">RSD {period}</span>
-                  </h3>
-                  {/* Twenty-four months: the calendar year is fixed, the 365 days move. */}
-                  <div className="span" aria-hidden="true">
-                    {Array.from({ length: 24 }, (_, cell) => (
-                      <i key={cell} style={{ "--c": cell } as CSSProperties} />
-                    ))}
-                  </div>
-                  <p className="limit__text">{inline(item.text)}</p>
-                </article>
-              );
-            })}
-          </div>
-        ) : null}
-        <SectionLink section={section} href={link} />
-      </div>
-    </section>
-  );
+      </>
+    ),
+    steps: year && days ? ([year, days] as const) : null,
+    more: <SectionLink section={section} href={link} />,
+  };
 }
 
 // An invented page of the book, in the columns of the KPO form the app exports.
@@ -265,7 +250,7 @@ export function PlansSection({
   return (
     <section className="sec plans" aria-labelledby="planovi">
       <div className="wrap plans__grid">
-        <div className="plans__copy">
+        <div className="plans__copy rise" data-seen="">
           <h2 id="planovi" className="h2">
             {section.title}
           </h2>
@@ -308,7 +293,7 @@ export function SefSection({
   return (
     <section className="sec sec--tint sef">
       <div className="wrap sef__grid">
-        <div className="sef__copy" aria-labelledby="sef">
+        <div className="sef__copy rise" data-seen="" aria-labelledby="sef">
           <h2 id="sef" className="h2">
             {section.title}
           </h2>

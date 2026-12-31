@@ -12,7 +12,11 @@ const LINKS: { place: Place; href: string; label: string }[] = [
   { place: "vodici", href: "/vodici", label: "Vodiči" },
 ];
 
-/** The head of every page: the mark and the name, three links, sign-in and the way to an account. */
+/**
+ * The head of every page: a bar that floats over the top of the page, with the mark and the name,
+ * three links, sign-in and the way to an account. The page it belongs to stands in a capsule of its
+ * own.
+ */
 export function Head({ place, appUrl = APP_URL }: { place: Place; appUrl?: string }) {
   const app = appUrl.replace(/\/$/, "");
   return (
@@ -20,31 +24,25 @@ export function Head({ place, appUrl = APP_URL }: { place: Place; appUrl?: strin
       <a className="skip" href="#sadrzaj">
         Preskoči na sadržaj
       </a>
-      <nav className="head__nav wrap" aria-label="Glavni meni">
-        <Link href="/" className="brand" aria-current={place === "home" ? "page" : undefined}>
-          <span className="brand__mark">
-            <Image src={logo} alt="" width={20} height={21} priority />
+      <nav className="pill" aria-label="Glavni meni">
+        <Link href="/" className="pill__brand" aria-current={place === "home" ? "page" : undefined}>
+          <span className="pill__mark">
+            <Image src={logo} alt="" width={18} height={19} priority />
           </span>
-          <span className="brand__name">Paušalni Prihodi</span>
+          <span className="pill__name">Paušalni Prihodi</span>
           <span className="sr-only">, početna strana</span>
         </Link>
-        <ul className="head__links">
-          {LINKS.map((link) => (
-            <li key={link.href}>
-              <Link className="head__link" href={link.href} aria-current={place === link.place ? "page" : undefined}>
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <div className="head__side">
-          <a className="head__link" href={`${app}/sign-in`}>
-            Prijava
-          </a>
-          <a className="btn btn--ink btn--small head__cta" href={`${app}/sign-up`}>
-            Otvori nalog
-          </a>
-        </div>
+        {LINKS.map((link) => (
+          <Link key={link.href} className="pill__link" href={link.href} aria-current={place === link.place ? "page" : undefined}>
+            {link.label}
+          </Link>
+        ))}
+        <a className="pill__link pill__signin" href={`${app}/sign-in`}>
+          Prijava
+        </a>
+        <a className="pill__link pill__cta" href={`${app}/sign-up`}>
+          Otvori nalog
+        </a>
       </nav>
     </header>
   );

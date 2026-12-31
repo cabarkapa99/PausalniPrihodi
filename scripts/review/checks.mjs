@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const require = createRequire(path.join(repo, "package.json"));
 const { chromium } = require("playwright-core");
+const sharp = require("sharp");
 const base = process.env.REVIEW_BASE ?? "http://localhost:3120";
 const reviewDir = path.resolve(process.argv[2] ?? path.join(repo, ".impeccable/review"));
 const buildLabel = process.argv[3] ?? "";
@@ -51,9 +52,13 @@ async function fresh(context, route, name, { clear = true } = {}) {
     await page.reload({ waitUntil: "load" });
   }
   await page.evaluate(() => document.fonts.ready);
-  // The first screen's intro (motion.css) has finished: its last part, the handle's nudge, ends
-  // 3.6 s after the page starts loading.
-  await sleep(route === "/" ? 3800 : 400);
+  if (route === "/") {
+    // The example to try stands below the opening and the two limits: bring it into view and let
+    // its arrival finish (motion.css; the last part, the handle's nudge, ends 3.3 s after it comes
+    // into view).
+    await page.evaluate(() => document.querySelector(".demo")?.scrollIntoView({ block: "start", behavior: "instant" }));
+    await sleep(3700);
+  } else await sleep(400);
   return page;
 }
 
@@ -78,6 +83,14 @@ const chartState = () => {
 const settled = async (page) => {
   await sleep(520);
   return page.evaluate(chartState);
+};
+// The pieces marked to arrive when they come into view (data-seen), in page order.
+const PIECES = [".try__head", ".demo", ".invoice__copy", ".sheet", ".kpo", ".rate", ".plans__copy", ".plans__cards", ".sef__copy", ".closing__panel"];
+// How far the colours of a part of the window spread (the largest standard deviation of a channel):
+// plain paper is close to 0, the model of the year drawn on it is not.
+const pictureSpread = async (page, clip) => {
+  const { channels } = await sharp(await page.screenshot({ clip })).stats();
+  return Math.round(Math.max(...channels.slice(0, 3).map((channel) => channel.stdev)) * 10) / 10;
 };
 const onStop = (edge, today) => Math.abs(edge - Math.round(edge)) < 0.001 || Math.abs(edge - today) < 0.001;
 
@@ -249,43 +262,91 @@ try {
     stillTiles = still.tiles;
     add("reduced-motion-nothing-waits",
       "prefers-reduced-motion: reduce, 1440x900, /: jumped to the bottom and counted the marked pieces still waiting to arrive.",
-      still, still.pieces === 6 && still.waiting === 0 && still.arrived === 0);
+      still, still.pieces === PIECES.length && still.waiting === 0 && still.arrived === 0);
+    // The model of the year stands still behind the opening, and the two limits are an ordinary section.
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await sleep(1200);
+    const standing = await page.evaluate(() => {
+      const stage = document.querySelector(".stage");
+      const scene = document.querySelector(".stage__scene").getBoundingClientRect();
+      const tags = [...document.querySelectorAll(".tag--cap, .tag--days")];
+      const cap = document.querySelector(".cap--year").getBoundingClientRect();
+      return {
+        scene: document.documentElement.getAttribute("data-scene"),
+        live: stage.classList.contains("is-live"),
+        sceneHeight: Math.round(scene.height),
+        window: innerHeight,
+        namesShown: tags.filter((tag) => getComputedStyle(tag).opacity === "1").length,
+        stageHeightInWindows: Math.round((stage.offsetHeight / innerHeight) * 10) / 10,
+        limitCardWidth: Math.round(cap.width),
+      };
+    });
+    const standingPicture = await pictureSpread(page, { x: 0, y: 500, width: 1440, height: 380 });
+    add("reduced-motion-model-stands",
+      "prefers-reduced-motion: reduce, 1440x900, /: at the top, read the scene's state, its size, the names shown in it, and how far the colours of the lower part of the first screen spread (a drawn model is dark on paper).",
+      { ...standing, pictureSpread: standingPicture },
+      standing.scene === "still" && standing.live && standing.sceneHeight <= standing.window && standing.namesShown === 3 && standing.stageHeightInWindows < 2.6 && standing.limitCardWidth > 400 && standingPicture > 12);
     await page.close();
     await context.close();
   }
 
-  // 5b. Motion allowed: the first screen's count ends on the right figures, the pieces further down
-  // wait below the screen and arrive when scrolled to, and the head takes its ground once the page moves.
+  // 5b. Motion allowed: the model of the year is drawn behind the opening, scrolling adds each limit
+  // up to the figure its words quote, the example to try counts in when it arrives, and the pieces
+  // further down wait below the screen and arrive when scrolled to.
   {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    const page = await fresh(context, "/", "motion");
+    const page = await context.newPage();
+    watch(page, "motion");
+    await page.goto(base + "/", { waitUntil: "load" });
+    await page.evaluate(() => document.fonts.ready);
+    // the camera's own way down takes 4.6 s
+    await sleep(5600);
     const atTop = await page.evaluate(() => ({
-      tiles: [...document.querySelectorAll(".tile__num")].map((el) => el.textContent),
-      scrolled: document.documentElement.hasAttribute("data-scrolled"),
+      scene: document.documentElement.getAttribute("data-scene"),
+      live: document.querySelector(".stage").classList.contains("is-live"),
+      namesShown: [...document.querySelectorAll(".tag--cap, .tag--days")].filter((tag) => getComputedStyle(tag).opacity === "1").length,
+      sumsShown: [...document.querySelectorAll(".tag--sum")].filter((tag) => getComputedStyle(tag).opacity === "1").length,
       running: document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations !== Infinity).length,
       seen: [...document.querySelectorAll("[data-seen]")].map((el) => `${el.className.split(" ")[0]}:${el.getAttribute("data-seen")}`),
     }));
+    const picture = await pictureSpread(page, { x: 0, y: 500, width: 1440, height: 380 });
+    // Each limit's words in the middle of the window: the tower's running sum ends on the figure they quote.
+    const sums = [];
+    for (const [cap, tag] of [[".cap--year", ".tag--sum:not(.tag--sum-days)"], [".cap--days", ".tag--sum-days"]]) {
+      await page.evaluate((sel) => document.querySelector(sel).scrollIntoView({ block: "center", behavior: "instant" }), cap);
+      await sleep(2600);
+      sums.push(await page.evaluate(([capSel, tagSel]) => {
+        const sum = document.querySelector(tagSel);
+        const words = document.querySelector(`${capSel} .cap__example`).textContent;
+        return { cap: capSel, onTower: sum.textContent, shown: getComputedStyle(sum).opacity === "1", quoted: words.includes(`${sum.textContent} RSD`), words: words.slice(0, 90) };
+      }, [cap, tag]));
+    }
+    // The example to try counts in and ends on the figures it shows without motion.
+    await page.evaluate(() => document.querySelector(".demo").scrollIntoView({ block: "start", behavior: "instant" }));
+    await sleep(3700);
+    const example = await page.evaluate(() => ({
+      seen: document.querySelector(".demo").getAttribute("data-seen"),
+      tiles: [...document.querySelectorAll(".tile__num")].map((el) => el.textContent),
+      running: document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations !== Infinity).length,
+    }));
     const arrivals = [];
-    for (const sel of [".sheet", ".limits__pair", ".kpo", ".rate", ".plans__cards", ".closing__panel"]) {
+    for (const sel of PIECES.filter((sel) => sel !== ".demo" && sel !== ".try__head")) {
       await page.evaluate((s) => document.querySelector(s).scrollIntoView({ block: "center", behavior: "instant" }), sel);
       await sleep(1900);
       arrivals.push(await page.evaluate((s) => {
         const el = document.querySelector(s);
-        const parts = [el, ...el.querySelectorAll(".span i, tbody tr, .rate__sum > *, .rate__counts li, .plan, :scope > *")];
-        return {
-          sel: s,
-          seen: el.getAttribute("data-seen"),
-          hidden: parts.filter((part) => parseFloat(getComputedStyle(part).opacity) < 0.99).length,
-          scrolled: document.documentElement.hasAttribute("data-scrolled"),
-        };
+        const parts = [el, ...el.querySelectorAll("tbody tr, .rate__sum > *, .rate__counts li, .plan, :scope > *")];
+        return { sel: s, seen: el.getAttribute("data-seen"), hidden: parts.filter((part) => parseFloat(getComputedStyle(part).opacity) < 0.99).length };
       }, sel));
     }
-    add("motion-intro-and-arrivals",
-      "1440x900, /, motion allowed: after the intro read the two figures and the pieces' marks; then scrolled each marked piece to the middle of the screen, waited 1.9 s, and read its mark and the opacity of its parts.",
-      { atTop, stillTiles, arrivals },
-      atTop.tiles.join() === stillTiles.join() && !atTop.scrolled && atTop.running === 0 &&
-        atTop.seen.length === 6 && atTop.seen.every((mark) => mark.endsWith(":wait")) &&
-        arrivals.every((a) => a.seen === "in" && a.hidden === 0 && a.scrolled));
+    add("motion-model-sums-and-arrivals",
+      "1440x900, /, motion allowed: after the camera's own way read the scene's state, the names in it and the spread of colours in the lower part of the first screen; scrolled each limit's words to the middle and read the running sum on its tower against the figure the words quote; scrolled to the example and read its figures after its arrival; then scrolled each marked piece to the middle, waited 1.9 s, and read its mark and the opacity of its parts.",
+      { atTop, pictureSpread: picture, sums, example, stillTiles, arrivals },
+      atTop.scene === "on" && atTop.live && atTop.namesShown === 3 && atTop.sumsShown === 0 && atTop.running === 0 && picture > 12 &&
+        atTop.seen.length === PIECES.length && atTop.seen.every((mark) => mark.endsWith(":wait")) &&
+        sums.every((sum) => sum.shown && sum.quoted) &&
+        example.seen === "in" && example.running === 0 && example.tiles.join() === stillTiles.join() &&
+        arrivals.every((a) => a.seen === "in" && a.hidden === 0));
     await csp(page, "motion");
     await page.close();
     await context.close();
@@ -310,11 +371,15 @@ try {
       contactForm: Boolean(document.querySelector("form.contact")),
       closing: Boolean(document.querySelector(".closing__panel a.btn--ink")),
       waiting: document.querySelectorAll('[data-seen="wait"]').length,
+      scene: document.documentElement.getAttribute("data-scene"),
+      sceneShown: getComputedStyle(document.querySelector(".stage__scene")).display !== "none",
+      limits: [...document.querySelectorAll(".cap__figure")].map((el) => el.textContent),
+      limitWords: [...document.querySelectorAll(".cap__example")].filter((el) => /\d\.\d{3}\.\d{3} RSD/.test(el.textContent)).length,
     }));
     add("no-javascript-home",
       "JavaScript disabled, 1440x900: loaded / and read the server HTML.",
       home,
-      home.h1 && home.tiles.length === 2 && home.columns === 24 && home.bars > 10 && home.slider && home.drafts === 3 && home.signUpHref && home.invoiceLink && home.plans === 2 && home.questions > 0 && home.contactForm && home.closing && home.waiting === 0);
+      home.h1 && home.tiles.length === 2 && home.columns === 24 && home.bars > 10 && home.slider && home.drafts === 3 && home.signUpHref && home.invoiceLink && home.plans === 2 && home.questions > 0 && home.contactForm && home.closing && home.waiting === 0 && home.scene === null && !home.sceneShown && home.limits.join() === "6.000.000,8.000.000" && home.limitWords === 2);
     await page.goto(base + "/kalkulator", { waitUntil: "load" });
     const jsButtonsHidden = await page.evaluate(() => [...document.querySelectorAll(".calc__buttons .js-only")].every((el) => !el.getBoundingClientRect().width));
     await page.locator('input[name="d0"]').fill("2026-03-10");

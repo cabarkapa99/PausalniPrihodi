@@ -30,49 +30,76 @@ function operatorLine(site: Site): string {
 export function Footer({ site }: { site: Site }) {
   const operator = operatorLine(site);
   const year = new Date().getFullYear();
+  const app = site.appUrl.replace(/\/$/, "");
   return (
     <footer className="foot">
-      <div className="foot__grid wrap">
-        <div className="foot__brand">
-          <Link href="/" className="brand">
-            <span className="brand__mark">
-              <Image src={logo} alt="" width={20} height={21} />
-            </span>
-            <span>{site.siteName}</span>
-          </Link>
+      <div className="wrap">
+        <div className="foot__top">
+          <div className="foot__brand">
+            <Link href="/" className="foot__name">
+              <span className="foot__mark">
+                <Image src={logo} alt="" width={22} height={23} />
+              </span>
+              <span>{site.siteName}</span>
+            </Link>
+            <p className="foot__what">Fakture, KPO knjiga i oba limita za paušalce u Srbiji.</p>
+            <a className="btn btn--primary btn--small" href={`${app}/sign-up`}>
+              Otvori besplatan nalog
+            </a>
+          </div>
+          <div className="foot__columns">
+            <nav aria-label="Strane">
+              <p className="foot__head">Sajt</p>
+              <ul className="foot__list">
+                {PAGES.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav aria-label="Aplikacija">
+              <p className="foot__head">Aplikacija</p>
+              <ul className="foot__list">
+                <li>
+                  <a href={`${app}/sign-in`}>Prijava</a>
+                </li>
+                <li>
+                  <a href={`${app}/sign-up`}>Novi nalog</a>
+                </li>
+                <li>
+                  <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+                </li>
+              </ul>
+            </nav>
+            <nav aria-label="Pravne strane">
+              <p className="foot__head">Pravno</p>
+              <ul className="foot__list">
+                {LEGAL.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </div>
-        <nav aria-label="Strane">
-          <p className="foot__head">Sajt</p>
-          <ul className="foot__list">
-            {PAGES.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href}>{link.label}</Link>
-              </li>
-            ))}
-            <li>
-              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
-            </li>
-          </ul>
-        </nav>
-        <nav aria-label="Pravne strane">
-          <p className="foot__head">Pravno</p>
-          <ul className="foot__list">
-            {LEGAL.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href}>{link.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="foot__notes">
-          {operator ? <p>{operator}</p> : null}
-          {site.paymentsLine ? <p>{site.paymentsLine}</p> : null}
-          {site.contentNote ? <p>{site.contentNote}</p> : null}
+        {operator || site.paymentsLine || site.contentNote ? (
+          <div className="foot__notes">
+            {operator ? <p>{operator}</p> : null}
+            {site.paymentsLine ? <p>{site.paymentsLine}</p> : null}
+            {site.contentNote ? <p>{site.contentNote}</p> : null}
+          </div>
+        ) : null}
+        <div className="foot__end">
           {site.copyrightHolder ? (
             <p>
               © {year} {site.copyrightHolder}
             </p>
-          ) : null}
+          ) : (
+            <span />
+          )}
+          <a href="#sadrzaj">Na vrh strane</a>
         </div>
       </div>
     </footer>

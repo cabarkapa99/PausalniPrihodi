@@ -125,7 +125,7 @@ export function LimitDemo({ referenceDate, overHref }: Props) {
   };
 
   return (
-    <div className="demo">
+    <div className="demo" data-seen="">
       {/* Without JavaScript the example is a still picture: its controls are not drawn. */}
       <noscript>
         <style>{".js-only{display:none!important}"}</style>

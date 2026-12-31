@@ -8,14 +8,17 @@ import {
   FaqSection,
   Hero,
   InvoiceSection,
-  LimitsSection,
+  limitsForStage,
   PlansSection,
   SefSection,
+  TrySection,
 } from "@/components/landing/Sections";
 import { LimitDemo } from "@/components/limits/LimitDemo";
+import { YearStage } from "@/components/scene/YearStage";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Footer } from "@/components/site/Footer";
 import { Head } from "@/components/site/Head";
+import { rail } from "@/content/rail";
 import { appLinks, getFaq, getLanding, getPricing, getSite, linkablePath, sectionByKey } from "@/lib/content";
 import { faqPageJsonLd, organizationJsonLd, softwareApplicationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 import { belgradeDate } from "@/lib/limits";
@@ -65,6 +68,8 @@ export default async function Home() {
     sectionLink("/vodici/limiti-za-pausalce"),
   ]);
 
+  const limits = limitsForStage({ section: section("limiti"), link: limitsLink });
+
   return (
     <>
       <JsonLd data={organizationJsonLd(site, absoluteUrl(logo.src))} />
@@ -73,11 +78,21 @@ export default async function Home() {
       <JsonLd data={faqPageJsonLd(faq)} />
       <Head place="home" appUrl={site.appUrl} />
       <main id="sadrzaj">
-        <Hero landing={landing} signUp={links.signUp}>
+        {limits.steps ? (
+          <YearStage
+            referenceDate={referenceDate}
+            hero={<Hero landing={landing} signUp={links.signUp} />}
+            intro={limits.intro}
+            steps={[limits.steps[0], limits.steps[1]]}
+            more={limits.more}
+          />
+        ) : (
+          <Hero landing={landing} signUp={links.signUp} />
+        )}
+        <TrySection title={rail.story.tryTitle} lead={rail.story.tryLead}>
           <LimitDemo referenceDate={referenceDate} overHref={overHref} />
-        </Hero>
+        </TrySection>
         <InvoiceSection section={section("faktura")} />
-        <LimitsSection section={section("limiti")} link={limitsLink} />
         <BooksSection kpo={section("kpo")} kpoLink={kpoLink} foreign={section("inostrani")} />
         <PlansSection section={section("planovi")} link={plansLink} pricing={pricing} signUp={links.signUp} />
         <SefSection section={section("sef")} link={sefLink} planned={section("u-pripremi")} />

@@ -65,6 +65,13 @@ try {
     });
     const response = await page.goto(base + route, { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
+    // The home page's model of the year (standing still here, with reduced motion) is drawn once its
+    // code has arrived.
+    if (route === "/") {
+      await page
+        .waitForFunction(() => !document.documentElement.hasAttribute("data-scene") || document.querySelector(".stage")?.classList.contains("is-live"), null, { timeout: 8000 })
+        .catch(() => issues.push("the model of the year did not start"));
+    }
     if (example) {
       await page.getByRole("button", { name: "Učitaj primer" }).click();
       await page.waitForTimeout(400);

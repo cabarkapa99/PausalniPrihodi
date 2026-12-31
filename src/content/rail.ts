@@ -69,6 +69,19 @@ export const rail = {
     add: "Dodaj nacrt od {iznos} dinara u zbir",
     foreign: "strana firma",
   },
+  // The model of the year behind the opening of the home page (src/components/scene) and the
+  // words that pass over it.
+  story: {
+    yearCap: "6.000.000",
+    yearCapUnit: "limit za godinu",
+    daysCap: "8.000.000",
+    daysCapUnit: "limit za 365 dana",
+    yearLine: "U primeru za {godina}. godinu: izdato {iznos} RSD, ostaje {ostatak} RSD.",
+    daysLine:
+      "U primeru je u 365 dana od {od} do {do} domaćim klijentima izdato {iznos} RSD. Ostaje {ostatak} RSD. Fakture stranim firmama se ne sabiraju.",
+    tryTitle: "Probajte na primeru",
+    tryLead: "Pomerite narandžasti okvir i uključite nacrte. Oba zbira se menjaju odmah.",
+  },
   example: {
     tag: "Primer",
     title: "Godina jednog paušalca, izmišljene fakture",

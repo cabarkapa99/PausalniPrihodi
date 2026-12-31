@@ -49,7 +49,7 @@
   /* arrivals: fast out of the gate, a long settle */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --head-h: 72px;
+  --head-h: 76px;
 }
 
 *,
@@ -393,33 +393,18 @@ textarea.input {
 
 /* Head ------------------------------------------------------------------------------------ */
 
+/* A bar that floats over the top of the page. The head keeps its place in the page's flow (so a
+   page starts below it) and lets everything through but the bar itself. */
 .head {
   position: sticky;
   top: 0;
   z-index: 30;
-  /* Its own ground from the start, so the page never shows through the links; at the top of a
-     page it is the page's own colour and cannot be seen. */
-  background: var(--paper);
-  transition:
-    background-color 0.25s var(--ease),
-    box-shadow 0.25s var(--ease);
-}
-
-/* Once the page has moved under it (SiteMotion sets the attribute), the ground turns to frosted
-   paper with a hairline under it. */
-html[data-scrolled] .head {
-  background: rgb(246 246 243 / 0.84);
-  box-shadow: 0 1px 0 var(--line);
-  -webkit-backdrop-filter: saturate(1.5) blur(14px);
-  backdrop-filter: saturate(1.5) blur(14px);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  html[data-scrolled] .head {
-    background: var(--paper);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: var(--head-h);
+  padding: 14px var(--gutter) 0;
+  pointer-events: none;
 }
 
 .scroll-mark {
@@ -431,151 +416,297 @@ html[data-scrolled] .head {
   pointer-events: none;
 }
 
-.head__nav {
+/* It lies over the paper, the model of the year, panels and pictures, so it brings most of its own
+   ground along. */
+.pill {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 3vw, 36px);
-  min-height: var(--head-h);
+  gap: 2px;
+  max-width: 100%;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.74);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px);
+  backdrop-filter: saturate(1.6) blur(18px);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.7),
+    0 0 0 1px rgb(21 23 26 / 0.07),
+    0 12px 32px -14px rgb(21 23 26 / 0.26);
+  pointer-events: auto;
 }
 
-.brand {
+.pill a {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 1.0625rem;
-  letter-spacing: -0.01em;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
+  transition:
+    color 0.15s var(--ease),
+    background-color 0.15s var(--ease),
+    transform 0.14s var(--ease);
 }
 
-.brand__mark {
+.pill a:hover {
+  color: var(--ink);
+  background: rgb(21 23 26 / 0.06);
+}
+
+.pill a:active {
+  transform: scale(0.97);
+}
+
+.pill a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.pill a:focus-visible {
+  outline-offset: -2px;
+  border-radius: 999px;
+}
+
+.pill .pill__brand {
+  gap: 9px;
+  margin-right: 6px;
+  padding: 0 14px 0 6px;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.pill .pill__brand[aria-current="page"] {
+  background: none;
+  box-shadow: none;
+}
+
+.pill__mark {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
   background: var(--surface);
-  border: 1px solid var(--line);
+  box-shadow: 0 0 0 1px var(--line);
   flex: none;
 }
 
-.brand__mark img {
-  width: 20px;
+.pill__mark img {
+  width: 17px;
   height: auto;
 }
 
-.head__links {
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 2.4vw, 30px);
-  margin-right: auto;
+.pill .pill__signin {
+  margin-left: 6px;
 }
 
-.head__link {
-  position: relative;
-  display: inline-block;
-  padding: 8px 0;
-  color: var(--ink-2);
-  font-weight: 600;
-  font-size: 1rem;
-  text-decoration: none;
-  transition: color 0.15s var(--ease);
+.pill .pill__cta,
+.pill .pill__cta:hover {
+  color: #fff;
+  background: var(--ink);
 }
 
-.head__link:hover,
-.head__link[aria-current="page"] {
-  color: var(--ink);
+.pill .pill__cta:hover {
+  background: #000;
 }
 
-.head__link[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 1px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--brand);
-  box-shadow: inset 0 0 0 1px var(--brand-edge);
+@media (prefers-reduced-transparency: reduce) {
+  .pill {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
-.head__side {
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 2vw, 22px);
+@media (forced-colors: active) {
+  .pill {
+    border: 1px solid;
+  }
+  .pill a[aria-current="page"] {
+    text-decoration: underline;
+  }
 }
 
 @media (max-width: 760px) {
-  .brand__name {
+  :root {
+    --head-h: 68px;
+  }
+  .head {
+    padding-top: 10px;
+  }
+  .pill__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pill .pill__brand {
+    margin-right: 0;
+    padding: 0 6px;
+  }
+  .pill a {
+    padding: 0 12px;
+  }
+  .pill .pill__signin {
+    margin-left: 0;
+  }
+  .pill .pill__cta {
     display: none;
   }
-  :root {
-    --head-h: 64px;
+}
+
+@media (max-width: 360px) {
+  .pill a {
+    padding: 0 9px;
+    font-size: 0.875rem;
   }
-  .head__link {
-    font-size: 0.9375rem;
-  }
-  .head__cta {
+}
+
+@media print {
+  .head {
     display: none;
   }
 }
 
 /* Foot ------------------------------------------------------------------------------------ */
 
+/* The one dark ground of the site: the page ends on ink. */
 .foot {
   margin-top: var(--sec);
-  border-top: 1px solid var(--line);
-  padding: 48px 0 40px;
-  color: var(--ink-2);
+  padding: clamp(48px, 6vw, 80px) 0 28px;
+  background: var(--ink);
+  color: rgb(246 246 243 / 0.72);
   font-size: 0.9375rem;
 }
 
-.foot__grid {
+.foot__top {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: 32px clamp(24px, 4vw, 56px);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px clamp(32px, 6vw, 96px);
 }
 
-.foot .brand {
-  color: var(--ink);
+.foot__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--paper);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.foot__mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--paper);
+  flex: none;
+}
+
+.foot__mark img {
+  width: 22px;
+  height: auto;
+}
+
+.foot__what {
+  max-width: 24em;
+  margin: 16px 0 24px;
+  font-size: 1.0625rem;
+}
+
+.foot__columns {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 32px 24px;
 }
 
 .foot__head {
-  margin-bottom: 10px;
-  color: var(--ink);
+  margin-bottom: 12px;
+  color: var(--paper);
   font-weight: 700;
 }
 
 .foot__list li + li {
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
-.foot a {
+.foot__list a,
+.foot__end a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.15s var(--ease);
 }
 
-.foot a:hover {
-  color: var(--ink);
-  text-decoration: underline;
+.foot__list a:hover,
+.foot__end a:hover {
+  color: var(--brand);
+}
+
+.foot :focus-visible {
+  outline-color: var(--brand);
+}
+
+.foot__notes {
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 24px;
+  border-top: 1px solid rgb(246 246 243 / 0.14);
+  color: rgb(246 246 243 / 0.62);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.foot__notes p {
+  max-width: 78ch;
 }
 
 .foot__notes p + p {
   margin-top: 8px;
 }
 
-.foot__notes {
-  color: var(--ink-3);
+.foot__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(246 246 243 / 0.14);
   font-size: 0.875rem;
-  line-height: 1.5;
 }
 
 @media (max-width: 900px) {
-  .foot__grid {
-    grid-template-columns: 1fr 1fr;
+  .foot__top {
+    grid-template-columns: 1fr;
   }
-  .foot__brand,
-  .foot__notes {
-    grid-column: 1 / -1;
+}
+
+@media (max-width: 620px) {
+  .foot__columns {
+    grid-template-columns: 1fr 1fr;
+    justify-content: stretch;
+  }
+}
+
+@media print {
+  .foot {
+    background: none;
+    color: inherit;
   }
 }
