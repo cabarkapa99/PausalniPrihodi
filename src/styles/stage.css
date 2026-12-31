@@ -333,6 +333,8 @@ html[data-scene="on"] .cap__figure {
   box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.5);
 }
 
+/* The example to try ------------------------------------------------------------------------ */
+
 /* The stretch above ends on an empty table: the example follows closely. */
 html[data-scene="on"] .try {
   padding-top: clamp(24px, 4vw, 56px);

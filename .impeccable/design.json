@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T00:00:00.000Z",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
   "title": "Design System: Paušalni Prihodi",
   "extensions": {
     "colorMeta": {
@@ -18,7 +18,7 @@
           "#e3e3dd",
           "#f6f6f3"
         ],
-        "note": "The strip is the build's own neutrals from dark to light, tokens and literals together; it is shown for the panel and is not a generated scale."
+        "note": "The page background, and on the ink foot the text (at 72%, 9.0:1), the notes (at 62%, 7.0:1), the name and the ground of the mark. The strip is the build's own neutrals from dark to light, tokens and literals together; it is shown for the panel and is not a generated scale."
       },
       "surface": {
         "role": "neutral",
@@ -34,7 +34,7 @@
           "#e3e3dd",
           "#f6f6f3"
         ],
-        "note": "The strip is the build's own neutrals from dark to light, tokens and literals together; it is shown for the panel and is not a generated scale."
+        "note": "Cards, panels, inputs, the capsule of the current page in the head, the captions over the model and the sum tags on its towers. The strip is the build's own neutrals from dark to light, tokens and literals together; it is shown for the panel and is not a generated scale."
       },
       "tint": {
         "role": "neutral",
@@ -66,7 +66,7 @@
           "#e3e3dd",
           "#f6f6f3"
         ],
-        "note": "The strip is the build's own neutrals from dark to light, tokens and literals together; it is shown for the panel and is not a generated scale."
+        "note": "Text, the ink button and the account capsule in the head, the ground of the foot (the one dark ground), the focus ring, the calendar year in data. The model reads the token: domestic blocks, the calendar-year ceiling, the shadows and every name in it are ink. The strip is the build's own neutrals from dark to light, tokens and literals together; it is shown for the panel and is not a generated scale."
       },
       "ink-2": {
         "role": "neutral",
@@ -82,7 +82,7 @@
           "#e3e3dd",
           "#f6f6f3"
         ],
-        "note": "Secondary text. 7.6:1 on paper, 7.1:1 on tint."
+        "note": "Secondary text and links in the head at rest. 7.6:1 on paper, 7.1:1 on tint; 8.1:1 on the head's bar over paper."
       },
       "ink-3": {
         "role": "neutral",
@@ -98,7 +98,7 @@
           "#e3e3dd",
           "#f6f6f3"
         ],
-        "note": "Quietest text. 5.0:1 on paper, 5.4:1 on white, 4.7:1 on tint."
+        "note": "Quietest text, and the month names on the model's table. 5.0:1 on paper, 5.4:1 on white, 4.7:1 on tint."
       },
       "line": {
         "role": "neutral",
@@ -146,7 +146,7 @@
           "#d2f04b",
           "#eef8c6"
         ],
-        "note": "The brand as a fill under ink text (13.9:1): the green button, the highlighter stroke, the closing panel, the mark under the current link, text selection. 1.2:1 against paper, so never text. The strip is the build's own greens from dark to light: brand-ink, brand-edge, brand-strong and brand, with a pale step added for the panel; the first two steps and #7f9f14 are synthesized for the panel only."
+        "note": "The brand as a fill under ink text (13.9:1): the green button, the highlighter stroke, the closing panel, text selection. 1.2:1 against paper, so never text on a light surface. On the ink foot (13.9:1) it is the colour of a link on hover and of the focus ring. The strip is the build's own greens from dark to light: brand-ink, brand-edge, brand-strong and brand, with a pale step added for the panel; the first two steps and #7f9f14 are synthesized for the panel only."
       },
       "brand-strong": {
         "role": "primary",
@@ -178,7 +178,7 @@
           "#d2f04b",
           "#eef8c6"
         ],
-        "note": "1 px inset edge of the green button and of the mark under the current link. 1.5:1 on paper, 1.7:1 on white: a finish, not a boundary."
+        "note": "1 px inset edge of the green button. 1.5:1 on paper, 1.7:1 on white: a finish, not a boundary."
       },
       "brand-ink": {
         "role": "primary",
@@ -210,7 +210,7 @@
           "#ffe8dc",
           "#fff4ee"
         ],
-        "note": "The 365-day window and nothing else. The strip is the build's own oranges from dark to light; the first two steps are synthesized for the panel only, and #ff6a33 was the hover of the orange button that no longer exists. The system uses accent, accent-soft and accent-softer."
+        "note": "The 365-day window and nothing else: the band, grip, meter and key in the example card; in the model of the year the glass case (frame at full strength, fill at 8%, floor at 10%), the ceiling of the 8.000.000 post and the ground of the \"365 dana\" tag (ink text), read from the token; the 8.000.000 figure and twelve cells in the limit captions. The strip is the build's own oranges from dark to light; the first two steps are synthesized for the panel only, and #ff6a33 was the hover of the orange button that no longer exists. The system uses accent, accent-soft and accent-softer."
       },
       "accent-soft": {
         "role": "secondary",
@@ -280,7 +280,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Page headings (.h1). In the hero the second line sits on a green highlighter stroke."
+        "purpose": "Page headings (.h1). In the hero the second line sits on a green highlighter stroke, in a column of at most 40rem."
       },
       "headline": {
         "displayName": "Headline",
@@ -292,7 +292,7 @@
       },
       "figure-limit": {
         "displayName": "Figure, limit",
-        "purpose": "The two legal limits in the limits section; ink for the year, orange for the 365 days."
+        "purpose": "The two legal limits in the limit captions (.cap__figure); ink for the year, orange for the 365 days. clamp(2.5rem, 1.8rem + 2vw, 3.25rem) in a caption over the moving model, 2.25rem on phones."
       },
       "figure-tile": {
         "displayName": "Figure, tile",
@@ -316,7 +316,7 @@
       },
       "secondary": {
         "displayName": "Secondary",
-        "purpose": "Secondary text, tables, the footer, plan rows."
+        "purpose": "Secondary text, tables, links in the head (650), the foot, plan rows."
       },
       "note": {
         "displayName": "Note",
@@ -343,7 +343,7 @@
       {
         "name": "shadow-card",
         "value": "0 1px 2px rgb(21 23 26 / 0.04), 0 16px 40px -16px rgb(21 23 26 / 0.14)",
-        "purpose": "The example card and the Pro plan card."
+        "purpose": "A card that lies on something: the example card, the Pro plan card, and the captions that pass over the moving model."
       },
       {
         "name": "shadow-sheet",
@@ -361,16 +361,31 @@
         "purpose": "The dark tooltip on the chart. A literal, not a token."
       },
       {
-        "name": "head-ground",
-        "value": "0 1px 0 #e3e3dd; background rgb(246 246 243 / 0.84); backdrop-filter saturate(1.5) blur(14px)",
-        "purpose": "The sticky head once the page has moved under it (html[data-scrolled]). The only blur in the system; solid paper without blur under prefers-reduced-transparency: reduce."
+        "name": "head-bar",
+        "value": "inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 0 0 1px rgb(21 23 26 / 0.07), 0 12px 32px -14px rgb(21 23 26 / 0.26); background rgb(255 255 255 / 0.74); backdrop-filter saturate(1.6) blur(18px)",
+        "purpose": "The floating bar of the head: a light inner edge, a faint outer ring and a soft drop over a translucent white ground. The only blur in the system; solid white without blur under prefers-reduced-transparency: reduce; a 1 px border in forced colours."
+      },
+      {
+        "name": "capsule-ring",
+        "value": "0 0 0 1px #e3e3dd",
+        "purpose": "A ring drawn as a shadow, in Line: around the capsule of the current page and the round mark in the head."
+      },
+      {
+        "name": "tag-sum",
+        "value": "0 6px 16px -8px rgb(0 0 0 / 0.5)",
+        "purpose": "The white tag with the running sum on a tower of the model. A literal, not a token."
+      },
+      {
+        "name": "scene-shadow",
+        "value": "three.js ShadowMaterial in the Ink token at opacity 0.2; one directional light, PCF soft shadow map (4096 x 2048, radius 5)",
+        "purpose": "The shadows the model's blocks and posts cast on the page. The only thing drawn on the table, which is the page's own paper."
       }
     ],
     "motion": [
       {
         "name": "ease",
         "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
-        "purpose": "Feedback and every fade; the limits diagram."
+        "purpose": "Feedback and every fade."
       },
       {
         "name": "ease-out",
@@ -378,14 +393,14 @@
         "purpose": "Arrivals: fast at the start, a long settle."
       },
       {
-        "name": "intro-settle",
-        "value": "0.8s ease-out; opacity 0 and translateY(18px); delays 0, 70, 140, 210ms",
-        "purpose": "First screen: the two lines of the hook, the lead and the actions. Declared only under prefers-reduced-motion: no-preference."
+        "name": "scene-curves",
+        "value": "1 - (1 - t)^4 for what arrives; t*t*(3 - 2t) for spans tied to the camera's place; a quintic smooth step for the camera's own way; monotone cubic through the camera keys (src/components/scene/curve.ts, run.ts, pose.ts)",
+        "purpose": "The model eases in code; only its two fades use the CSS tokens."
       },
       {
-        "name": "intro-card",
-        "value": "0.9s ease-out at 260ms; opacity 0, translateY(32px) scale(0.985)",
-        "purpose": "First screen: the example card."
+        "name": "intro-settle",
+        "value": "0.8s ease-out; opacity 0 and translateY(18px); delays 0, 70, 140, 210, 270ms",
+        "purpose": "First screen: the two lines of the hook, the lead, the actions and the note. Declared only under prefers-reduced-motion: no-preference."
       },
       {
         "name": "intro-highlighter",
@@ -393,24 +408,59 @@
         "purpose": "First screen: the green stroke drawn under the second half of the hook."
       },
       {
-        "name": "intro-months",
-        "value": "0.7s ease-out each, from 620ms, 34ms apart (scaleY from 0); totals fade 0.4s from 900ms",
-        "purpose": "First screen: the 24 columns grow from the base line, left to right."
+        "name": "scene-fade",
+        "value": "opacity 600ms on ease",
+        "purpose": "The model's picture becoming visible once it has been drawn (.stage.is-live .stage__scene)."
       },
       {
-        "name": "intro-meters-and-figures",
-        "value": "1.5s from 620ms; meters scaleX from 0 on ease-out; figures count from the limit (script, quartic ease-out)",
-        "purpose": "First screen: the two meters run up while the two figures count down. The figures count only if the page came alive within its first 520ms."
+        "name": "scene-glide",
+        "value": "4.6s, once; months grow 4% to 66% of the way (left to right), posts 34% to 80%, glass case 66% to 100%; hurried up to nine times by scrolling; skipped when the page opens more than 60px down",
+        "purpose": "First screen: the camera comes down by itself from above the whole table to the resting view while the model is built."
       },
       {
-        "name": "intro-window",
-        "value": "0.9s ease-out at 1500ms (clip-path, left to right); today marker 0.4s at 2100ms; grip 0.3s at 2200ms, then one 7px nudge to each side, 1.1s at 2500ms",
-        "purpose": "First screen: the 365-day window is laid over the months and its grip shows it can be dragged."
+        "name": "scene-follow",
+        "value": "camera place = f(scroll), followed with 1 - exp(-dt / 0.16s); keys at 1 (rest), 2 (calendar year), 3 (365 days), 4 (away)",
+        "purpose": "Moving state only: the camera follows the page softly through the two limits. Drawn only while in the window and when something changed."
+      },
+      {
+        "name": "scene-sums",
+        "value": "tied to the camera's place, not to time: each block's flight 40% of its stack's stretch, starts spread over the first 60%, an arc up and towards the reader; stacked blocks 1.75 times wider and lower by the same volume",
+        "purpose": "The blocks of the calendar year, then the domestic blocks of the 365 days, stack under their ceiling; scrolling back takes the tower apart. The running sum shows whole thousands in flight and the exact figure at rest."
+      },
+      {
+        "name": "tag-fade",
+        "value": "opacity 240ms on ease; position by transform, a frame at a time",
+        "purpose": "Names in the model (.tag*) appearing and following their anchors."
+      },
+      {
+        "name": "example-arrival",
+        "value": "opacity 0.5s ease, transform 0.9s ease-out from translateY(32px) scale(0.985)",
+        "purpose": "The example card (.demo) arriving in its section when it comes into view."
+      },
+      {
+        "name": "example-months",
+        "value": "0.7s ease-out each, from 260ms, 34ms apart (scaleY from 0); totals fade 0.4s from 540ms",
+        "purpose": "The example: the 24 columns grow from the base line, left to right."
+      },
+      {
+        "name": "example-meters-and-figures",
+        "value": "1.5s from 260ms; meters scaleX from 0 on ease-out; figures count from the limit (script, quartic ease-out)",
+        "purpose": "The example: the two meters run up while the two figures count down from the limit."
+      },
+      {
+        "name": "example-window",
+        "value": "0.9s ease-out at 1140ms (clip-path, left to right); today marker 0.4s at 1740ms; grip 0.3s at 1840ms, then one 7px nudge to each side, 1.1s at 2140ms",
+        "purpose": "The example: the 365-day window is laid over the months and its grip shows it can be dragged."
       },
       {
         "name": "arrival",
-        "value": "opacity 0.3s to 0.5s on ease; transform or clip-path 0.5s to 1s on ease-out; staggers 28ms to 160ms",
-        "purpose": "Six pieces marked data-seen arrive once when they come into view: the invoice sheet (56px, 2.4deg), the limits cells, the KPO rows, the conversion, the plan cards (32px), the closing panel (opens from inset 18% 6%). Held back only by the script and only if below 92% of the window's height; let in 14% into view."
+        "value": "opacity 0.3s to 0.5s on ease; transform or clip-path 0.5s to 1s on ease-out; staggers 110ms to 160ms",
+        "purpose": "Five pieces marked data-seen arrive once when they come into view: the invoice sheet (56px, 2.4deg), the KPO rows, the conversion, the plan cards (32px), the closing panel (opens from inset 18% 6%). Held back only by the script and only if below 92% of the window's height; let in 14% into view."
+      },
+      {
+        "name": "rise",
+        "value": "opacity 0.4s ease, transform 0.55s ease-out from translateY(12px); children 60ms apart, 180ms at most",
+        "purpose": "Words beside a picture settle in, a line after a line (.rise): next to the example, the invoice, the plan cards and the in-preparation box. Headings and text elsewhere do not move."
       },
       {
         "name": "amount-count",
@@ -424,18 +474,13 @@
       },
       {
         "name": "press",
-        "value": "translateY(1px); 0.18s on buttons, 0.12s on step buttons and draft switches",
+        "value": "translateY(1px); 0.18s on buttons, 0.12s on step buttons and draft switches; scale(0.97) in 0.14s on a capsule in the head",
         "purpose": "A control when pressed."
       },
       {
         "name": "state",
         "value": "0.15s to 0.18s; green button shadow 0.25s",
         "purpose": "Colour and border changes on hover; the arrow of a button or link moving 3px; the green button rising 1px."
-      },
-      {
-        "name": "head-ground",
-        "value": "0.25s",
-        "purpose": "The head taking its translucent ground once the page has moved."
       },
       {
         "name": "chevron",
@@ -463,22 +508,22 @@
         "purpose": "A tile's meter changing value (scaleX)."
       },
       {
-        "name": "limits-diagram",
-        "value": "7s, infinite, alternate",
-        "purpose": "The 365 days sliding by five cells in the limits section; declared only under prefers-reduced-motion: no-preference."
-      },
-      {
         "name": "reduced-motion",
-        "value": "intro and answer-open not declared; nothing held back; figures set without counting; all other animation and transition durations 0.01ms; scroll-behavior auto",
-        "purpose": "prefers-reduced-motion: reduce."
+        "value": "intro and answer-open not declared; nothing held back; figures set without counting; all other animation and transition durations 0.01ms; scroll-behavior auto; html[data-scene=still]: the model drawn once at rest, not following the page",
+        "purpose": "prefers-reduced-motion: reduce. Nothing in the system loops."
       },
       {
         "name": "print",
-        "value": "opacity 1, transform none, clip-path none on [data-seen=wait]",
-        "purpose": "A piece still waiting is forced visible in print."
+        "value": "opacity 1, transform none, clip-path none on [data-seen=wait]; .stage__scene and .head display none; the foot without its ground",
+        "purpose": "A piece still waiting is forced visible in print; the model and the head are not printed."
       }
     ],
     "breakpoints": [
+      {
+        "name": "media-360",
+        "value": "max 360px",
+        "note": "Head: capsules get 9px of side padding and 0.875rem."
+      },
       {
         "name": "media-420",
         "value": "max 420px",
@@ -492,22 +537,22 @@
       {
         "name": "media-620",
         "value": "max 620px",
-        "note": "Plan cards, comparison table, guide rows and calculator fields stack."
+        "note": "Plan cards, comparison table, guide rows and calculator fields stack; the foot's link columns go to two."
       },
       {
         "name": "media-760",
         "value": "max 760px",
-        "note": "Phone head (--head-h 64px, no name, no account button); limits, pricing plans, notes and the 404 go to one column."
+        "note": "Phone head (--head-h 68px, name clipped, no account capsule); captions over the model stand at the top of the window with tighter padding; pricing plans, notes and the 404 go to one column. The model takes its upright camera path under 760px of width."
       },
       {
         "name": "media-860",
         "value": "max 860px",
-        "note": "Panels, questions, comparison and contact go to one column."
+        "note": "Panels, questions, comparison, contact and the two plain limit cards go to one column."
       },
       {
         "name": "media-900",
         "value": "max 900px",
-        "note": "Hero, SEF section; the footer goes to two columns."
+        "note": "SEF section and the top of the foot go to one column."
       },
       {
         "name": "media-960",
@@ -551,7 +596,7 @@
       "name": "Primary button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The green button for the main action of a page (open an account): Brand Green with ink text and a 1 px inset edge; on hover it darkens, rises 1 px and gets a short green shadow. The small size is 40px tall.",
+      "description": "The green button for the main action of a page (open an account): Brand Green with ink text and a 1 px inset edge; on hover it darkens, rises 1 px and gets a short green shadow. The small size is 40px tall and is used in the foot.",
       "html": "<div class='ds-paper-a'><a class='ds-btn-primary' href='#'>Otvori besplatan nalog <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></a><a class='ds-btn-primary ds-btn-small' href='#'>Otvori besplatan nalog</a></div>",
       "css": ".ds-paper-a{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:24px;background:var(--paper, #f6f6f3);} .ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:1px solid transparent;border-radius:var(--r-control, 10px);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-weight:700;font-size:1.0625rem;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),box-shadow 0.25s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-primary svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-primary:hover svg{transform:translateX(3px);} .ds-btn-primary:active{transform:translateY(1px);} .ds-btn-primary:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:3px;} .ds-btn-primary{background:var(--brand, #d2f04b);box-shadow:inset 0 0 0 1px var(--brand-edge, #b5d62a);color:var(--on-brand, #15171a);} .ds-btn-primary:hover{background:var(--brand-strong, #c2e52f);box-shadow:inset 0 0 0 1px var(--brand-edge, #b5d62a),0 10px 24px -12px rgb(74 104 0 / 0.55);transform:translateY(-1px);} .ds-btn-primary:active{transform:translateY(1px);box-shadow:inset 0 0 0 1px var(--brand-edge, #b5d62a);} .ds-btn-small{min-height:40px;padding:0 16px;font-size:0.9375rem;}"
     },
@@ -559,8 +604,8 @@
       "name": "Ink button",
       "kind": "button",
       "refersTo": "button-ink",
-      "description": "A second action that still has to read as a button: the small account button in the head, a form's submit, the action on the green closing panel.",
-      "html": "<div class='ds-paper-i'><button class='ds-btn-ink' type='button'>Pošalji poruku <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></button><a class='ds-btn-ink ds-btn-small' href='#'>Otvori nalog</a></div>",
+      "description": "A second action that still has to read as a button: a form's submit, the action on the green closing panel.",
+      "html": "<div class='ds-paper-i'><button class='ds-btn-ink' type='button'>Pošalji poruku <svg viewBox='0 0 16 16' fill='none' aria-hidden='true'><path d='M2 8h11M9 3.5 13.5 8 9 12.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg></button><button class='ds-btn-ink ds-btn-small' type='button'>Izračunaj</button></div>",
       "css": ".ds-paper-i{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:24px;background:var(--paper, #f6f6f3);} .ds-btn-ink{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:1px solid transparent;border-radius:var(--r-control, 10px);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-weight:700;font-size:1.0625rem;line-height:1;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),border-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),box-shadow 0.25s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-ink svg{width:16px;height:16px;transition:transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-btn-ink:hover svg{transform:translateX(3px);} .ds-btn-ink:active{transform:translateY(1px);} .ds-btn-ink:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:3px;} .ds-btn-ink{background:var(--ink, #15171a);color:#fff;} .ds-btn-ink:hover{background:#2b2f36;} .ds-btn-ink.ds-btn-small{min-height:40px;padding:0 16px;font-size:0.9375rem;}"
     },
     {
@@ -598,10 +643,26 @@
     {
       "name": "Head navigation",
       "kind": "nav",
-      "refersTo": "button-small",
-      "description": "Brand mark and name, three links (the current page has a 3px Brand Green mark under it), sign-in and a small ink button. The head is sticky; shown here with the ground it takes once the page has moved.",
-      "html": "<nav class='ds-head'><a class='ds-brand' href='#'><span class='ds-brand-mark'>pp.</span>Paušalni Prihodi</a><span class='ds-head-links'><a class='ds-head-link' href='#'>Cene</a><a class='ds-head-link' href='#' aria-current='page'>Kalkulator</a><a class='ds-head-link' href='#'>Vodiči</a></span><a class='ds-head-link' href='#'>Prijava</a><a class='ds-head-cta' href='#'>Otvori nalog</a></nav>",
-      "css": ".ds-head{display:flex;align-items:center;gap:clamp(12px, 3vw, 36px);min-height:var(--head-h, 72px);padding:0 24px;background:rgb(246 246 243 / 0.84);box-shadow:0 1px 0 var(--line, #e3e3dd);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.0625rem;letter-spacing:-0.01em;color:inherit;text-decoration:none;white-space:nowrap;} .ds-brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--surface, #fff);border:1px solid var(--line, #e3e3dd);font-size:0.8125rem;font-weight:800;} .ds-head-links{display:flex;align-items:center;gap:clamp(14px, 2.4vw, 30px);margin-right:auto;} .ds-head-link{position:relative;display:inline-block;padding:8px 0;color:var(--ink-2, #4a4f57);font-weight:600;font-size:1rem;text-decoration:none;transition:color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-head-link:hover,.ds-head-link[aria-current='page']{color:var(--ink, #15171a);} .ds-head-link[aria-current='page']::after{content:'';position:absolute;left:0;right:0;bottom:1px;height:3px;border-radius:2px;background:var(--brand, #d2f04b);box-shadow:inset 0 0 0 1px var(--brand-edge, #b5d62a);} .ds-head-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:var(--r-control, 10px);background:var(--ink, #15171a);color:#fff;font-weight:700;font-size:0.9375rem;line-height:1;text-decoration:none;white-space:nowrap;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-head-cta:hover{background:#2b2f36;} .ds-head-link:focus-visible,.ds-head-cta:focus-visible,.ds-brand:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:3px;border-radius:4px;}"
+      "refersTo": "head-bar",
+      "description": "A floating bar: the mark and name, three links, sign-in and the ink account capsule, each a 42px capsule. The current page stands in a white capsule with a Line ring. The bar brings its own translucent, blurred ground along.",
+      "html": "<div class='ds-head'><nav class='ds-pill' aria-label='Glavni meni'><a class='ds-pill-brand' href='#'><span class='ds-pill-mark'>pp.</span>Paušalni Prihodi</a><a href='#'>Cene</a><a href='#' aria-current='page'>Kalkulator</a><a href='#'>Vodiči</a><a class='ds-pill-signin' href='#'>Prijava</a><a class='ds-pill-cta' href='#'>Otvori nalog</a></nav></div>",
+      "css": ".ds-head{display:flex;justify-content:center;padding:14px 24px 24px;background:var(--paper, #f6f6f3);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-pill{display:flex;align-items:center;gap:2px;max-width:100%;padding:5px;border-radius:999px;background:rgb(255 255 255 / 0.74);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);box-shadow:inset 0 0 0 1px rgb(255 255 255 / 0.7),0 0 0 1px rgb(21 23 26 / 0.07),0 12px 32px -14px rgb(21 23 26 / 0.26);} .ds-pill a{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:999px;color:var(--ink-2, #4a4f57);font-size:0.9375rem;font-weight:650;text-decoration:none;white-space:nowrap;transition:color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),background-color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.14s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-pill a:hover{color:var(--ink, #15171a);background:rgb(21 23 26 / 0.06);} .ds-pill a:active{transform:scale(0.97);} .ds-pill a[aria-current='page']{color:var(--ink, #15171a);background:var(--surface, #fff);box-shadow:0 0 0 1px var(--line, #e3e3dd);} .ds-pill a:focus-visible{outline:2px solid var(--ink, #15171a);outline-offset:-2px;border-radius:999px;} .ds-pill .ds-pill-brand{gap:9px;margin-right:6px;padding:0 14px 0 6px;color:var(--ink, #15171a);font-size:1rem;font-weight:800;letter-spacing:-0.01em;} .ds-pill-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface, #fff);box-shadow:0 0 0 1px var(--line, #e3e3dd);flex:none;font-size:0.6875rem;font-weight:800;} .ds-pill .ds-pill-signin{margin-left:6px;} .ds-pill .ds-pill-cta,.ds-pill .ds-pill-cta:hover{color:#fff;background:var(--ink, #15171a);} .ds-pill .ds-pill-cta:hover{background:#2b2f36;} @media (prefers-reduced-transparency: reduce){.ds-pill{background:var(--surface, #fff);-webkit-backdrop-filter:none;backdrop-filter:none;}}"
+    },
+    {
+      "name": "Foot",
+      "kind": "custom",
+      "refersTo": "foot",
+      "description": "The one dark ground of the site: ink with paper text. The name and the small green button on the left, columns of links on the right; links turn Brand Green on hover and focus is a green ring.",
+      "html": "<footer class='ds-foot'><div class='ds-foot-top'><div><a class='ds-foot-name' href='#'><span class='ds-foot-mark'>pp.</span><span>Paušalni Prihodi</span></a><p class='ds-foot-what'>Fakture, KPO knjiga i oba limita za paušalce u Srbiji.</p><a class='ds-foot-btn' href='#'>Otvori besplatan nalog</a></div><div class='ds-foot-columns'><nav><p class='ds-foot-head'>Sajt</p><ul><li><a href='#'>Cene</a></li><li><a href='#'>Kalkulator</a></li><li><a href='#'>Vodiči</a></li></ul></nav><nav><p class='ds-foot-head'>Aplikacija</p><ul><li><a href='#'>Prijava</a></li><li><a href='#'>Novi nalog</a></li></ul></nav><nav><p class='ds-foot-head'>Pravno</p><ul><li><a href='#'>Uslovi korišćenja</a></li><li><a href='#'>Politika privatnosti</a></li></ul></nav></div></div><div class='ds-foot-notes'><p>Primer napomene o operatoru usluge i načinu plaćanja.</p></div><div class='ds-foot-end'><p>© 2026</p><a href='#'>Na vrh strane</a></div></footer>",
+      "css": ".ds-foot{padding:48px 28px 28px;background:var(--ink, #15171a);color:rgb(246 246 243 / 0.72);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);font-size:0.9375rem;line-height:1.6;} .ds-foot p,.ds-foot ul{margin:0;padding:0;list-style:none;} .ds-foot-top{display:grid;grid-template-columns:minmax(0, 5fr) minmax(0, 7fr);gap:48px clamp(32px, 6vw, 96px);} .ds-foot-name{display:inline-flex;align-items:center;gap:12px;color:var(--paper, #f6f6f3);font-size:clamp(1.5rem, 1.2rem + 1vw, 2rem);font-weight:800;letter-spacing:-0.02em;line-height:1.1;text-decoration:none;} .ds-foot-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--paper, #f6f6f3);color:var(--ink, #15171a);font-size:0.875rem;flex:none;} .ds-foot .ds-foot-what{max-width:24em;margin:16px 0 24px;font-size:1.0625rem;} .ds-foot-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:var(--r-control, 10px);background:var(--brand, #d2f04b);box-shadow:inset 0 0 0 1px var(--brand-edge, #b5d62a);color:var(--on-brand, #15171a);font-size:0.9375rem;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;transition:background-color 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1)),transform 0.18s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-foot-btn:hover{background:var(--brand-strong, #c2e52f);transform:translateY(-1px);} .ds-foot-btn:active{transform:translateY(1px);} .ds-foot-columns{display:grid;grid-template-columns:repeat(3, auto);justify-content:space-between;gap:32px 24px;} .ds-foot .ds-foot-head{margin-bottom:12px;color:var(--paper, #f6f6f3);font-weight:700;} .ds-foot li + li{margin-top:4px;} .ds-foot li a,.ds-foot-end a{display:inline-flex;align-items:center;min-height:32px;color:inherit;text-decoration:none;transition:color 0.15s var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));} .ds-foot li a:hover,.ds-foot-end a:hover{color:var(--brand, #d2f04b);} .ds-foot a:focus-visible{outline:2px solid var(--brand, #d2f04b);outline-offset:3px;border-radius:4px;} .ds-foot-notes{margin-top:40px;padding-top:24px;border-top:1px solid rgb(246 246 243 / 0.14);color:rgb(246 246 243 / 0.62);font-size:0.875rem;line-height:1.5;} .ds-foot-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;margin-top:24px;padding-top:16px;border-top:1px solid rgb(246 246 243 / 0.14);font-size:0.875rem;}"
+    },
+    {
+      "name": "Limit caption and the names in the model",
+      "kind": "card",
+      "refersTo": "caption-card",
+      "description": "A limit's words as the white card that passes over the moving model (orange figure for the 365 days), with the HTML names the model carries, all in ink: the \"365 dana\" tag on the glass case (ink on orange), the limit over a post with its unit, and the white tag with a tower's running sum. Without the model the card has no shadow and carries a strip of 24 cells.",
+      "html": "<div class='ds-stage'><article class='ds-cap'><h3 class='ds-cap-title'><span class='ds-cap-figure'>8.000.000</span><span class='ds-cap-period'>RSD u bilo kojih 365 dana</span></h3><div class='ds-span' aria-hidden='true'><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class='ds-cap-text'>Sabiraju se samo fakture domaćim klijentima, za bilo kojih 365 uzastopnih dana.</p><p class='ds-cap-example'>U primeru je u 365 dana domaćim klijentima izdato 5.660.000 RSD. Ostaje 2.340.000 RSD.</p></article><div class='ds-tags' aria-hidden='true'><span class='ds-tag-days'><b>365 dana</b></span><span class='ds-tag-cap'><b>6.000.000</b><i>limit za godinu</i></span><span class='ds-tag-sum'>4.543.840</span></div></div>",
+      "css": ".ds-stage{display:flex;flex-wrap:wrap;align-items:flex-start;gap:28px 40px;padding:28px;background:var(--paper, #f6f6f3);color:var(--ink, #15171a);font-family:var(--font-sans, 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif);} .ds-cap{width:min(27rem, 100%);padding:clamp(22px, 2.4vw, 30px);border:1px solid var(--line, #e3e3dd);border-radius:var(--r-panel, 20px);background:var(--surface, #fff);box-shadow:var(--shadow-card, 0 1px 2px rgb(21 23 26 / 0.04), 0 16px 40px -16px rgb(21 23 26 / 0.14));} .ds-cap-title{display:grid;gap:6px;margin:0;} .ds-cap-figure{color:var(--accent, #f2541b);font-size:clamp(2.5rem, 1.8rem + 2vw, 3.25rem);font-weight:800;letter-spacing:-0.03em;line-height:1;font-variant-numeric:tabular-nums;} .ds-cap-period{color:var(--ink-2, #4a4f57);font-size:1rem;font-weight:650;} .ds-span{display:grid;grid-template-columns:repeat(24, 1fr);gap:3px;margin-top:20px;} .ds-span i{height:14px;border-radius:3px;background:var(--tint, #eeeee9);} .ds-span i:nth-child(n + 8):nth-child(-n + 19){background:var(--accent, #f2541b);} .ds-cap-text{max-width:54ch;margin:16px 0 0;color:var(--ink-2, #4a4f57);font-size:1.0625rem;line-height:1.6;} .ds-cap-example{max-width:54ch;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line, #e3e3dd);font-size:0.9375rem;font-weight:550;line-height:1.6;} .ds-tags{display:grid;gap:18px;justify-items:start;} .ds-tag-cap{font-size:1.0625rem;letter-spacing:-0.01em;line-height:1.15;white-space:nowrap;} .ds-tag-cap b{display:block;font-weight:750;font-variant-numeric:tabular-nums;} .ds-tag-cap i{display:block;color:var(--ink-3, #646a73);font-size:0.75rem;font-style:normal;font-weight:550;} .ds-tag-sum{padding:5px 10px;border-radius:999px;background:var(--surface, #fff);color:var(--ink, #15171a);font-size:0.9375rem;font-weight:750;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 6px 16px -8px rgb(0 0 0 / 0.5);} .ds-tag-days{padding:3px 9px;border-radius:999px;background:var(--accent, #f2541b);color:var(--ink, #15171a);font-size:0.8125rem;line-height:1.15;white-space:nowrap;} .ds-tag-days b{display:block;font-weight:750;}"
     },
     {
       "name": "Limit tiles",
@@ -638,14 +699,15 @@
   ],
   "narrative": {
     "northStar": "The Calm Ledger",
-    "overview": "The marketing site of Paušalni Prihodi is one light theme: dark ink on off-white paper, white cards, a slightly darker tint for bands, and two colours with one job each: lemon green for the brand and the main action, orange for the 365-day window. It is meant to read as a clear product page that a freelancer would trust with their taxes. One thing is shown and not described: a year of invoices, month by month, and what it adds up to against the two legal limits. Everything around that example is quiet: sentence-case headings, hairlines, generous space, and cards only where they hold something real.\n\nThe site is light only. There is no dark mode: the stylesheets contain no `prefers-color-scheme` rule and no second set of tokens.\n\nThis record was written from the shipped code on branch `redesign/calm` at commit `557ac83` and brought up to date with commit `9c6d9c8`, which added the brand green and the movement (`src/styles/*.css`, `src/app/fonts.ts`, `src/components/`). It covers the landing page, pricing, the calculator, guides, legal pages and the 404.",
+    "overview": "The marketing site of Paušalni Prihodi is one light theme: dark ink on off-white paper, white cards, a slightly darker tint for bands, and two colours with one job each: lemon green for the brand and the main action, orange for the 365-day window. It is meant to read as a clear product page that a freelancer would trust with their taxes. One thing is shown and not described: a year of invoices, month by month, and what it adds up to against the two legal limits. The home page opens on that year as a model standing on the page (twenty-four months as blocks, the 365 days as an orange glass case, a post with a ceiling for each limit), and the same year can be tried by hand in the example card below it. Everything around the example is quiet: sentence-case headings, hairlines, generous space, and cards only where they hold something real.\n\nThe site is light only, and it ends on one dark ground: the foot is ink with paper text. There is no dark mode: the stylesheets contain no `prefers-color-scheme` rule and no second set of tokens.\n\nThis record was written from the shipped code on branch `redesign/calm` at commit `557ac83` brought up to date with commit `9c6d9c8` (the brand green and the movement), and again with commit `abe74c4` on branch `redesign/scene`, which added the floating head, the ink foot and the model of the year, and with commit `7058d99`, in which the model takes its colours from the page's tokens (`src/styles/*.css`, `src/app/fonts.ts`, `src/components/`). It covers the landing page, pricing, the calculator, guides, legal pages and the 404.",
     "keyCharacteristics": [
-      "One light theme: ink on paper, white surfaces, one tint.",
-      "Two colours, one job each. Lemon green is the brand: the main action, the highlighter stroke, the closing panel, the mark under the current link, the ticks. Orange is the 365-day window and nothing else. Neither fills a section.",
+      "One light theme: ink on paper, white surfaces, one tint. The foot is the one dark ground.",
+      "Two colours, one job each. Lemon green is the brand: the main action, the highlighter stroke, the closing panel, the ticks. Orange is the 365-day window and nothing else. Neither fills a section.",
       "One family, Sofia Sans, at regular width and in sentence case. The condensed width is for tiny chart and table labels only.",
-      "Three corner radii by role: 10 px controls, 20 px panels, 6 px paper sheets; chips are fully round.",
-      "Flat: 1 px hairlines group things; only two shadow tokens exist, for the example card and the invoice sheet.",
-      "Three kinds of movement, each with a reason: the first screen fills in once, six pieces arrive when they come into view, and controls give feedback. Everything is visible by default, and reduced motion removes all of it."
+      "Three corner radii by role: 10 px controls, 20 px panels, 6 px paper sheets; chips, the head's bar and its capsules are fully round.",
+      "Flat: 1 px hairlines group things; only two shadow tokens exist, for a card that lies on something (the example card, a caption over the model) and for the invoice sheet. The head's bar floats and is the only blurred surface.",
+      "One picture with depth: the model of the example year behind the opening of the home page, drawn in the page's own colours and standing on the page's own paper. It has three states: moving, standing still, and absent.",
+      "Movement always has a reason: the first screen settles while the model arrives, the model then follows the page and adds the two limits up, the example fills in when it comes into view, pieces and the words beside them arrive once, and controls give feedback. Everything is visible by default, and reduced motion removes all of it."
     ],
     "rules": [
       {
@@ -655,22 +717,27 @@
       },
       {
         "name": "The Green Is The Brand Rule",
-        "body": "Brand Green is allowed in five places: the green button for the main action of a page, the highlighter stroke under the hook, the closing panel, the mark under the current link, and the text selection. As a tick or a hover colour on a light surface it is Brand Ink. Green always sits under ink text and is never a text colour itself. It is never data: no column, meter or key is green.",
+        "body": "On a light surface Brand Green is allowed in four places: the green button for the main action of a page, the highlighter stroke under the hook, the closing panel, and the text selection. As a tick or a hover colour on a light surface it is Brand Ink. On a light surface green always sits under ink text and is never a text colour itself. On the ink foot it is the green button, the colour of a link on hover and the focus ring. It is never data: no column, meter, key or block is green.",
         "section": "colors"
       },
       {
         "name": "The One Orange Rule",
-        "body": "Orange means the 365-day window: its band and grip, its meter and key, the 8.000.000 figure and its cells, and the drafts that would fall into it. In data, ink is the calendar year and orange is the 365 days. Orange is not a button, a focus ring, a link mark or an error; form errors use Danger.",
+        "body": "Orange means the 365-day window: its band and grip, its meter and key, its glass case in the model and the ground of the case's tag, the 8.000.000 figure of a limit caption, the ceiling that stands for that limit and its cells, and the drafts that would fall into it. In data, ink is the calendar year and orange is the 365 days. Orange is not a button, a focus ring, a link mark or an error; form errors use Danger.",
         "section": "colors"
       },
       {
         "name": "The Small Orange Rule",
-        "body": "Orange is a band outline, a meter, a key square, one figure. It is never the background of a section, a card or a page.",
+        "body": "Orange is a band outline, the frame of a glass case, a meter, a key square, a ceiling, one figure. Where it covers an area it is a wash: the band's pale fade, the case's fill at 8%. It is never the background of a section, a card or a page.",
         "section": "colors"
       },
       {
         "name": "The Green First, Ink Second Rule",
-        "body": "The main action of a page is the green button. The ink button is for a second action that still has to read as a button: the account button in the head, the submit button of a form, and the action on the green closing panel, where a green button would disappear.",
+        "body": "The main action of a page is the green button. The ink button is for a second action that still has to read as a button: the submit button of a form, and the action on the green closing panel, where a green button would disappear. The account capsule in the head is ink for the same reason.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Dark Ground Rule",
+        "body": "The foot is ink and the page ends on it. No other page, band or panel is dark.",
         "section": "colors"
       },
       {
@@ -690,40 +757,42 @@
       },
       {
         "name": "The Flat Paper Rule",
-        "body": "A new surface gets a 1 px Line border and no shadow. The two shadow tokens are reserved for the example card (and the Pro plan) and the paper sheet.",
+        "body": "A new surface gets a 1 px Line border and no shadow. The card shadow is for a card that lies on something: the example card, the Pro plan, and a caption over the model. The sheet shadow is for the paper sheet. The head's bar is the one floating surface.",
         "section": "elevation"
       },
       {
         "name": "The Cards Hold Something Rule",
-        "body": "A card is used where it holds a real object: the example, a plan, a form, a table or a sample. Copy and lists sit directly on paper between hairlines.",
+        "body": "A card is used where it holds a real object: the example, a plan, a form, a table or a sample. Copy and lists sit directly on paper between hairlines. The one exception is a text that passes over the model: it gets a white card as its ground, because words are not set straight on a picture.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep the page light: ink on paper, white cards with a 1 px Line border, tint for bands.",
+      "Do keep the page light: ink on paper, white cards with a 1 px Line border, tint for bands, and the ink foot as the one dark ground at the end.",
       "Do keep each colour to its one job: green is the brand, orange is the 365-day window.",
-      "Do use the green button for the main action of a page, and the ink button for a second action that still has to read as a button (the head, a form's submit, the green panel).",
-      "Do set ink on green, and use Brand Ink where green has to be text or a tick on a light surface.",
+      "Do use the green button for the main action of a page, and the ink button for a second action that still has to read as a button (a form's submit, the green panel).",
+      "Do set ink on green, and use Brand Ink where green has to be text or a tick on a light surface. Green as a text colour belongs to the ink foot only.",
       "Do pair ink with the calendar year and orange with the 365 days wherever the two limits appear together.",
       "Do set everything in Sofia Sans at regular width and in sentence case; make a heading heavier or larger, not wider or louder.",
-      "Do pick a corner by role: 10 px for a control, 20 px for a panel, 6 px for a sheet of paper, fully round for a chip; 14 px for a box nested in a panel.",
+      "Do pick a corner by role: 10 px for a control, 20 px for a panel, 6 px for a sheet of paper, fully round for a chip, a capsule or a tag; 14 px for a box nested in a panel.",
       "Do group with hairlines and space, and use a card only where it holds something real.",
       "Do space sections with `--sec` and keep the page inside the 1200 px column.",
       "Do request tabular figures (`.num`) for every amount and date, and write amounts with full stops between thousands (1.456.160).",
       "Do label invented figures as examples (the \"Primer\" chip, the captions under samples).",
-      "Do give movement a reason, keep every start state conditional so the page is whole by default, and check each new one with reduced motion on, without JavaScript and in print."
+      "Do give movement a reason, keep every start state conditional so the page is whole by default, and check each new one with reduced motion on, without JavaScript and in print.",
+      "Do keep everything the model shows in the page's words as well: the picture is hidden from assistive technology and may be absent, so each figure in it is also written in a caption.",
+      "Do build anything that depends on the model for its three states: moving, standing still, absent."
     ],
     "donts": [
-      "Don't build a black or dark page, band or panel. Nothing larger than a button or the tooltip is dark.",
+      "Don't build a black or dark page, band or panel. The foot is the one dark ground; apart from it nothing larger than a button, a capsule or the tooltip is dark.",
       "Don't add texture: no grain, noise, paper effects or patterned backgrounds. The draft hatch is a data mark, not decoration.",
       "Don't use orange as a large field: no orange section, card, banner or hero background. The one large green field is the closing panel; don't add a second.",
       "Don't set type in capitals or in a condensed display face. Sofia Sans Condensed stays at 0.8125rem and below, in chart and table labels.",
       "Don't put a small decorative label (an eyebrow or kicker) above a heading. A chip is only for a fact such as \"Primer\" or \"Nacrt\".",
       "Don't add a dark mode by inverting tokens; the site is light only until one is designed.",
       "Don't add a third hue, and don't lend either colour to a new meaning: no orange for \"new\", \"recommended\", \"sale\", a button, focus or an error; no green for data.",
-      "Don't add shadows to ordinary cards, and don't add glass or glows. The only blur is the ground of the head.",
-      "Don't fade or slide in headings, paragraphs or whole sections, and don't hide anything until a script reveals it. Only a piece that is an object (a sheet, a table, a row of cells, cards, the panel) arrives, and it arrives once.",
-      "Don't put orange text smaller than a large figure on a light background. Don't set text in Brand Green at all."
+      "Don't add shadows to ordinary cards, and don't add glows or a second blurred surface. The only blur is the head's bar.",
+      "Don't fade or slide in whole sections, and don't hide anything until a script reveals it. A piece that is an object (the example, a sheet, a table, cards, the panel) arrives as what it is, once; words settle in only where they stand beside such a piece. Headings and text elsewhere do not move.",
+      "Don't put orange text smaller than a large figure on a light background, and don't set small white text on orange. Don't set text in Brand Green on a light surface at all."
     ]
   }
 }
