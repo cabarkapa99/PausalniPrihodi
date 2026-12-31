@@ -197,7 +197,7 @@ html[data-scene="still"] .stage__scene {
 
 html[data-scene] .stage.is-live .stage__scene {
   opacity: 1;
-  transition: opacity 600ms ease;
+  transition: opacity 600ms var(--ease);
 }
 
 .stage__window {
@@ -284,7 +284,7 @@ html[data-scene="on"] .cap__figure {
   opacity: 0;
   white-space: nowrap;
   line-height: 1.15;
-  transition: opacity 240ms ease;
+  transition: opacity 240ms var(--ease);
   will-change: transform;
 }
 
@@ -310,17 +310,14 @@ html[data-scene="on"] .cap__figure {
   letter-spacing: -0.01em;
 }
 
-.tag--cap-days b {
-  color: var(--accent);
-}
-
 /* on the near upper corner of the glass case */
 .tag--days {
   margin: -30px 0 0 2px;
   padding: 3px 9px;
   border-radius: 999px;
+  /* ink on the orange: white is 3.5:1 at this size */
   background: var(--accent);
-  color: #fff;
+  color: var(--ink);
   font-size: 0.8125rem;
 }
 
@@ -335,12 +332,6 @@ html[data-scene="on"] .cap__figure {
   font-weight: 750;
   box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.5);
 }
-
-.tag--sum-days {
-  color: var(--danger);
-}
-
-/* The example to try ------------------------------------------------------------------------ */
 
 /* The stretch above ends on an empty table: the example follows closely. */
 html[data-scene="on"] .try {

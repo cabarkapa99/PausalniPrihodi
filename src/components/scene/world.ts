@@ -1,6 +1,7 @@
 import {
   BoxGeometry,
   CanvasTexture,
+  Color,
   DirectionalLight,
   Group,
   HemisphereLight,
@@ -35,7 +36,7 @@ import type { Pose } from "./pose";
  * the +z side.
  */
 
-export type SceneMonth = { label: string; domestic: number; foreign: number; future: boolean };
+export type SceneMonth = { label: string; domestic: number; foreign: number };
 
 export type SceneData = {
   months: SceneMonth[];
@@ -48,6 +49,8 @@ export type SceneData = {
   /** Right edge of the 365 days that the story adds up. */
   storyEnd: number;
   fontFamily: string;
+  /** The page's tokens, as CSS colours: --ink, --ink-3, --accent, --line-strong. */
+  colors: { ink: string; label: string; accent: string; line: string };
 };
 
 export type SceneState = {
@@ -88,9 +91,8 @@ export type World = {
   dispose: () => void;
 };
 
-const INK = 0x1c1e22;
-const GREY = 0xa9acb3;
-const ORANGE = 0xf2541b;
+/** Foreign invoices, as in the chart (chart.css); the pole of a post. The other colours are the page's own tokens. */
+const GREY = 0xa3a8b1;
 const POLE = 0xc9c9c1;
 
 const BLOCK = 0.6;
@@ -149,6 +151,9 @@ export function openWorld(canvas: HTMLCanvasElement, data: SceneData): World | n
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
 
+  const INK = new Color(data.colors.ink);
+  const ORANGE = new Color(data.colors.accent);
+
   const scene = new Scene();
   const camera = new PerspectiveCamera(24, 1, 1, 200);
   let size = { width: 1, height: 1 };
@@ -173,7 +178,7 @@ export function openWorld(canvas: HTMLCanvasElement, data: SceneData): World | n
   scene.add(sun, sun.target);
 
   // The table is the page itself: only the shadows are drawn on it.
-  const table = new Mesh(new PlaneGeometry(120, 60), new ShadowMaterial({ color: 0x15171a, opacity: 0.2 }));
+  const table = new Mesh(new PlaneGeometry(120, 60), new ShadowMaterial({ color: new Color(data.colors.ink), opacity: 0.2 }));
   table.rotation.x = -Math.PI / 2;
   table.position.set(14, 0, 0);
   table.receiveShadow = true;
@@ -224,7 +229,7 @@ export function openWorld(canvas: HTMLCanvasElement, data: SceneData): World | n
   );
 
   // The posts -------------------------------------------------------------------------------
-  const post = (x: number, millions: number, cap: number) => {
+  const post = (x: number, millions: number, cap: Color) => {
     const height = millions * PER_MILLION_STACKED;
     const group = new Group();
     const pole = new Mesh(new BoxGeometry(0.07, height, 0.07), new MeshStandardMaterial({ color: POLE, roughness: 0.8 }));
@@ -299,13 +304,13 @@ export function openWorld(canvas: HTMLCanvasElement, data: SceneData): World | n
     };
     pen.font = `600 ${Math.round(0.25 * u)}px ${data.fontFamily}`;
     data.months.forEach((month, index) => {
-      pen.fillStyle = month.future ? "rgb(100 106 115 / 0.5)" : "#646a73";
+      pen.fillStyle = data.colors.label;
       write(month.label, at(index + 0.5), 0.36 * u);
     });
     pen.font = `750 ${Math.round(0.34 * u)}px ${data.fontFamily}`;
     pen.lineWidth = Math.max(2, 0.02 * u);
-    pen.strokeStyle = "#cfcfc7";
-    pen.fillStyle = "#15171a";
+    pen.strokeStyle = data.colors.line;
+    pen.fillStyle = data.colors.ink;
     for (const [from, to, text] of data.years) {
       const y = 1.5 * u;
       const half = pen.measureText(text).width / 2 + 0.24 * u;

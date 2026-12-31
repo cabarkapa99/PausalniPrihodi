@@ -58,7 +58,6 @@ function sceneFor(today: CalendarDate) {
         label: MONTHS_SHORT[frame.monthNumber].toLowerCase(),
         domestic: frame.items.reduce((sum, item) => sum + (item.foreign ? 0 : item.amountRsd), 0),
         foreign: frame.items.reduce((sum, item) => sum + (item.foreign ? item.amountRsd : 0), 0),
-        future: frame.future,
       })),
       year: { from: FRAME_COUNT / 2, to: FRAME_COUNT },
       years: [
@@ -67,7 +66,7 @@ function sceneFor(today: CalendarDate) {
       ],
       restEnd,
       storyEnd,
-    } satisfies Omit<SceneData, "fontFamily">,
+    } satisfies Omit<SceneData, "fontFamily" | "colors">,
   };
 }
 
@@ -117,6 +116,8 @@ export function YearStage({ referenceDate, hero, intro, steps, more }: Props) {
         const { startScene } = await import("./run");
         if (cancelled || running || standing !== still.matches) return;
         const face = getComputedStyle(document.body).fontFamily;
+        const tokens = getComputedStyle(root);
+        const token = (name: string) => tokens.getPropertyValue(name).trim();
         running = startScene({
           host: stage,
           canvas: canvas.current,
@@ -129,7 +130,11 @@ export function YearStage({ referenceDate, hero, intro, steps, more }: Props) {
           },
           words: stage.querySelector<HTMLElement>(".hero__text") ?? stage,
           steps: [introStep.current!, yearStep.current!, daysStep.current!],
-          data: { ...model.data, fontFamily: face },
+          data: {
+            ...model.data,
+            fontFamily: face,
+            colors: { ink: token("--ink"), label: token("--ink-3"), accent: token("--accent"), line: token("--line-strong") },
+          },
           amount: (value) => formatAmount(value),
           standing,
           lost: giveUp,

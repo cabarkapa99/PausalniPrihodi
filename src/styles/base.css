@@ -407,15 +407,6 @@ textarea.input {
   pointer-events: none;
 }
 
-.scroll-mark {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 1px;
-  height: 12px;
-  pointer-events: none;
-}
-
 /* It lies over the paper, the model of the year, panels and pictures, so it brings most of its own
    ground along. */
 .pill {
@@ -514,7 +505,7 @@ textarea.input {
 }
 
 .pill .pill__cta:hover {
-  background: #000;
+  background: #2b2f36;
 }
 
 @media (prefers-reduced-transparency: reduce) {
