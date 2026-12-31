@@ -531,7 +531,6 @@ Things the build carries that are not part of the system. They are listed so tha
 - **Class names without a rule.** `.pill__link` and `.foot__brand` are class names in the markup without a rule of their own. `.tag--cap-days` and `.tag--sum-days` no longer have one either; they are kept as hooks for the review checks.
 - **The scene's mark tests for the interface.** The inline script in `SiteDocument.tsx` sets `data-scene` on the home page wherever the WebGL 2 interface exists, not where a context actually opens: when the model then fails to open, the home page is first laid out for it and falls back to the plain section once the attribute is removed.
 - **`aria-labelledby` on a plain `div`** (`.sef__copy` in `Sections.tsx`) names nothing, because the element has no role.
-- **The review report names an earlier commit.** `.impeccable/review/report.json` and its captures show the build with the model but carry `30efa42` as their commit, and they were made before `7058d99`; they are to be made again on the final commit.
 
 ## Do's and Don'ts
 
